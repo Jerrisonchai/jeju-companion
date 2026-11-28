@@ -1,0 +1,13 @@
+{
+  "name": "Jeju Companion",
+  "short_name": "Jeju",
+  "description": "Couples trip guide — Jeju Island, 12–17 April 2027",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f9f8",
+  "theme_color": "#0b7285",
+  "icons": [
+    { "src": "/assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

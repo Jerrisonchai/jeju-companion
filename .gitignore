@@ -1,0 +1,13 @@
+node_modules/
+.pnpm-store/
+*.log
+.DS_Store
+_preview*.png
+_p_*.png
+_p1_*.png
+_p2_*.png
+_p3_*.png
+_p4_*.png
+_p5_*.png
+_p_*.png
+.vercel/

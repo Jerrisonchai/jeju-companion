@@ -1,0 +1,56 @@
+{
+  "weather": {
+    "title": "April Weather (12–17 Apr)",
+    "items": [
+      "Daytime 16–18°C, nighttime 10–12°C — crisp and cool, ideal for walking.",
+      "Coastal winds make 15°C feel like 11–12°C near cliffs.",
+      "Spring showers: ~77mm across ~11 rainy days — bring a compact umbrella.",
+      "Canola (yuchae) fields in full bloom; cherry blossom past peak."
+    ]
+  },
+  "driving": {
+    "title": "Driving & Navigation",
+    "items": [
+      "International Driving Permit (1949 Geneva) + physical CDL + passport REQUIRED.",
+      "Register 2 drivers on the rental contract (free at LOTTE/SK).",
+      "Use Naver Map or KakaoMap — Google Maps is unreliable in Korea.",
+      "Always select Super CDW / Zero-Excess insurance.",
+      "Jeju roads have narrow volcanic-stone village lanes — drive carefully."
+    ]
+  },
+  "etiquette": {
+    "title": "Culture & Etiquette",
+    "items": [
+      "No tipping culture in Korea.",
+      "Remove shoes at some traditional restaurants/guesthouses.",
+      "Bring cash for small market stalls (some are cash-only).",
+      "Quiet, respectful behavior at natural sites and temples."
+    ]
+  },
+  "emergency": {
+    "title": "Emergency & Useful Info",
+    "items": [
+      "Police: 112 · Ambulance/Fire: 119",
+      "Tourist Helpline: 1330 (English support)",
+      "Download Papago for translation + CatchTable for restaurant queueing"
+    ]
+  },
+  "phrases": [
+    { "kr": "안녕하세요", "en": "Hello (annyeonghaseyo)" },
+    { "kr": "감사합니다", "en": "Thank you (gamsahamnida)" },
+    { "kr": "얼마예요?", "en": "How much? (eolmayeyo)" },
+    { "kr": "계산해 주세요", "en": "The bill, please (gyesanhae juseyo)" },
+    { "kr": "맛있어요", "en": "It's delicious (masisseoyo)" },
+    { "kr": "화장실 어디예요?", "en": "Where is the toilet? (hwajangsil eodiyeyo)" },
+    { "kr": "영어 하세요?", "en": "Do you speak English? (yeongeo haseyo)" },
+    { "kr": "주차 가능해요?", "en": "Is parking available? (jucha ganeunghaeyo)" }
+  ],
+  "backup": {
+    "title": "Weather / Closure Backup Plan",
+    "items": [
+      "Yongmeori Coast closed (tide/wind) → view Sanbangsan + canola from road, relax at ONE AND ONLY, or Osulloc Tea Museum + Innisfree (15 min inland).",
+      "Udo ferry cancelled (wind) → Arte Museum Jeju (Aewol) or Snoopy Garden, then Myeongjin abalone lunch.",
+      "Rain → Dongmun / Maeil Olle covered markets; luxury resort pools + Terarosa coffee."
+    ]
+  }
+}

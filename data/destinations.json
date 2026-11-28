@@ -1,0 +1,50 @@
+{
+  "attractions": [
+    { "name": "Dongmun Traditional Market", "area": "Jeju City", "cat": "market", "crowd": "high", "fee": "Free entry", "desc": "Jeju's lively covered market — famous for Abebe Bakery cream donuts and local sweets. Fully indoor, great for rainy days.", "tip": "Go 5:30–7pm for the best food stalls; bring cash." },
+    { "name": "Hyeopjae & Geumneung Beach", "area": "Hallim", "cat": "beach", "crowd": "med", "fee": "Free", "desc": "Twin turquoise beaches with white sand and a view of Biyangdo Island — an easy flat seaside walk.", "tip": "Pair with Umu pudding nearby; calm water great for photos." },
+    { "name": "Sinchang Windmill Coastal Road", "area": "Sinchang-ri", "cat": "scenic", "crowd": "low", "fee": "Free", "desc": "Flat seaside boardwalk beneath giant offshore wind turbines.", "tip": "Walk to the lighthouse; free parking." },
+    { "name": "Singgyemul Park", "area": "Sinchang-ri", "cat": "scenic", "crowd": "low", "fee": "Free", "desc": "Traditional volcanic-rock tidal spring pool and lighthouse.", "tip": "Right next to Sinchang Windmill Road — do together." },
+    { "name": "Yongmeori Coast", "area": "Sagye-ri", "cat": "scenic", "crowd": "med", "fee": "KRW 2,000", "desc": "Dramatic 700m layered volcanic cliff trail along the sea.", "tip": "TIDE-DEPENDENT — verify same-day opening via @6sot_official or 064-794-2940." },
+    { "name": "Sanbangsan", "area": "Sagye-ri", "cat": "scenic", "crowd": "med", "fee": "Free (view)", "desc": "Iconic volcanic dome framed by bright yellow canola fields in April.", "tip": "No need to climb — the road-level canola field view is the money shot." },
+    { "name": "Seopjikoji", "area": "East Jeju", "cat": "scenic", "crowd": "med", "fee": "Free", "desc": "Easy coastal headland stroll with canola flowers and views of Seongsan Ilchulbong.", "tip": "Skip the steep crater climb to save energy; visit Seowipean Bakery nearby." },
+    { "name": "Udo Island", "area": "East Jeju", "cat": "island", "crowd": "med", "fee": "Ferry ~KRW 10,500/p", "desc": "Picturesque island — beaches, peanut ice cream, and the famous Hallasan volcano fried rice at Poong Won.", "tip": "Use Seongsan Pohang Terminal (30-min sailings); take the Coastal Tour Bus (~KRW 6–8k)." },
+    { "name": "Jusangjeolli Cliff", "area": "Jungmun", "cat": "scenic", "crowd": "med", "fee": "KRW 2,000", "desc": "Striking hexagonal basalt lava pillars rising from the sea.", "tip": "Short boardwalk stroll — no strenuous walking." },
+    { "name": "Cheonjiyeon Waterfall", "area": "Seogwipo", "cat": "scenic", "crowd": "med", "fee": "KRW 2,000", "desc": "Gentle, flat paved forest walk to a 22m waterfall.", "tip": "Fully flat path — perfect for a relaxed stop." },
+    { "name": "Seogwipo Maeil Olle Market", "area": "Seogwipo", "cat": "market", "crowd": "med", "fee": "Free entry", "desc": "Covered market famous for fresh hallabong juice, local snacks and souvenirs.", "tip": "Indoor — a great rainy-day fallback." },
+    { "name": "Dodu-dong Rainbow Coastal Road", "area": "Jeju City", "cat": "scenic", "crowd": "low", "fee": "Free", "desc": "Quick 10-min photo stop on the way to the airport.", "tip": "Optional — only if time allows before your flight." }
+  ],
+  "restaurants": [
+    { "name": "Donsadon (Main Branch)", "area": "Nohyeong-dong, Jeju City", "cat": "dinner", "rating": "4.1★", "price": "KRW 32–40k/p (RM 99–124)", "desc": "Classic charcoal-grilled thick Jeju Black Pork neck & belly, cooked tableside.", "tip": "Closed Tuesdays (Annex branch open Tue); walk-in." },
+    { "name": "Suksungdo Jungmun", "area": "Jungmun", "cat": "dinner", "rating": "4.8★", "price": "KRW 35–45k/p (RM 108–139)", "desc": "Jeju's highest-rated wet-aged Black Pork BBQ — 960-hr aged bone-in pork loin.", "tip": "Join the CatchTable waitlist 1–2 hrs ahead; free parking." },
+    { "name": "CHUNSHIM", "area": "Andeok-myeon", "cat": "lunch", "rating": "4.2★", "price": "KRW 35–48k/p (RM 108–148)", "desc": "Meter-long whole grilled Jeju silver hairtail fish, deboned tableside.", "tip": "Closed Thursdays (open Fri); large free parking." },
+    { "name": "Myeongjin Jeonbok Abalone", "area": "Gujwa-eup", "cat": "dinner", "rating": "4.0★", "price": "KRW 18–30k/p (RM 56–93)", "desc": "Oceanfront abalone specialist — sizzling abalone stone-pot rice and butter-grilled abalone.", "tip": "Closed Tuesdays; free parking." },
+    { "name": "Noraba Seafood Noodles", "area": "Aewol", "cat": "lunch", "rating": "4.1★", "price": "KRW 12–16k/p (RM 37–49)", "desc": "Rich seafood ramen loaded with crab, shrimp, mussels and abalone by the ocean.", "tip": "Walk-in; park along the coastal road." },
+    { "name": "Poong Won", "area": "Udo Island", "cat": "lunch", "rating": "4.5★", "price": "KRW 18–25k/p (RM 56–77)", "desc": "Sea-view Udo favorite — Black Pork & Squid stir-fry finished with cheesy Hallasan volcano fried rice.", "tip": "Walk-in." },
+    { "name": "Samseonghyeol Haemultang", "area": "Jeju City", "cat": "dinner", "rating": "4.0★", "price": "KRW 25–35k/p (RM 77–108)", "desc": "Bubbling live seafood hotpot piled with abalone, octopus, clams and crab.", "tip": "Walk-in; dedicated parking lot." },
+    { "name": "Negeori Restaurant", "area": "Seogwipo", "cat": "dinner", "rating": "4.0★", "price": "KRW 18–28k/p (RM 56–87)", "desc": "Home-style local dining — Jeju hairtail fish soup, grilled mackerel, sea urchin soup.", "tip": "Walk-in." },
+    { "name": "Haenyeo Gimbap Main Branch", "area": "Hamdeok", "cat": "lunch", "rating": "4.1★", "price": "KRW 9–13k/p (RM 28–40)", "desc": "Sea-view spot for abalone-innard rice gimbap topped with sea urchin/fish roe.", "tip": "Walk-in; right next to Café Delmoondo." },
+    { "name": "Ujin Haejangguk", "area": "Jeju City", "cat": "breakfast", "rating": "4.1★", "price": "KRW 11–15k/p (RM 34–46)", "desc": "Thick, comforting Jeju bracken-fern and shredded pork soup (Gosari Yukgaejang).", "tip": "Open early morning (~8am); walk-in." }
+  ],
+  "cafes": [
+    { "name": "Abebe Bakery", "area": "Dongmun Market", "cat": "bakery", "desc": "Pillowy cream-filled donuts in Jeju flavors (Udo peanut, hallabong, matcha).", "tip": "Get there early — they sell out." },
+    { "name": "Solbre", "area": "Dongmun Market", "cat": "dessert", "desc": "Sweet Korean traditional rice/bean desserts.", "tip": "Right near Abebe Bakery." },
+    { "name": "Lazy Pump Café", "area": "Aewol", "cat": "coffee", "desc": "Industrial-chic oceanfront café with dramatic rock-coast views.", "tip": "Morning ocean views are the draw." },
+    { "name": "Haejigae Cafe", "area": "Aewol", "cat": "coffee", "desc": "Spacious hanok-inspired bakery with fresh salt bread and floor-to-ceiling sea views.", "tip": "Great for a slow morning." },
+    { "name": "Umu", "area": "Hallim", "cat": "dessert", "desc": "Artisan pudding shop — silky, preservative-free puddings (seaweed jelly, Udo peanut, green tea).", "tip": "Pair with Hyeopjae Beach." },
+    { "name": "Café Delmoondo", "area": "Hamdeok", "cat": "coffee", "desc": "Built directly over Hamdeok's turquoise shallows — slow terrace coffee + warm croissants.", "tip": "Ideal before the Udo ferry." },
+    { "name": "Blanc Rocher", "area": "Udo Island", "cat": "dessert", "desc": "Overlooks Hagosudong Beach — Udo Peanut Ice Cream and peanut cream lattes.", "tip": "The Udo peanut ice cream is a must." },
+    { "name": "Seowipean Bakery", "area": "Seopjikoji", "cat": "bakery", "desc": "Ocean-view bakery right beside Seopjikoji.", "tip": "Stop after the cliff walk." },
+    { "name": "ONE AND ONLY", "area": "Sagye-ri", "cat": "coffee", "desc": "Framed by Sanbangsan behind and the ocean ahead — specialty coffee + relaxed brunch.", "tip": "The scenic midpoint of the west coast." },
+    { "name": "Cafe Gyulkkot Darak", "area": "Seogwipo", "cat": "coffee", "desc": "Stone-walled café in a Jeju tangerine orchard — citrus coffee, tarts, garden photos.", "tip": "Romantic garden seating." },
+    { "name": "Cafe Lucia's", "area": "Andeok/Jungmun", "cat": "coffee", "desc": "Quiet, architecturally refined cliffside café with sweeping southern-coast views.", "tip": "Perfect after a resort breakfast." },
+    { "name": "Terarosa Coffee", "area": "Seogwipo", "cat": "coffee", "desc": "One of Korea's finest specialty roasteries — pour-over + sourdough in a brick-and-citrus-grove space.", "tip": "Great farewell coffee before the airport drive." }
+  ],
+  "hotels": [
+    { "name": "LOTTE City Hotel Jeju", "area": "Nohyeong-dong, Jeju City", "tier": "moderate", "price": "KRW 150–210k/night (RM 465–650)", "desc": "Top comfort + location, 10 min from airport; free parking, rooftop pool.", "tip": "Near Donsadon and Ollae Guksu." },
+    { "name": "Shilla Stay Jeju", "area": "Nohyeong-dong, Jeju City", "tier": "moderate", "price": "KRW 130–185k/night (RM 400–570)", "desc": "Crisp Shilla bedding, rooftop bar, walkable dining.", "tip": "Free garage, but fills late at night." },
+    { "name": "Hotel RegentMarine The Blue", "area": "Old-town waterfront, Jeju City", "tier": "moderate", "price": "KRW 100–150k/night (RM 310–465)", "desc": "Budget-moderate waterfront, 10 min walk to Dongmun Market.", "tip": "Free self-parking." },
+    { "name": "Parnas Hotel Jeju", "area": "Jungmun", "tier": "luxury", "price": "KRW 380–550k/night (RM 1,175–1,700)", "desc": "2022 modern romance — 110m oceanfront infinity pool, private terraces, daily minibar.", "tip": "Breakfast KRW 70k/adult if not bundled." },
+    { "name": "The Shilla Jeju", "area": "Jungmun", "tier": "luxury", "price": "KRW 450–700k/night (RM 1,390–2,165)", "desc": "Iconic cliffside classic — heated pools till midnight, coastal trails.", "tip": "Parkview breakfast KRW 80k/adult." },
+    { "name": "JW Marriott Jeju Resort & Spa", "area": "Seogwipo", "tier": "luxury", "price": "KRW 850k–1.2M+/night (RM 2,625–3,710+)", "desc": "Ultra-luxury volcanic cliffside sanctuary, heated infinity pools, intimate.", "tip": "Breakfast KRW 72k/adult; valet KRW 25k/day." }
+  ]
+}

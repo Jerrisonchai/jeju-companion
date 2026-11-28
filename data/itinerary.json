@@ -1,0 +1,99 @@
+{
+  "trip": {
+    "title": "Jeju Island — Couples Trip",
+    "dates": "12–17 April 2027",
+    "travelers": "Jerrison + wife, Bruce + wife (4 pax)",
+    "currency": { "code": "KRW", "ratePerMYR": 323.6, "rateNote": "as of late Nov 2026, static/manual" }
+  },
+  "days": [
+    {
+      "day": 1,
+      "date": "Monday, 12 April 2027",
+      "title": "Arrival & Jeju City Welcome",
+      "base": "Jeju City",
+      "totalKm": "~25 km",
+      "totalDrive": "~40 min",
+      "stops": [
+        { "time": "14:30–16:00", "title": "Arrival & Car Pickup", "place": "Jeju International Airport", "cat": "transit", "drive": "—", "note": "Immigration + shuttle to rental hub + load Santa Fe/Carnival (~90 min)." },
+        { "time": "16:00–17:00", "title": "Hotel Check-In", "place": "Jeju City (LOTTE City / Shilla Stay / RegentMarine)", "cat": "stay", "drive": "10–15 min", "note": "Freshen up (~60 min)." },
+        { "time": "17:00–18:30", "title": "Evening Stroll & Pastries", "place": "Dongmun Traditional Market", "cat": "food", "drive": "15 min", "note": "Abebe Bakery cream donuts + Solbre sweets (~90 min)." },
+        { "time": "19:00–20:45", "title": "Welcome Dinner — Black Pork BBQ", "place": "Donsadon (Main Branch)", "cat": "dinner", "drive": "15 min", "note": "Charcoal-grilled Jeju Black Pork (~105 min)." }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "Tuesday, 13 April 2027",
+      "title": "Relaxed Northwest Coast (Aewol & Hallim)",
+      "base": "Jeju City",
+      "totalKm": "~75 km",
+      "totalDrive": "~1 hr 40 min",
+      "stops": [
+        { "time": "09:30–10:45", "title": "Morning Oceanfront Coffee", "place": "Lazy Pump Café / Haejigae Cafe (Aewol)", "cat": "coffee", "drive": "30 min", "note": "Slow coffee + pastries over the water (~75 min)." },
+        { "time": "11:00–12:15", "title": "Seafood Ramen Lunch", "place": "Noraba Seafood Noodles (Aewol)", "cat": "lunch", "drive": "5–10 min", "note": "Oceanfront Jeju seafood ramen (~75 min)." },
+        { "time": "12:35–14:30", "title": "Beaches & Artisan Pudding", "place": "Hyeopjae & Geumneung Beach + Umu", "cat": "beach", "drive": "20 min", "note": "Seaside walk + Jeju-ingredient pudding (~2 hrs)." },
+        { "time": "15:10–17:30", "title": "Afternoon Rest", "place": "Jeju City Hotel", "cat": "rest", "drive": "40 min", "note": "Relax / nap / recharge (~2 hrs)." },
+        { "time": "18:00–19:30", "title": "Seafood Hotpot Dinner", "place": "Samseonghyeol Haemultang", "cat": "dinner", "drive": "10 min", "note": "Live seafood hotpot (~90 min)." }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "Wednesday, 14 April 2027",
+      "title": "East Jeju & Udo Island",
+      "base": "Jeju City",
+      "totalKm": "~115 km",
+      "totalDrive": "~2 hr 10 min",
+      "stops": [
+        { "time": "08:30–09:45", "title": "Morning Beach Coffee + Haenyeo Gimbap", "place": "Café Delmoondo (Hamdeok)", "cat": "coffee", "drive": "25 min", "note": "Coffee over emerald water + abalone gimbap next door (~75 min)." },
+        { "time": "10:20–15:00", "title": "Udo Island Excursion", "place": "Seongsan Pohang Terminal → Udo", "cat": "island", "drive": "35 min", "note": "Ferry (KRW 10,500/p, 15 min) + Coastal Tour Bus. Lunch at Poong Won + Blanc Rocher peanut ice cream (~4.5 hrs)." },
+        { "time": "15:15–16:30", "title": "Cliffside & Canola Walk", "place": "Seopjikoji + Seowipean Bakery", "cat": "scenic", "drive": "15 min", "note": "Easy coastal headland + canola flowers, skip crater climb (~75 min)." },
+        { "time": "17:00–18:15", "title": "Abalone Stone-Pot Rice", "place": "Myeongjin Jeonbok Abalone (Gujwa-eup)", "cat": "dinner", "drive": "20 min", "note": "Sizzling abalone stone-pot rice (~75 min), then 50 min back to hotel." }
+      ]
+    },
+    {
+      "day": 4,
+      "date": "Thursday, 15 April 2027",
+      "title": "West-to-South Scenic Transfer → Luxury Resort",
+      "base": "Jeju City → Jungmun/Seogwipo",
+      "totalKm": "~95 km",
+      "totalDrive": "~2 hr 10 min",
+      "stops": [
+        { "time": "08:30–09:15", "title": "Check-Out & Luggage Load", "place": "Jeju City Hotel", "cat": "transit", "drive": "—", "note": "Optional Ujin Haejangguk breakfast (~45 min)." },
+        { "time": "10:15–11:15", "title": "Sinchang Windmill + Singgyemul Park", "place": "Sinchang-ri", "cat": "scenic", "drive": "55 min", "note": "Seaside boardwalk + tidal spring pool + lighthouse (~60 min, free)." },
+        { "time": "11:45–13:15", "title": "Yongmeori Coast + Sanbangsan", "place": "Sagye-ri", "cat": "scenic", "drive": "25 min", "note": "Layered volcanic cliff (KRW 2,000, tidal check) + canola fields (~90 min)." },
+        { "time": "13:15–14:30", "title": "Scenic Brunch & Coffee", "place": "ONE AND ONLY (Sagye-ri)", "cat": "coffee", "drive": "3 min", "note": "Between Sanbangsan and the ocean (~75 min)." },
+        { "time": "15:00–16:15", "title": "Tangerine Orchard Café", "place": "Cafe Gyulkkot Darak (Seogwipo)", "cat": "coffee", "drive": "30 min", "note": "Citrus coffee, tarts, garden photos (~75 min)." },
+        { "time": "16:45–18:30", "title": "Luxury Resort Check-In", "place": "Parnas / Shilla / JW Marriott", "cat": "stay", "drive": "20 min", "note": "Sunset ocean views (~105 min)." },
+        { "time": "19:00–20:45", "title": "Aged Black Pork Dinner", "place": "Suksungdo Jungmun Branch", "cat": "dinner", "drive": "10 min", "note": "960-hr aged bone-in black pork; CatchTable waitlist (~105 min)." }
+      ]
+    },
+    {
+      "day": 5,
+      "date": "Friday, 16 April 2027",
+      "title": "Southern Jeju & Luxury Resort Slow Day",
+      "base": "Jungmun / Seogwipo",
+      "totalKm": "~45 km",
+      "totalDrive": "~1 hr 15 min",
+      "stops": [
+        { "time": "08:30–10:30", "title": "Leisurely Resort Morning", "place": "Luxury Resort", "cat": "stay", "drive": "—", "note": "Buffet breakfast + heated infinity pool / spa (~2 hrs)." },
+        { "time": "10:45–11:45", "title": "Cliffside Coffee", "place": "Cafe Lucia's (Andeok/Jungmun)", "cat": "coffee", "drive": "15 min", "note": "Southern coastline views (~60 min)." },
+        { "time": "12:00–13:15", "title": "Whole Hairtail Fish Lunch", "place": "CHUNSHIM (Andeok-myeon)", "cat": "lunch", "drive": "10 min", "note": "Meter-long grilled silver hairtail, deboned tableside (~75 min)." },
+        { "time": "13:30–14:20", "title": "Volcanic Cliff Walk", "place": "Jusangjeolli Cliff", "cat": "scenic", "drive": "15 min", "note": "Hexagonal basalt pillars (KRW 2,000, ~50 min)." },
+        { "time": "14:40–16:30", "title": "Waterfall & Covered Market", "place": "Cheonjiyeon Waterfall + Maeil Olle Market", "cat": "scenic", "drive": "20 min", "note": "Flat forest walk (KRW 2,000) + hallabong juice + snacks (~110 min)." },
+        { "time": "17:00–21:00", "title": "Sunset & Farewell Dinner", "place": "Negeori Restaurant / resort", "cat": "dinner", "drive": "20 min", "note": "Sunset drinks + home-style Jeju seafood dinner." }
+      ]
+    },
+    {
+      "day": 6,
+      "date": "Saturday, 17 April 2027",
+      "title": "Farewell Coffee & Flight Home",
+      "base": "Seogwipo → Airport",
+      "totalKm": "~45 km",
+      "totalDrive": "~1 hr 10 min",
+      "stops": [
+        { "time": "08:00–09:30", "title": "Final Resort Breakfast & Check-Out", "place": "Luxury Resort", "cat": "stay", "drive": "—", "note": "Unhurried breakfast + pack (~90 min)." },
+        { "time": "09:45–10:45", "title": "Farewell Specialty Coffee", "place": "Terarosa Coffee (Seogwipo)", "cat": "coffee", "drive": "15 min", "note": "Pour-over + sourdough in citrus grove (skip if morning flight)." },
+        { "time": "10:45–12:00", "title": "Drive North to Airport", "place": "Jeju International Airport", "cat": "transit", "drive": "55–60 min", "note": "Pyeonghwa-ro (Hwy 1135). Optional Dodu-dong Rainbow stop. Return car." }
+      ]
+    }
+  ]
+}
