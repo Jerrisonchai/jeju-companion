@@ -1,5 +1,5 @@
 // Jeju Companion — v1.0.0
-const APP_VERSION = "1.0.0";
+const APP_VERSION = "1.0.1";
 
 const state = {
   page: "itinerary",
@@ -162,7 +162,7 @@ function renderCurrency() {
       <div style="font-size:11px;color:var(--muted);margin-top:6px">Mental shortcut: ~300 KRW per RM.</div>
     </div>
     <div class="card"><h2>💰 Budget tracker</h2>
-      <div class="convert-row"><input id="expenseAmt" type="number" placeholder="Amount (RM)"><input id="expenseNote" placeholder="What?"></div>
+      <div class="convert-row"><input id="expenseAmt" type="number" inputmode="decimal" placeholder="Amount RM"><input id="expenseNote" placeholder="Note" maxlength="24"></div>
       <button class="upload-btn" id="addExpense">Add expense</button>
       <div id="budgetList"></div>
     </div>`;

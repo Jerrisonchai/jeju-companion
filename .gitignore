@@ -11,3 +11,5 @@ _p4_*.png
 _p5_*.png
 _p_*.png
 .vercel/
+
+.vercel
