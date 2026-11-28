@@ -1,0 +1,30 @@
+{
+  "title": "The Story of Jeju",
+  "intro": "A quick history of the island you're about to explore — where it came from, how it got its name, and the lives (and hardships) that shaped it.",
+  "sections": [
+    {
+      "heading": "🌋 Origin",
+      "text": "Jeju is a volcanic island, born from eruptions that began roughly 2 million years ago. At its heart rises Hallasan (한라산, 1,947m), a dormant shield volcano and South Korea's highest peak — surrounded by over 360 smaller volcanic cones called 'oreum'. The island spans roughly 73km east–west and 31km north–south, with a rugged basalt coastline."
+    },
+    {
+      "heading": "📛 Name Meaning",
+      "text": "Jeju was once the independent kingdom of Tamna (탐라), thriving on maritime trade before being absorbed into the Korean kingdoms (Goryeo, then Joseon) around the 12th–15th centuries. The name 'Jeju' (제주) roughly means 'province across the sea' (濟 to cross + 州 province). Europeans later called it 'Quelpart'."
+    },
+    {
+      "heading": "🧑‍🌾 Main Occupations",
+      "text": "Historically, life was hard on Jeju — rocky volcanic soil and fierce winds made farming difficult. Islanders survived through tangerine (citrus) farming, barley agriculture, fishing, livestock (the famous Jeju black pig and Jeju horse), and the legendary haenyeo (해녀) — female free-divers who harvest abalone, seaweed and sea urchin from the cold sea without oxygen tanks. Today the economy is driven by tourism, tangerines (Jeju grows ~95% of Korea's supply), seafood, and green tea."
+    },
+    {
+      "heading": "🌟 What Jeju Is Famous For",
+      "text": "Hallasan and Seongsan Ilchulbong (Sunrise Peak), both part of the UNESCO-listed 'Jeju Volcanic Island and Lava Tubes'. The haenyeo culture (UNESCO Intangible Heritage). Tangerines and the hallabong citrus. Jeju black pork. The dol hareubang (돌하르방) stone grandfather statues — Jeju's iconic symbol. The Olle walking trails. And its dramatic wind-swept coastline of black volcanic rock."
+    },
+    {
+      "heading": "⚠️ Disaster History",
+      "text": "Jeju's darkest chapter is the 4.3 Incident (제주 4·3 사건, 1948–1954) — a mass uprising and brutal suppression that left tens of thousands dead, now memorialised at the Jeju 4.3 Peace Park. Geologically, Hallasan is dormant (last eruption ~5,000 years ago), not extinct. The island also sits in the path of seasonal typhoons (mostly July–September), and its rocky, wind-battered land made subsistence living a constant struggle for centuries."
+    },
+    {
+      "heading": "🍊 When Life Gives You Tangerines",
+      "text": "This 2025 Netflix drama (starring IU as haenyeo Ae-sun and Park Bo-gum as Gwan-sik) is set in 1960s–70s Jeju. It follows a young free-diving woman and the man who returns to the island — a story of love, loss, and tangerine farming that unfolds against Jeju's orchards, volcanic coastline, and haenyeo culture. Watching it (or just carrying its warm, bittersweet mood) makes this island feel alive in a whole new way."
+    }
+  ]
+}

@@ -3,8 +3,8 @@
   --card: #ffffff;
   --ink: #1a2b2e;
   --muted: #6b7c80;
-  --accent: #0b7285;
-  --accent-soft: #e3f2f5;
+  --accent: #d96f1f;
+  --accent-soft: #fde8d2;
   --line: #e2eaec;
   --coffee: #a05a2c;
   --food: #c0392b;
@@ -37,9 +37,10 @@ body {
 }
 
 /* Top bar */
-.topbar { padding: 18px 16px 12px; background: linear-gradient(135deg, #0b7285, #1098ad); color: #fff; }
+.topbar { padding: 18px 16px 12px; background: linear-gradient(135deg, #e8772e, #f4a259); color: #fff; }
 .topbar h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
-.topbar .trip-dates { font-size: 13px; opacity: 0.9; margin-top: 2px; }
+.topbar .trip-dates { font-size: 13px; opacity: 0.95; margin-top: 2px; }
+.topbar .tagline { font-size: 13px; font-style: italic; opacity: 0.95; margin-top: 5px; }
 
 /* Day tabs */
 .day-tabs, .sub-tabs {
@@ -95,6 +96,12 @@ body {
 .stop .place { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
 .stop .note { font-size: 13px; line-height: 1.45; }
 .stop .drive { display: block; margin-top: 8px; font-size: 12px; color: var(--accent); font-weight: 600; }
+
+/* History */
+.history-intro { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.55; }
+.history-sec { margin-bottom: 14px; }
+.history-sec h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.history-sec p { font-size: 13px; line-height: 1.6; color: var(--ink); }
 
 /* Bottom nav */
 .bottom-nav {

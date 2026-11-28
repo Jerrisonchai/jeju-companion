@@ -1,4 +1,4 @@
-const CACHE = "jeju-v1.0.1";
+const CACHE = "jeju-v1.1.0";
 const ASSETS = [
   "/",
   "/index.html",
@@ -8,6 +8,7 @@ const ASSETS = [
   "/data/destinations.json",
   "/data/checklist.json",
   "/data/guidelines.json",
+  "/data/history.json",
   "/manifest.json",
 ];
 

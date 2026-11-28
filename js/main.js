@@ -1,5 +1,5 @@
 // Jeju Companion — v1.0.0
-const APP_VERSION = "1.0.1";
+const APP_VERSION = "1.1.0";
 
 const state = {
   page: "itinerary",
@@ -68,7 +68,9 @@ function renderPlaces() {
   const c = document.getElementById("content");
   const cats = ["all", "attractions", "restaurants", "cafes", "hotels"];
   const labels = { all: "All", attractions: "Attractions", restaurants: "Food", cafes: "Cafés", hotels: "Hotels" };
-  c.innerHTML = `
+  const H = state.data.history;
+  const historyHTML = H ? `<div class="card"><h2>📜 ${esc(H.title)}</h2><div class="history-intro">${esc(H.intro)}</div>${H.sections.map(s => `<div class="history-sec"><h3>${esc(s.heading)}</h3><p>${esc(s.text)}</p></div>`).join("")}</div>` : "";
+  c.innerHTML = historyHTML + `
     <input class="search-bar" id="placeSearch" placeholder="Search places…" value="${esc(state.placeQuery)}">
     <div class="filter-row">${cats.map(k => `<button class="filter-chip ${state.placeFilter === k ? "active" : ""}" data-f="${k}">${labels[k]}</button>`).join("")}</div>
     <div id="placeList"></div>`;
@@ -316,6 +318,7 @@ async function init() {
     state.data.destinations = await loadJSON("data/destinations.json");
     state.data.checklist = await loadJSON("data/checklist.json");
     state.data.guidelines = await loadJSON("data/guidelines.json");
+    state.data.history = await loadJSON("data/history.json");
   } catch (e) {
     document.getElementById("content").innerHTML = `<div class="empty">Failed to load data.<br><small>${esc(e.message)}</small></div>`;
     return;
