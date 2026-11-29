@@ -1,59 +1,60 @@
-// Jeju Companion — publication-grade route map (v1.3.0)
+// Jeju Companion — publication-grade route map
 // Google-Maps-style: geography scales on zoom, annotations stay fixed size.
+// (LANG + L() are defined globally in main.js)
 
 const MAP_DAYS = [
-  { day: 1, color: "#1E3A8A", name: "North Arrival", total: "~40 min", dashed: false, thick: false,
+  { day: 1, color: "#1E3A8A", name: { en: "North Arrival", zh: "北部抵达", ko: "북부 도착" }, total: "~40 min", dashed: false, thick: false,
     route: [
-      { label: "Jeju Int'l Airport", x: 435, y: 255, type: "airport" },
-      { label: "Jeju City Hotel", x: 455, y: 263, drive: "15 min", type: "base" },
-      { label: "Dongmun Market", x: 466, y: 271, drive: "15 min" },
-      { label: "Donsadon BBQ", x: 452, y: 277, drive: "15 min" },
-      { label: "Jeju City Hotel", x: 455, y: 263, drive: "10 min", type: "base" },
+      { label: { en: "Jeju Int'l Airport", zh: "济州国际机场", ko: "제주국제공항" }, x: 435, y: 255, type: "airport" },
+      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, x: 455, y: 263, drive: "15 min", type: "base" },
+      { label: { en: "Dongmun Market", zh: "东门市场", ko: "동문시장" }, x: 466, y: 271, drive: "15 min" },
+      { label: { en: "Donsadon BBQ", zh: "豚舍豚烧烤", ko: "돈사돈 BBQ" }, x: 452, y: 277, drive: "15 min" },
+      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, x: 455, y: 263, drive: "10 min", type: "base" },
     ] },
-  { day: 2, color: "#0D9488", name: "Northwest Coast", total: "~1 hr 40 min", dashed: false, thick: false,
+  { day: 2, color: "#0D9488", name: { en: "Northwest Coast", zh: "西北海岸", ko: "북서 해안" }, total: "~1 hr 40 min", dashed: false, thick: false,
     route: [
-      { label: "Jeju City Hotel", x: 455, y: 263, type: "base" },
-      { label: "Aewol Coast", x: 325, y: 255, drive: "30 min" },
-      { label: "Noraba Seafood", x: 314, y: 262, drive: "10 min" },
-      { label: "Hyeopjae & Umu", x: 220, y: 290, drive: "20 min" },
-      { label: "Samseonghyeol Hotpot", x: 460, y: 278, drive: "40 min" },
-      { label: "Jeju City Hotel", x: 455, y: 263, drive: "10 min", type: "base" },
+      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, x: 455, y: 263, type: "base" },
+      { label: { en: "Aewol Coast", zh: "涯月海岸", ko: "애월 해안" }, x: 325, y: 255, drive: "30 min" },
+      { label: { en: "Noraba Seafood", zh: "Noraba 海鲜", ko: "노라바 해물" }, x: 314, y: 262, drive: "10 min" },
+      { label: { en: "Hyeopjae & Umu", zh: "挟才与 Umu", ko: "협재 & 우무" }, x: 220, y: 290, drive: "20 min" },
+      { label: { en: "Samseonghyeol Hotpot", zh: "三姓穴火锅", ko: "삼성혈 전골" }, x: 460, y: 278, drive: "40 min" },
+      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, x: 455, y: 263, drive: "10 min", type: "base" },
     ] },
-  { day: 3, color: "#E11D48", name: "East Loop & Udo", total: "~2 hr 10 min", dashed: false, thick: false,
+  { day: 3, color: "#E11D48", name: { en: "East Loop & Udo", zh: "东部环线与牛岛", ko: "동부 루프 & 우도" }, total: "~2 hr 10 min", dashed: false, thick: false,
     route: [
-      { label: "Jeju City Hotel", x: 455, y: 263, type: "base" },
-      { label: "Hamdeok Beach", x: 575, y: 258, drive: "25 min" },
-      { label: "Seongsan Ferry", x: 735, y: 340, drive: "35 min" },
-      { label: "Udo Island", x: 788, y: 316, drive: "ferry", ferry: true },
-      { label: "Seopjikoji", x: 728, y: 366, drive: "15 min" },
-      { label: "Myeongjin Abalone", x: 648, y: 306, drive: "20 min" },
-      { label: "Jeju City Hotel", x: 455, y: 263, drive: "50 min", type: "base" },
+      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, x: 455, y: 263, type: "base" },
+      { label: { en: "Hamdeok Beach", zh: "咸德海滩", ko: "함덕 해변" }, x: 575, y: 258, drive: "25 min" },
+      { label: { en: "Seongsan Ferry", zh: "城山渡轮", ko: "성산 페리" }, x: 735, y: 340, drive: "35 min" },
+      { label: { en: "Udo Island", zh: "牛岛", ko: "우도" }, x: 788, y: 316, drive: "ferry", ferry: true },
+      { label: { en: "Seopjikoji", zh: "涉地可支", ko: "섭지코지" }, x: 728, y: 366, drive: "15 min" },
+      { label: { en: "Myeongjin Abalone", zh: "明珍鲍鱼", ko: "명진전복" }, x: 648, y: 306, drive: "20 min" },
+      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, x: 455, y: 263, drive: "50 min", type: "base" },
     ] },
-  { day: 4, color: "#D97706", name: "West→South Transfer", total: "~2 hr 10 min", dashed: false, thick: true,
+  { day: 4, color: "#D97706", name: { en: "West→South Transfer", zh: "西至南转移", ko: "서→남 이동" }, total: "~2 hr 10 min", dashed: false, thick: true,
     route: [
-      { label: "Jeju City Hotel", x: 455, y: 263, type: "base" },
-      { label: "Sinchang Windmill", x: 200, y: 402, drive: "55 min" },
-      { label: "Yongmeori & Sanbangsan", x: 256, y: 438, drive: "25 min" },
-      { label: "Cafe Gyulkkot Darak", x: 380, y: 470, drive: "30 min" },
-      { label: "Jungmun Resort", x: 446, y: 486, drive: "20 min", type: "base" },
-      { label: "Suksungdo BBQ", x: 452, y: 480, drive: "10 min" },
-      { label: "Jungmun Resort", x: 446, y: 486, drive: "10 min", type: "base" },
+      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, x: 455, y: 263, type: "base" },
+      { label: { en: "Sinchang Windmill", zh: "新昌风车", ko: "신창 풍차" }, x: 200, y: 402, drive: "55 min" },
+      { label: { en: "Yongmeori & Sanbangsan", zh: "龙头海岸与山房山", ko: "용머리 & 산방산" }, x: 256, y: 438, drive: "25 min" },
+      { label: { en: "Cafe Gyulkkot Darak", zh: "橘花多乐咖啡", ko: "귤꽃다락 카페" }, x: 380, y: 470, drive: "30 min" },
+      { label: { en: "Jungmun Resort", zh: "中文度假村", ko: "중문 리조트" }, x: 446, y: 486, drive: "20 min", type: "base" },
+      { label: { en: "Suksungdo BBQ", zh: "熟成道烧烤", ko: "숙성도 BBQ" }, x: 452, y: 480, drive: "10 min" },
+      { label: { en: "Jungmun Resort", zh: "中文度假村", ko: "중문 리조트" }, x: 446, y: 486, drive: "10 min", type: "base" },
     ] },
-  { day: 5, color: "#7C3AED", name: "South Luxury Cluster", total: "~1 hr 15 min", dashed: false, thick: false,
+  { day: 5, color: "#7C3AED", name: { en: "South Luxury Cluster", zh: "南部豪华集群", ko: "남부 럭셔리 클러스터" }, total: "~1 hr 15 min", dashed: false, thick: false,
     route: [
-      { label: "Jungmun Resort", x: 446, y: 486, type: "base" },
-      { label: "Cafe Lucia's", x: 415, y: 478, drive: "15 min" },
-      { label: "CHUNSHIM Hairtail", x: 435, y: 482, drive: "10 min" },
-      { label: "Jusangjeolli Cliff", x: 440, y: 476, drive: "15 min" },
-      { label: "Cheonjiyeon Waterfall", x: 476, y: 488, drive: "20 min" },
-      { label: "Negeori Restaurant", x: 470, y: 485, drive: "20 min" },
+      { label: { en: "Jungmun Resort", zh: "中文度假村", ko: "중문 리조트" }, x: 446, y: 486, type: "base" },
+      { label: { en: "Cafe Lucia's", zh: "Lucia's 咖啡", ko: "카페 루시아스" }, x: 415, y: 478, drive: "15 min" },
+      { label: { en: "CHUNSHIM Hairtail", zh: "春心带鱼", ko: "춘심 갈치" }, x: 435, y: 482, drive: "10 min" },
+      { label: { en: "Jusangjeolli Cliff", zh: "柱状节理带", ko: "주상절리대" }, x: 440, y: 476, drive: "15 min" },
+      { label: { en: "Cheonjiyeon Waterfall", zh: "天地渊瀑布", ko: "천지연폭포" }, x: 476, y: 488, drive: "20 min" },
+      { label: { en: "Negeori Restaurant", zh: "四街餐厅", ko: "네거리 식당" }, x: 470, y: 485, drive: "20 min" },
     ] },
-  { day: 6, color: "#475569", name: "South→North Departure", total: "~1 hr 10 min", dashed: true, thick: false,
+  { day: 6, color: "#475569", name: { en: "South→North Departure", zh: "南至北返程", ko: "남→북 출발" }, total: "~1 hr 10 min", dashed: true, thick: false,
     route: [
-      { label: "Jungmun Resort", x: 446, y: 486, type: "base" },
-      { label: "Terarosa Coffee", x: 462, y: 476, drive: "15 min" },
-      { label: "Dodu-dong Rainbow", x: 440, y: 252, drive: "55 min" },
-      { label: "Jeju Int'l Airport", x: 435, y: 255, drive: "10 min", type: "airport" },
+      { label: { en: "Jungmun Resort", zh: "中文度假村", ko: "중문 리조트" }, x: 446, y: 486, type: "base" },
+      { label: { en: "Terarosa Coffee", zh: "Terarosa 咖啡", ko: "테라로사 커피" }, x: 462, y: 476, drive: "15 min" },
+      { label: { en: "Dodu-dong Rainbow", zh: "道头洞彩虹", ko: "도두동 무지개" }, x: 440, y: 252, drive: "55 min" },
+      { label: { en: "Jeju Int'l Airport", zh: "济州国际机场", ko: "제주국제공항" }, x: 435, y: 255, drive: "10 min", type: "airport" },
     ] },
 ];
 
@@ -93,8 +94,8 @@ function renderJejuMap(container) {
 
   container.innerHTML = `
     <div class="map-header">
-      <div class="map-title">JEJU ISLAND 6D5N SELF-DRIVE ROUTE MAP</div>
-      <div class="map-sub">12–17 April 2027 · 2 Couples · Zero-Backtracking Loop</div>
+      <div class="map-title">${L({en:"JEJU ISLAND 6D5N SELF-DRIVE ROUTE MAP", zh:"济州岛 6天5夜自驾路线图", ko:"제주도 6박5일 자차 여행 루트 지도"})}</div>
+      <div class="map-sub">${L({en:"12–17 April 2027 · 2 Couples · Zero-Backtracking Loop", zh:"2027年4月12–17日 · 两对情侣 · 零折返环线", ko:"2027년 4월 12–17일 · 두 커플 · 제로 백트래킹 루프"})}</div>
     </div>
     <div class="map-stage" id="mapStage">
       <div id="mapSvgWrap"></div>
@@ -108,9 +109,9 @@ function renderJejuMap(container) {
       <button id="zoomReset" class="zbtn">⤢</button>
     </div>
     <div class="map-legend" id="mapLegend">
-      <div class="legend-title">Routes</div>
-      <button class="legend-all active" id="legendAll">All 6 days</button>
-      ${MAP_DAYS.map(d => `<button class="legend-item" data-day="${d.day}" style="--c:${d.color}"><span class="swatch" style="background:${d.color}"></span><span class="lname">Day ${d.day} · ${d.name}</span><span class="ltime">${d.total}</span></button>`).join("")}
+      <div class="legend-title">${L({en:"Routes", zh:"路线", ko:"루트"})}</div>
+      <button class="legend-all active" id="legendAll">${L({en:"All 6 days", zh:"全部6天", ko:"6일 전체"})}</button>
+      ${MAP_DAYS.map(d => `<button class="legend-item" data-day="${d.day}" style="--c:${d.color}"><span class="swatch" style="background:${d.color}"></span><span class="lname">Day ${d.day} · ${L(d.name)}</span><span class="ltime">${d.total}</span></button>`).join("")}
     </div>`;
 
   const stage = container.querySelector("#mapStage");
@@ -143,7 +144,7 @@ function renderJejuMap(container) {
         if (s.type === "base") return;
         num++;
         els.push({ kind: "pin", gx: s.x, gy: s.y, color: d.color, n: num });
-        els.push({ kind: "label", gx: s.x, gy: s.y, text: s.label, dy: s.y > 380 ? 22 : -16 });
+        els.push({ kind: "label", gx: s.x, gy: s.y, text: L(s.label), dy: s.y > 380 ? 22 : -16 });
       });
       for (let i = 0; i < d.route.length - 1; i++) {
         const a = d.route[i], b = d.route[i + 1];
@@ -153,11 +154,11 @@ function renderJejuMap(container) {
       }
     });
     // bases
-    els.push({ kind: "base", gx: 455, gy: 263, color: "#1E3A8A", text: "Base 1 · Jeju City" });
-    els.push({ kind: "base", gx: 446, gy: 486, color: "#7C3AED", text: "Base 2 · Jungmun/Seogwipo" });
+    els.push({ kind: "base", gx: 455, gy: 263, color: "#1E3A8A", text: L({en:"Base 1 · Jeju City", zh:"基地1 · 济州市", ko:"베이스1 · 제주시"}) });
+    els.push({ kind: "base", gx: 446, gy: 486, color: "#7C3AED", text: L({en:"Base 2 · Jungmun/Seogwipo", zh:"基地2 · 中文/西归浦", ko:"베이스2 · 중문/서귀포"}) });
     // Hallasan + Udo labels (fixed geographic)
-    els.push({ kind: "land", gx: 500, gy: 392, text: "Hallasan" });
-    els.push({ kind: "land", gx: 788, gy: 300, text: "Udo" });
+    els.push({ kind: "land", gx: 500, gy: 392, text: L({en:"Hallasan", zh:"汉拿山", ko:"한라산"}) });
+    els.push({ kind: "land", gx: 788, gy: 300, text: L({en:"Udo", zh:"牛岛", ko:"우도"}) });
 
     els.forEach(e => {
       const el = document.createElement("div");

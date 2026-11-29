@@ -1,56 +1,41 @@
 {
-  "weather": {
-    "title": "April Weather (12–17 Apr)",
-    "items": [
-      "Daytime 16–18°C, nighttime 10–12°C — crisp and cool, ideal for walking.",
-      "Coastal winds make 15°C feel like 11–12°C near cliffs.",
-      "Spring showers: ~77mm across ~11 rainy days — bring a compact umbrella.",
-      "Canola (yuchae) fields in full bloom; cherry blossom past peak."
-    ]
-  },
-  "driving": {
-    "title": "Driving & Navigation",
-    "items": [
-      "International Driving Permit (1949 Geneva) + physical CDL + passport REQUIRED.",
-      "Register 2 drivers on the rental contract (free at LOTTE/SK).",
-      "Use Naver Map or KakaoMap — Google Maps is unreliable in Korea.",
-      "Always select Super CDW / Zero-Excess insurance.",
-      "Jeju roads have narrow volcanic-stone village lanes — drive carefully."
-    ]
-  },
-  "etiquette": {
-    "title": "Culture & Etiquette",
-    "items": [
-      "No tipping culture in Korea.",
-      "Remove shoes at some traditional restaurants/guesthouses.",
-      "Bring cash for small market stalls (some are cash-only).",
-      "Quiet, respectful behavior at natural sites and temples."
-    ]
-  },
-  "emergency": {
-    "title": "Emergency & Useful Info",
-    "items": [
-      "Police: 112 · Ambulance/Fire: 119",
-      "Tourist Helpline: 1330 (English support)",
-      "Download Papago for translation + CatchTable for restaurant queueing"
-    ]
-  },
+  "weather": { "title": { "en": "April Weather (12–17 Apr)", "zh": "四月天气（4月12–17日）", "ko": "4월 날씨(4/12–17)" }, "items": [
+    { "en": "Daytime 16–18°C, nighttime 10–12°C — crisp and cool, ideal for walking.", "zh": "白天16–18°C，夜间10–12°C——清爽凉爽，适合步行。", "ko": "낮 16–18°C, 밤 10–12°C — 선선하고 걷기 좋음." },
+    { "en": "Coastal winds make 15°C feel like 11–12°C near cliffs.", "zh": "海风使崖边 15°C 体感仅 11–12°C。", "ko": "해풍 때문에 절벽 근처 15°C가 11–12°C처럼 느껴짐." },
+    { "en": "Spring showers: ~77mm across ~11 rainy days — bring a compact umbrella.", "zh": "春季阵雨：约77mm、约11个雨天——带上小巧雨伞。", "ko": "봄 소나기: 약 77mm, 약 11일 비 — 접이식 우산 준비." },
+    { "en": "Canola (yuchae) fields in full bloom; cherry blossom past peak.", "zh": "油菜花（yuchae）盛放；樱花已过盛期。", "ko": "유채꽃 만개; 벚꽃은 절정 지남." }
+  ] },
+  "driving": { "title": { "en": "Driving & Navigation", "zh": "驾驶与导航", "ko": "운전 & 내비게이션" }, "items": [
+    { "en": "International Driving Permit (1949 Geneva) + physical CDL + passport REQUIRED.", "zh": "必须持有国际驾照（1949日内瓦）+ 实体驾照 + 护照。", "ko": "국제운전면허(1949 제네바) + 실물 면허 + 여권 필수." },
+    { "en": "Register 2 drivers on the rental contract (free at LOTTE/SK).", "zh": "租车合同登记两名司机（乐天/SK 免费）。", "ko": "렌터카 계약에 운전자 2명 등록(롯데/SK 무료)." },
+    { "en": "Use Naver Map or KakaoMap — Google Maps is unreliable in Korea.", "zh": "使用 Naver Map 或 KakaoMap——谷歌地图在韩国不可靠。", "ko": "네이버지도 또는 카카오맵 사용 — 한국에선 구글맵 부정확." },
+    { "en": "Always select Super CDW / Zero-Excess insurance.", "zh": "务必选择 Super CDW / 零自付额保险。", "ko": "반드시 슈퍼 CDW / 제로 자기부담금 보험 선택." },
+    { "en": "Jeju roads have narrow volcanic-stone village lanes — drive carefully.", "zh": "济州火山石村道狭窄——小心驾驶。", "ko": "제주 마을길은 화산석으로 좁음 — 조심 운전." }
+  ] },
+  "etiquette": { "title": { "en": "Culture & Etiquette", "zh": "文化与礼仪", "ko": "문화 & 예절" }, "items": [
+    { "en": "No tipping culture in Korea.", "zh": "韩国没有小费文化。", "ko": "한국은 팁 문화가 없음." },
+    { "en": "Remove shoes at some traditional restaurants/guesthouses.", "zh": "部分传统餐厅/民宿需脱鞋。", "ko": "일부 전통 식당/게스트하우스에서는 신발을 벗음." },
+    { "en": "Bring cash for small market stalls (some are cash-only).", "zh": "小摊位备现金（部分只收现金）。", "ko": "소규모 노점은 현금 준비(현금 전용도 있음)." },
+    { "en": "Quiet, respectful behavior at natural sites and temples.", "zh": "在自然景点与寺庙保持安静、尊重。", "ko": "자연 명소·사찰에서는 조용히, 예의를 지킴." }
+  ] },
+  "emergency": { "title": { "en": "Emergency & Useful Info", "zh": "紧急与实用信息", "ko": "긴급 & 유용 정보" }, "items": [
+    { "en": "Police: 112 · Ambulance/Fire: 119", "zh": "报警：112 · 急救/火警：119", "ko": "경찰: 112 · 구급/화재: 119" },
+    { "en": "Tourist Helpline: 1330 (English support)", "zh": "旅游热线：1330（英语服务）", "ko": "관광안내: 1330(영어 지원)" },
+    { "en": "Download Papago for translation + CatchTable for restaurant queueing", "zh": "下载 Papago 翻译 + CatchTable 餐厅排队", "ko": "번역은 Papago, 식당 웨이팅은 캐치테이블 다운로드" }
+  ] },
   "phrases": [
-    { "kr": "안녕하세요", "en": "Hello (annyeonghaseyo)" },
-    { "kr": "감사합니다", "en": "Thank you (gamsahamnida)" },
-    { "kr": "얼마예요?", "en": "How much? (eolmayeyo)" },
-    { "kr": "계산해 주세요", "en": "The bill, please (gyesanhae juseyo)" },
-    { "kr": "맛있어요", "en": "It's delicious (masisseoyo)" },
-    { "kr": "화장실 어디예요?", "en": "Where is the toilet? (hwajangsil eodiyeyo)" },
-    { "kr": "영어 하세요?", "en": "Do you speak English? (yeongeo haseyo)" },
-    { "kr": "주차 가능해요?", "en": "Is parking available? (jucha ganeunghaeyo)" }
+    { "kr": "안녕하세요", "en": "Hello (annyeonghaseyo)", "zh": "你好 (annyeonghaseyo)" },
+    { "kr": "감사합니다", "en": "Thank you (gamsahamnida)", "zh": "谢谢 (gamsahamnida)" },
+    { "kr": "얼마예요?", "en": "How much? (eolmayeyo)", "zh": "多少钱？(eolmayeyo)" },
+    { "kr": "계산해 주세요", "en": "The bill, please (gyesanhae juseyo)", "zh": "请结账 (gyesanhae juseyo)" },
+    { "kr": "맛있어요", "en": "It's delicious (masisseoyo)", "zh": "很好吃 (masisseoyo)" },
+    { "kr": "화장실 어디예요?", "en": "Where is the toilet? (hwajangsil eodiyeyo)", "zh": "洗手间在哪里？(hwajangsil eodiyeyo)" },
+    { "kr": "영어 하세요?", "en": "Do you speak English? (yeongeo haseyo)", "zh": "你会说英语吗？(yeongeo haseyo)" },
+    { "kr": "주차 가능해요?", "en": "Is parking available? (jucha ganeunghaeyo)", "zh": "可以停车吗？(jucha ganeunghaeyo)" }
   ],
-  "backup": {
-    "title": "Weather / Closure Backup Plan",
-    "items": [
-      "Yongmeori Coast closed (tide/wind) → view Sanbangsan + canola from road, relax at ONE AND ONLY, or Osulloc Tea Museum + Innisfree (15 min inland).",
-      "Udo ferry cancelled (wind) → Arte Museum Jeju (Aewol) or Snoopy Garden, then Myeongjin abalone lunch.",
-      "Rain → Dongmun / Maeil Olle covered markets; luxury resort pools + Terarosa coffee."
-    ]
-  }
+  "backup": { "title": { "en": "Weather / Closure Backup Plan", "zh": "天气/关闭应急方案", "ko": "날씨/휴관 대비 플랜" }, "items": [
+    { "en": "Yongmeori Coast closed (tide/wind) → view Sanbangsan + canola from road, relax at ONE AND ONLY, or Osulloc Tea Museum + Innisfree (15 min inland).", "zh": "龙头海岸关闭（潮汐/风）→ 从路边看山房山与油菜花，在 ONE AND ONLY 休息，或去 Osulloc 茶博物馆 + Innisfree（内陆15分钟）。", "ko": "용머리해안 휴관(조수/바람) → 도로에서 산방산·유채꽃 감상, ONE AND ONLY 휴식, 또는 오설록 티뮤지엄 + 이니스프리(내륙 15분)." },
+    { "en": "Udo ferry cancelled (wind) → Arte Museum Jeju (Aewol) or Snoopy Garden, then Myeongjin abalone lunch.", "zh": "牛岛渡轮取消（风）→ Arte Museum 济州（涯月）或 Snoopy 花园，然后明珍鲍鱼午餐。", "ko": "우도 페리 취소(바람) → 아르떼뮤지엄 제주(애월) 또는 스누피가든, 이후 명진전복 점심." },
+    { "en": "Rain → Dongmun / Maeil Olle covered markets; luxury resort pools + Terarosa coffee.", "zh": "下雨 → 东门/每日偶来室内市场；豪华度假村泳池 + Terarosa 咖啡。", "ko": "비 → 동문/매일올레 실내시장; 럭셔리 리조트 풀 + 테라로사 커피." }
+  ] }
 }

@@ -1,98 +1,85 @@
 {
   "trip": {
-    "title": "Jeju Island — Couples Trip",
+    "title": { "en": "Jeju Island — Couples Trip", "zh": "济州岛——双人情侣之旅", "ko": "제주도 — 커플 여행" },
     "dates": "12–17 April 2027",
-    "travelers": "Jerrison + wife, Bruce + wife (4 pax)",
-    "currency": { "code": "KRW", "ratePerMYR": 323.6, "rateNote": "as of late Nov 2026, static/manual" }
+    "travelers": { "en": "Jerrison + wife, Bruce + wife (4 pax)", "zh": "Jerrison 夫妇、Bruce 夫妇（4 人）", "ko": "Jerrison 부부, Bruce 부부 (4인)" }
   },
   "days": [
     {
       "day": 1,
-      "date": "Monday, 12 April 2027",
-      "title": "Arrival & Jeju City Welcome",
-      "base": "Jeju City",
-      "totalKm": "~25 km",
-      "totalDrive": "~40 min",
+      "title": { "en": "Arrival & Jeju City Welcome", "zh": "抵达与济州市欢迎", "ko": "도착 및 제주시 환영" }, "date": { "en": "Monday, 12 April 2027", "zh": "4月12日 星期一", "ko": "4월 12일 월요일" },
+      "base": { "en": "Jeju City", "zh": "济州市", "ko": "제주시" },
+      "totalKm": "~25 km", "totalDrive": "~40 min",
       "stops": [
-        { "time": "14:30–16:00", "title": "Arrival & Car Pickup", "place": "Jeju International Airport", "cat": "transit", "drive": "—", "note": "Immigration + shuttle to rental hub + load Santa Fe/Carnival (~90 min)." },
-        { "time": "16:00–17:00", "title": "Hotel Check-In", "place": "Jeju City (LOTTE City / Shilla Stay / RegentMarine)", "cat": "stay", "drive": "10–15 min", "note": "Freshen up (~60 min)." },
-        { "time": "17:00–18:30", "title": "Evening Stroll & Pastries", "place": "Dongmun Traditional Market", "cat": "food", "drive": "15 min", "note": "Abebe Bakery cream donuts + Solbre sweets (~90 min)." },
-        { "time": "19:00–20:45", "title": "Welcome Dinner — Black Pork BBQ", "place": "Donsadon (Main Branch)", "cat": "dinner", "drive": "15 min", "note": "Charcoal-grilled Jeju Black Pork (~105 min)." }
+        { "time": "14:30–16:00", "title": { "en": "Arrival & Car Pickup", "zh": "抵达与取车", "ko": "도착 및 렌터카 픽업" }, "place": { "en": "Jeju International Airport", "zh": "济州国际机场", "ko": "제주국제공항" }, "cat": "transit", "drive": "—", "note": { "en": "Immigration + shuttle to rental hub + load Santa Fe/Carnival (~90 min).", "zh": "入境 + 穿梭巴士前往租车中心 + 装车 Santa Fe/Carnival（约 90 分钟）。", "ko": "입국심사 + 렌터카 셔틀 + 짐 싣기(~90분)." } },
+        { "time": "16:00–17:00", "title": { "en": "Hotel Check-In", "zh": "酒店入住", "ko": "호텔 체크인" }, "place": { "en": "Jeju City (LOTTE City / Shilla Stay / RegentMarine)", "zh": "济州市（乐天城市 / 新罗舒泰 / 丽晶海蓝）", "ko": "제주시 (롯데시티 / 신라스테이 / 레전마린)" }, "cat": "stay", "drive": "10–15 min", "note": { "en": "Freshen up (~60 min).", "zh": "稍作休整（约 60 分钟）。", "ko": "휴식(~60분)." } },
+        { "time": "17:00–18:30", "title": { "en": "Evening Stroll & Pastries", "zh": "傍晚漫步与甜点", "ko": "저녁 산책과 디저트" }, "place": { "en": "Dongmun Traditional Market", "zh": "东门传统市场", "ko": "동문재래시장" }, "cat": "food", "drive": "15 min", "note": { "en": "Abebe Bakery cream donuts + Solbre sweets (~90 min).", "zh": "Abebe 奶油甜甜圈 + Solbre 甜点（约 90 分钟）。", "ko": "아베베 크림도넛 + 솔브레 디저트(~90분)." } },
+        { "time": "19:00–20:45", "title": { "en": "Welcome Dinner — Black Pork BBQ", "zh": "欢迎晚餐——黑猪肉烧烤", "ko": "환영 저녁 — 흑돼지 바베큐" }, "place": { "en": "Donsadon (Main Branch)", "zh": "豚舍豚（总店）", "ko": "돈사돈 (본점)" }, "cat": "dinner", "drive": "15 min", "note": { "en": "Charcoal-grilled Jeju Black Pork (~105 min).", "zh": "炭烤济州黑猪肉（约 105 分钟）。", "ko": "숯불 제주 흑돼지(~105분)." } }
       ]
     },
     {
       "day": 2,
-      "date": "Tuesday, 13 April 2027",
-      "title": "Relaxed Northwest Coast (Aewol & Hallim)",
-      "base": "Jeju City",
-      "totalKm": "~75 km",
-      "totalDrive": "~1 hr 40 min",
+      "title": { "en": "Relaxed Northwest Coast (Aewol & Hallim)", "zh": "轻松西北海岸（涯月与翰林）", "ko": "여유로운 북서 해안 (애월 & 한림)" }, "date": { "en": "Tuesday, 13 April 2027", "zh": "4月13日 星期二", "ko": "4월 13일 화요일" },
+      "base": { "en": "Jeju City", "zh": "济州市", "ko": "제주시" },
+      "totalKm": "~75 km", "totalDrive": "~1 hr 40 min",
       "stops": [
-        { "time": "09:30–10:45", "title": "Morning Oceanfront Coffee", "place": "Lazy Pump Café / Haejigae Cafe (Aewol)", "cat": "coffee", "drive": "30 min", "note": "Slow coffee + pastries over the water (~75 min)." },
-        { "time": "11:00–12:15", "title": "Seafood Ramen Lunch", "place": "Noraba Seafood Noodles (Aewol)", "cat": "lunch", "drive": "5–10 min", "note": "Oceanfront Jeju seafood ramen (~75 min)." },
-        { "time": "12:35–14:30", "title": "Beaches & Artisan Pudding", "place": "Hyeopjae & Geumneung Beach + Umu", "cat": "beach", "drive": "20 min", "note": "Seaside walk + Jeju-ingredient pudding (~2 hrs)." },
-        { "time": "15:10–17:30", "title": "Afternoon Rest", "place": "Jeju City Hotel", "cat": "rest", "drive": "40 min", "note": "Relax / nap / recharge (~2 hrs)." },
-        { "time": "18:00–19:30", "title": "Seafood Hotpot Dinner", "place": "Samseonghyeol Haemultang", "cat": "dinner", "drive": "10 min", "note": "Live seafood hotpot (~90 min)." }
+        { "time": "09:30–10:45", "title": { "en": "Morning Oceanfront Coffee", "zh": "清晨海景咖啡", "ko": "아침 오션뷰 커피" }, "place": { "en": "Lazy Pump Café / Haejigae Cafe (Aewol)", "zh": "Lazy Pump 咖啡 / 海之影咖啡（涯月）", "ko": "레이지펌프 / 해지개 카페 (애월)" }, "cat": "coffee", "drive": "30 min", "note": { "en": "Slow coffee + pastries over the water (~75 min).", "zh": "面朝大海慢慢享用咖啡与糕点（约 75 分钟）。", "ko": "바다를 보며 여유로운 커피(~75분)." } },
+        { "time": "11:00–12:15", "title": { "en": "Seafood Ramen Lunch", "zh": "海鲜拉面午餐", "ko": "해물 라면 점심" }, "place": { "en": "Noraba Seafood Noodles (Aewol)", "zh": "Noraba 海鲜面（涯月）", "ko": "노라바 해물면 (애월)" }, "cat": "lunch", "drive": "5–10 min", "note": { "en": "Oceanfront Jeju seafood ramen (~75 min).", "zh": "海边济州海鲜拉面（约 75 分钟）。", "ko": "오션뷰 제주 해물 라면(~75분)." } },
+        { "time": "12:35–14:30", "title": { "en": "Beaches & Artisan Pudding", "zh": "海滩与手工布丁", "ko": "해변과 수제 푸딩" }, "place": { "en": "Hyeopjae & Geumneung Beach + Umu", "zh": "挟才与金陵海滩 + Umu", "ko": "협재 & 금능 해수욕장 + 우무" }, "cat": "beach", "drive": "20 min", "note": { "en": "Seaside walk + Jeju-ingredient pudding (~2 hrs).", "zh": "海边漫步 + 济州食材布丁（约 2 小时）。", "ko": "해변 산책 + 제주 재료 푸딩(~2시간)." } },
+        { "time": "15:10–17:30", "title": { "en": "Afternoon Rest", "zh": "下午休息", "ko": "오후 휴식" }, "place": { "en": "Jeju City Hotel", "zh": "济州市酒店", "ko": "제주시 호텔" }, "cat": "rest", "drive": "40 min", "note": { "en": "Relax / nap / recharge (~2 hrs).", "zh": "放松 / 小憩 / 充电（约 2 小时）。", "ko": "휴식 / 낮잠 / 재충전(~2시간)." } },
+        { "time": "18:00–19:30", "title": { "en": "Seafood Hotpot Dinner", "zh": "海鲜火锅晚餐", "ko": "해물 전골 저녁" }, "place": { "en": "Samseonghyeol Haemultang", "zh": "三姓穴海鲜汤", "ko": "삼성혈 해물탕" }, "cat": "dinner", "drive": "10 min", "note": { "en": "Live seafood hotpot (~90 min).", "zh": "鲜活海鲜火锅（约 90 分钟）。", "ko": "활어 해물탕(~90분)." } }
       ]
     },
     {
       "day": 3,
-      "date": "Wednesday, 14 April 2027",
-      "title": "East Jeju & Udo Island",
-      "base": "Jeju City",
-      "totalKm": "~115 km",
-      "totalDrive": "~2 hr 10 min",
+      "title": { "en": "East Jeju & Udo Island", "zh": "济州东部与牛岛", "ko": "동부 제주 & 우도" }, "date": { "en": "Wednesday, 14 April 2027", "zh": "4月14日 星期三", "ko": "4월 14일 수요일" },
+      "base": { "en": "Jeju City", "zh": "济州市", "ko": "제주시" },
+      "totalKm": "~115 km", "totalDrive": "~2 hr 10 min",
       "stops": [
-        { "time": "08:30–09:45", "title": "Morning Beach Coffee + Haenyeo Gimbap", "place": "Café Delmoondo (Hamdeok)", "cat": "coffee", "drive": "25 min", "note": "Coffee over emerald water + abalone gimbap next door (~75 min)." },
-        { "time": "10:20–15:00", "title": "Udo Island Excursion", "place": "Seongsan Pohang Terminal → Udo", "cat": "island", "drive": "35 min", "note": "Ferry (KRW 10,500/p, 15 min) + Coastal Tour Bus. Lunch at Poong Won + Blanc Rocher peanut ice cream (~4.5 hrs)." },
-        { "time": "15:15–16:30", "title": "Cliffside & Canola Walk", "place": "Seopjikoji + Seowipean Bakery", "cat": "scenic", "drive": "15 min", "note": "Easy coastal headland + canola flowers, skip crater climb (~75 min)." },
-        { "time": "17:00–18:15", "title": "Abalone Stone-Pot Rice", "place": "Myeongjin Jeonbok Abalone (Gujwa-eup)", "cat": "dinner", "drive": "20 min", "note": "Sizzling abalone stone-pot rice (~75 min), then 50 min back to hotel." }
+        { "time": "08:30–09:45", "title": { "en": "Morning Beach Coffee + Haenyeo Gimbap", "zh": "清晨海边咖啡 + 海女紫菜包饭", "ko": "아침 해변 커피 + 해녀 김밥" }, "place": { "en": "Café Delmoondo (Hamdeok)", "zh": "Delmoondo 咖啡（咸德）", "ko": "카페 델문도 (함덕)" }, "cat": "coffee", "drive": "25 min", "note": { "en": "Coffee over emerald water + abalone gimbap next door (~75 min).", "zh": "翡翠海景咖啡 + 隔壁鲍鱼紫菜包饭（约 75 分钟）。", "ko": "에메랄드빛 바다 커피 + 옆집 전복 김밥(~75분)." } },
+        { "time": "10:20–15:00", "title": { "en": "Udo Island Excursion", "zh": "牛岛一日游", "ko": "우도 여행" }, "place": { "en": "Seongsan Pohang Terminal → Udo", "zh": "城山浦港码头 → 牛岛", "ko": "성산포항 터미널 → 우도" }, "cat": "island", "drive": "35 min", "note": { "en": "Ferry (KRW 10,500/p, 15 min) + Coastal Tour Bus. Lunch at Poong Won + Blanc Rocher peanut ice cream (~4.5 hrs).", "zh": "渡轮（10,500 韩元/人，15 分钟）+ 环岛巴士。午餐 Poong Won + Blanc Rocher 花生冰淇淋（约 4.5 小时）。", "ko": "페리(10,500원/인, 15분) + 해안투어버스. 풍원 점심 + 블랑로쉐 땅콩아이스크림(~4.5시간)." } },
+        { "time": "15:15–16:30", "title": { "en": "Cliffside & Canola Walk", "zh": "崖边与油菜花漫步", "ko": "절벽 & 유채꽃 산책" }, "place": { "en": "Seopjikoji + Seowipean Bakery", "zh": "涉地可支 + Seowipean 面包店", "ko": "섭지코지 + 서위페앙 베이커리" }, "cat": "scenic", "drive": "15 min", "note": { "en": "Easy coastal headland + canola flowers, skip crater climb (~75 min).", "zh": "轻松海岸岬角 + 油菜花，跳过火山口攀登（约 75 分钟）。", "ko": "완만한 해안 산책 + 유채꽃, 분화구 등반은 생략(~75분)." } },
+        { "time": "17:00–18:15", "title": { "en": "Abalone Stone-Pot Rice", "zh": "鲍鱼石锅饭", "ko": "전복 돌솥밥" }, "place": { "en": "Myeongjin Jeonbok Abalone (Gujwa-eup)", "zh": "明珍鲍鱼（旧左邑）", "ko": "명진전복 (구좌읍)" }, "cat": "dinner", "drive": "20 min", "note": { "en": "Sizzling abalone stone-pot rice (~75 min), then 50 min back to hotel.", "zh": "滋滋作响的鲍鱼石锅饭（约 75 分钟），之后 50 分钟返回酒店。", "ko": "전복 돌솥밥(~75분), 이후 50분 호텔 복귀." } }
       ]
     },
     {
       "day": 4,
-      "date": "Thursday, 15 April 2027",
-      "title": "West-to-South Scenic Transfer → Luxury Resort",
-      "base": "Jeju City → Jungmun/Seogwipo",
-      "totalKm": "~95 km",
-      "totalDrive": "~2 hr 10 min",
+      "title": { "en": "West-to-South Scenic Transfer → Luxury Resort", "zh": "西至南海景转移 → 豪华度假村", "ko": "서→남 경치 좋은 이동 → 럭셔리 리조트" }, "date": { "en": "Thursday, 15 April 2027", "zh": "4月15日 星期四", "ko": "4월 15일 목요일" },
+      "base": { "en": "Jeju City → Jungmun/Seogwipo", "zh": "济州市 → 中文/西归浦", "ko": "제주시 → 중문/서귀포" },
+      "totalKm": "~95 km", "totalDrive": "~2 hr 10 min",
       "stops": [
-        { "time": "08:30–09:15", "title": "Check-Out & Luggage Load", "place": "Jeju City Hotel", "cat": "transit", "drive": "—", "note": "Optional Ujin Haejangguk breakfast (~45 min)." },
-        { "time": "10:15–11:15", "title": "Sinchang Windmill + Singgyemul Park", "place": "Sinchang-ri", "cat": "scenic", "drive": "55 min", "note": "Seaside boardwalk + tidal spring pool + lighthouse (~60 min, free)." },
-        { "time": "11:45–13:15", "title": "Yongmeori Coast + Sanbangsan", "place": "Sagye-ri", "cat": "scenic", "drive": "25 min", "note": "Layered volcanic cliff (KRW 2,000, tidal check) + canola fields (~90 min)." },
-        { "time": "13:15–14:30", "title": "Scenic Brunch & Coffee", "place": "ONE AND ONLY (Sagye-ri)", "cat": "coffee", "drive": "3 min", "note": "Between Sanbangsan and the ocean (~75 min)." },
-        { "time": "15:00–16:15", "title": "Tangerine Orchard Café", "place": "Cafe Gyulkkot Darak (Seogwipo)", "cat": "coffee", "drive": "30 min", "note": "Citrus coffee, tarts, garden photos (~75 min)." },
-        { "time": "16:45–18:30", "title": "Luxury Resort Check-In", "place": "Parnas / Shilla / JW Marriott", "cat": "stay", "drive": "20 min", "note": "Sunset ocean views (~105 min)." },
-        { "time": "19:00–20:45", "title": "Aged Black Pork Dinner", "place": "Suksungdo Jungmun Branch", "cat": "dinner", "drive": "10 min", "note": "960-hr aged bone-in black pork; CatchTable waitlist (~105 min)." }
+        { "time": "08:30–09:15", "title": { "en": "Check-Out & Luggage Load", "zh": "退房与装运行李", "ko": "체크아웃 & 짐 싣기" }, "place": { "en": "Jeju City Hotel", "zh": "济州市酒店", "ko": "제주시 호텔" }, "cat": "transit", "drive": "—", "note": { "en": "Optional Ujin Haejangguk breakfast (~45 min).", "zh": "可选 Ujin 解酒汤早餐（约 45 分钟）。", "ko": "선택: 우진 해장국 아침(~45분)." } },
+        { "time": "10:15–11:15", "title": { "en": "Sinchang Windmill + Singgyemul Park", "zh": "新昌风车 + 新溪水公园", "ko": "신창 풍차 + 신계물 공원" }, "place": { "en": "Sinchang-ri", "zh": "新昌里", "ko": "신창리" }, "cat": "scenic", "drive": "55 min", "note": { "en": "Seaside boardwalk + tidal spring pool + lighthouse (~60 min, free).", "zh": "海边栈道 + 潮汐泉池 + 灯塔（约 60 分钟，免费）。", "ko": "해변 산책로 + 조수 연못 + 등대(~60분, 무료)." } },
+        { "time": "11:45–13:15", "title": { "en": "Yongmeori Coast + Sanbangsan", "zh": "龙头海岸 + 山房山", "ko": "용머리해안 + 산방산" }, "place": { "en": "Sagye-ri", "zh": "沙溪里", "ko": "사계리" }, "cat": "scenic", "drive": "25 min", "note": { "en": "Layered volcanic cliff (KRW 2,000, tidal check) + canola fields (~90 min).", "zh": "层状火山崖（2,000 韩元，需查潮汐）+ 油菜花田（约 90 分钟）。", "ko": "층층이 쌓인 화산 절벽(2,000원, 조수 확인) + 유채꽃밭(~90분)." } },
+        { "time": "13:15–14:30", "title": { "en": "Scenic Brunch & Coffee", "zh": "海景早午餐与咖啡", "ko": "경치 좋은 브런치 & 커피" }, "place": { "en": "ONE AND ONLY (Sagye-ri)", "zh": "ONE AND ONLY（沙溪里）", "ko": "ONE AND ONLY (사계리)" }, "cat": "coffee", "drive": "3 min", "note": { "en": "Between Sanbangsan and the ocean (~75 min).", "zh": "坐拥山房山与大海之间（约 75 分钟）。", "ko": "산방산과 바다 사이(~75분)." } },
+        { "time": "15:00–16:15", "title": { "en": "Tangerine Orchard Café", "zh": "柑橘果园咖啡", "ko": "감귤 과수원 카페" }, "place": { "en": "Cafe Gyulkkot Darak (Seogwipo)", "zh": "橘花多乐咖啡（西归浦）", "ko": "카페 귤꽃다락 (서귀포)" }, "cat": "coffee", "drive": "30 min", "note": { "en": "Citrus coffee, tarts, garden photos (~75 min).", "zh": "柑橘咖啡、果挞、花园拍照（约 75 分钟）。", "ko": "감귤 커피, 타르트, 정원 사진(~75분)." } },
+        { "time": "16:45–18:30", "title": { "en": "Luxury Resort Check-In", "zh": "豪华度假村入住", "ko": "럭셔리 리조트 체크인" }, "place": { "en": "Parnas / Shilla / JW Marriott", "zh": "帕纳斯 / 新罗 / JW 万豪", "ko": "파르나스 / 신라 / JW 메리어트" }, "cat": "stay", "drive": "20 min", "note": { "en": "Sunset ocean views (~105 min).", "zh": "日落海景（约 105 分钟）。", "ko": "일몰 오션뷰(~105분)." } },
+        { "time": "19:00–20:45", "title": { "en": "Aged Black Pork Dinner", "zh": "熟成黑猪肉晚餐", "ko": "숙성 흑돼지 저녁" }, "place": { "en": "Suksungdo Jungmun Branch", "zh": "熟成道中文分店", "ko": "숙성도 중문점" }, "cat": "dinner", "drive": "10 min", "note": { "en": "960-hr aged bone-in black pork; CatchTable waitlist (~105 min).", "zh": "960 小时熟成带骨黑猪肉；CatchTable 排队（约 105 分钟）。", "ko": "960시간 숙성 뼈등심; 캐치테이블 웨이팅(~105분)." } }
       ]
     },
     {
       "day": 5,
-      "date": "Friday, 16 April 2027",
-      "title": "Southern Jeju & Luxury Resort Slow Day",
-      "base": "Jungmun / Seogwipo",
-      "totalKm": "~45 km",
-      "totalDrive": "~1 hr 15 min",
+      "title": { "en": "Southern Jeju & Luxury Resort Slow Day", "zh": "济州南部与豪华度假村慢生活日", "ko": "남부 제주 & 럭셔리 리조트 여유로운 하루" }, "date": { "en": "Friday, 16 April 2027", "zh": "4月16日 星期五", "ko": "4월 16일 금요일" },
+      "base": { "en": "Jungmun / Seogwipo", "zh": "中文 / 西归浦", "ko": "중문 / 서귀포" },
+      "totalKm": "~45 km", "totalDrive": "~1 hr 15 min",
       "stops": [
-        { "time": "08:30–10:30", "title": "Leisurely Resort Morning", "place": "Luxury Resort", "cat": "stay", "drive": "—", "note": "Buffet breakfast + heated infinity pool / spa (~2 hrs)." },
-        { "time": "10:45–11:45", "title": "Cliffside Coffee", "place": "Cafe Lucia's (Andeok/Jungmun)", "cat": "coffee", "drive": "15 min", "note": "Southern coastline views (~60 min)." },
-        { "time": "12:00–13:15", "title": "Whole Hairtail Fish Lunch", "place": "CHUNSHIM (Andeok-myeon)", "cat": "lunch", "drive": "10 min", "note": "Meter-long grilled silver hairtail, deboned tableside (~75 min)." },
-        { "time": "13:30–14:20", "title": "Volcanic Cliff Walk", "place": "Jusangjeolli Cliff", "cat": "scenic", "drive": "15 min", "note": "Hexagonal basalt pillars (KRW 2,000, ~50 min)." },
-        { "time": "14:40–16:30", "title": "Waterfall & Covered Market", "place": "Cheonjiyeon Waterfall + Maeil Olle Market", "cat": "scenic", "drive": "20 min", "note": "Flat forest walk (KRW 2,000) + hallabong juice + snacks (~110 min)." },
-        { "time": "17:00–21:00", "title": "Sunset & Farewell Dinner", "place": "Negeori Restaurant / resort", "cat": "dinner", "drive": "20 min", "note": "Sunset drinks + home-style Jeju seafood dinner." }
+        { "time": "08:30–10:30", "title": { "en": "Leisurely Resort Morning", "zh": "悠闲度假村早晨", "ko": "여유로운 리조트 아침" }, "place": { "en": "Luxury Resort", "zh": "豪华度假村", "ko": "럭셔리 리조트" }, "cat": "stay", "drive": "—", "note": { "en": "Buffet breakfast + heated infinity pool / spa (~2 hrs).", "zh": "自助早餐 + 恒温无边际泳池 / 水疗（约 2 小时）。", "ko": "뷔페 조식 + 온수 인피니티 풀 / 스파(~2시간)." } },
+        { "time": "10:45–11:45", "title": { "en": "Cliffside Coffee", "zh": "崖边咖啡", "ko": "절벽 카페" }, "place": { "en": "Cafe Lucia's (Andeok/Jungmun)", "zh": "Lucia's 咖啡（安德/中文）", "ko": "카페 루시아스 (안덕/중문)" }, "cat": "coffee", "drive": "15 min", "note": { "en": "Southern coastline views (~60 min).", "zh": "南海岸景观（约 60 分钟）。", "ko": "남쪽 해안 전망(~60분)." } },
+        { "time": "12:00–13:15", "title": { "en": "Whole Hairtail Fish Lunch", "zh": "整条带鱼午餐", "ko": "통갈치 점심" }, "place": { "en": "CHUNSHIM (Andeok-myeon)", "zh": "春心（安德面）", "ko": "춘심 (안덕면)" }, "cat": "lunch", "drive": "10 min", "note": { "en": "Meter-long grilled silver hairtail, deboned tableside (~75 min).", "zh": "一米长烤银带鱼，桌边去骨（约 75 分钟）。", "ko": "1미터 은갈치구이, 테이블에서 발라줌(~75분)." } },
+        { "time": "13:30–14:20", "title": { "en": "Volcanic Cliff Walk", "zh": "火山崖漫步", "ko": "주상절리 산책" }, "place": { "en": "Jusangjeolli Cliff", "zh": "柱状节理带", "ko": "주상절리대" }, "cat": "scenic", "drive": "15 min", "note": { "en": "Hexagonal basalt pillars (KRW 2,000, ~50 min).", "zh": "六角玄武岩柱（2,000 韩元，约 50 分钟）。", "ko": "육각 현무암 주상절리(2,000원, ~50분)." } },
+        { "time": "14:40–16:30", "title": { "en": "Waterfall & Covered Market", "zh": "瀑布与室内市场", "ko": "폭포 & 시장" }, "place": { "en": "Cheonjiyeon Waterfall + Maeil Olle Market", "zh": "天地渊瀑布 + 每日偶来市场", "ko": "천지연폭포 + 매일올레시장" }, "cat": "scenic", "drive": "20 min", "note": { "en": "Flat forest walk (KRW 2,000) + hallabong juice + snacks (~110 min).", "zh": "平坦林间步道（2,000 韩元）+ 汉拿峰汁 + 小吃（约 110 分钟）。", "ko": "평탄한 숲길(2,000원) + 한라봉 주스 + 간식(~110분)." } },
+        { "time": "17:00–21:00", "title": { "en": "Sunset & Farewell Dinner", "zh": "日落与告别晚餐", "ko": "일몰 & 작별 저녁" }, "place": { "en": "Negeori Restaurant / resort", "zh": "四街餐厅 / 度假村", "ko": "네거리 식당 / 리조트" }, "cat": "dinner", "drive": "20 min", "note": { "en": "Sunset drinks + home-style Jeju seafood dinner.", "zh": "日落饮品 + 家常济州海鲜晚餐。", "ko": "일몰 칵테일 + 가정식 제주 해물 저녁." } }
       ]
     },
     {
       "day": 6,
-      "date": "Saturday, 17 April 2027",
-      "title": "Farewell Coffee & Flight Home",
-      "base": "Seogwipo → Airport",
-      "totalKm": "~45 km",
-      "totalDrive": "~1 hr 10 min",
+      "title": { "en": "Farewell Coffee & Flight Home", "zh": "告别咖啡与返程", "ko": "작별 커피 & 귀국" }, "date": { "en": "Saturday, 17 April 2027", "zh": "4月17日 星期六", "ko": "4월 17일 토요일" },
+      "base": { "en": "Seogwipo → Airport", "zh": "西归浦 → 机场", "ko": "서귀포 → 공항" },
+      "totalKm": "~45 km", "totalDrive": "~1 hr 10 min",
       "stops": [
-        { "time": "08:00–09:30", "title": "Final Resort Breakfast & Check-Out", "place": "Luxury Resort", "cat": "stay", "drive": "—", "note": "Unhurried breakfast + pack (~90 min)." },
-        { "time": "09:45–10:45", "title": "Farewell Specialty Coffee", "place": "Terarosa Coffee (Seogwipo)", "cat": "coffee", "drive": "15 min", "note": "Pour-over + sourdough in citrus grove (skip if morning flight)." },
-        { "time": "10:45–12:00", "title": "Drive North to Airport", "place": "Jeju International Airport", "cat": "transit", "drive": "55–60 min", "note": "Pyeonghwa-ro (Hwy 1135). Optional Dodu-dong Rainbow stop. Return car." }
+        { "time": "08:00–09:30", "title": { "en": "Final Resort Breakfast & Check-Out", "zh": "最后的度假村早餐与退房", "ko": "마지막 리조트 조식 & 체크아웃" }, "place": { "en": "Luxury Resort", "zh": "豪华度假村", "ko": "럭셔리 리조트" }, "cat": "stay", "drive": "—", "note": { "en": "Unhurried breakfast + pack (~90 min).", "zh": "不慌不忙地早餐 + 收拾行李（约 90 分钟）。", "ko": "여유로운 조식 + 짐 정리(~90분)." } },
+        { "time": "09:45–10:45", "title": { "en": "Farewell Specialty Coffee", "zh": "告别精品咖啡", "ko": "작별 스페셜티 커피" }, "place": { "en": "Terarosa Coffee (Seogwipo)", "zh": "Terarosa 咖啡（西归浦）", "ko": "테라로사 커피 (서귀포)" }, "cat": "coffee", "drive": "15 min", "note": { "en": "Pour-over + sourdough in citrus grove (skip if morning flight).", "zh": "手冲咖啡 + 酸种面包（早班机则跳过）。", "ko": "핸드드립 + 사워도우(아침 비행이면 생략)." } },
+        { "time": "10:45–12:00", "title": { "en": "Drive North to Airport", "zh": "驱车北行至机场", "ko": "북쪽 공항으로 이동" }, "place": { "en": "Jeju International Airport", "zh": "济州国际机场", "ko": "제주국제공항" }, "cat": "transit", "drive": "55–60 min", "note": { "en": "Pyeonghwa-ro (Hwy 1135). Optional Dodu-dong Rainbow stop. Return car.", "zh": "平和路（1135 号公路）。可选 Dodu-dong 彩虹路。还车。", "ko": "평화로(1135번). 선택: 도두동 무지개해안. 차량 반납." } }
       ]
     }
   ]
