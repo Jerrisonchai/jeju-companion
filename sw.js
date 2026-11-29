@@ -1,4 +1,4 @@
-const CACHE = "jeju-v1.2.0";
+const CACHE = "jeju-v1.2.2";
 const ASSETS = [
   "/",
   "/index.html",

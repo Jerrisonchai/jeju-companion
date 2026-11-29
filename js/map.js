@@ -208,11 +208,51 @@ function renderJejuMap(container) {
   // wheel zoom
   stage.addEventListener("wheel", e => { e.preventDefault(); const f = e.deltaY > 0 ? 1.15 : 0.85; const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2; vb.w *= f; vb.h *= f; vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2; applyVB(); }, { passive: false });
 
-  // drag pan
-  let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
-  stage.addEventListener("pointerdown", e => { dragging = true; sx = e.clientX; sy = e.clientY; ox = vb.x; oy = vb.y; stage.setPointerCapture(e.pointerId); });
-  stage.addEventListener("pointermove", e => { if (!dragging) return; const dx = e.clientX - sx, dy = e.clientY - sy; const scale = vb.w / stage.clientWidth; vb.x = ox - dx * scale; vb.y = oy - dy * scale; applyVB(); });
-  stage.addEventListener("pointerup", () => { dragging = false; });
+  // Multi-touch: 1-finger pan + 2-finger pinch zoom
+  const pointers = new Map();
+  let pinch = null, pan = null;
+
+  stage.addEventListener("pointerdown", e => {
+    stage.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      pan = { x: e.clientX, y: e.clientY, ox: vb.x, oy: vb.y };
+      pinch = null;
+    } else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinch = { dist: Math.hypot(b.x - a.x, b.y - a.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, vw: vb.w, vh: vb.h, vx: vb.x, vy: vb.y };
+      pan = null;
+    }
+  });
+
+  stage.addEventListener("pointermove", e => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1 && pan) {
+      const scale = vb.w / stage.clientWidth;
+      vb.x = pan.ox - (e.clientX - pan.x) * scale;
+      vb.y = pan.oy - (e.clientY - pan.y) * scale;
+      applyVB();
+    } else if (pointers.size === 2 && pinch) {
+      const [a, b] = [...pointers.values()];
+      const dist = Math.hypot(b.x - a.x, b.y - a.y);
+      const factor = pinch.dist / dist;
+      const newW = pinch.vw * factor, newH = pinch.vh * factor;
+      if (newW > 40 && newW < 4000) {
+        const rect = stage.getBoundingClientRect();
+        const sx = (pinch.cx - rect.left) / rect.width;
+        const sy = (pinch.cy - rect.top) / rect.height;
+        vb.w = newW; vb.h = newH;
+        vb.x = (pinch.vx + sx * pinch.vw) - sx * newW;
+        vb.y = (pinch.vy + sy * pinch.vh) - sy * newH;
+        applyVB();
+      }
+    }
+  });
+
+  const endPointer = e => { pointers.delete(e.pointerId); if (pointers.size < 2) pinch = null; if (pointers.size < 1) pan = null; };
+  stage.addEventListener("pointerup", endPointer);
+  stage.addEventListener("pointercancel", endPointer);
 
   // day toggle
   function refreshLegend() {
