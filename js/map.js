@@ -125,7 +125,10 @@ function renderJejuMap(container) {
 
   function project(gx, gy) {
     const r = stage.getBoundingClientRect();
-    return { x: (gx - vb.x) / vb.w * r.width, y: (gy - vb.y) / vb.h * r.height };
+    const s = Math.min(r.width / vb.w, r.height / vb.h);
+    const offX = (r.width - vb.w * s) / 2;
+    const offY = (r.height - vb.h * s) / 2;
+    return { x: (gx - vb.x) * s + offX, y: (gy - vb.y) * s + offY };
   }
 
   function renderAnnotations() {
