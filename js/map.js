@@ -188,11 +188,16 @@ function renderJejuMap(container) {
       ${MAP_DAYS.map(d => `<button class="legend-item" data-day="${d.day}" style="--c:${d.color}"><span class="swatch" style="background:${d.color}"></span><span class="lname">Day ${d.day} · ${d.name}</span><span class="ltime">${d.total}</span></button>`).join("")}
     </div>`;
 
-  const svg = container.querySelector("#jejuMap");
   const stage = container.querySelector("#mapStage");
 
   function applyVB() {
-    svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+    const svg = container.querySelector("#jejuMap");
+    if (svg) svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  }
+
+  function rebuild() {
+    document.getElementById("mapSvgWrap").innerHTML = buildMapSVG(activeDays);
+    applyVB();
   }
 
   // zoom
@@ -214,11 +219,11 @@ function renderJejuMap(container) {
     container.querySelectorAll(".legend-item").forEach(b => b.classList.toggle("active", activeDays.has(Number(b.dataset.day))));
     container.querySelector("#legendAll").classList.toggle("active", activeDays.size === 6);
   }
-  container.querySelector("#legendAll").onclick = () => { activeDays = new Set([1, 2, 3, 4, 5, 6]); document.getElementById("mapSvgWrap").innerHTML = buildMapSVG(activeDays); refreshLegend(); };
+  container.querySelector("#legendAll").onclick = () => { activeDays = new Set([1, 2, 3, 4, 5, 6]); rebuild(); refreshLegend(); };
   container.querySelectorAll(".legend-item").forEach(b => b.onclick = () => {
     const d = Number(b.dataset.day);
     if (activeDays.has(d) && activeDays.size > 1) activeDays.delete(d); else { if (activeDays.size === 1) activeDays.clear(); activeDays.add(d); }
-    document.getElementById("mapSvgWrap").innerHTML = buildMapSVG(activeDays);
+    rebuild();
     refreshLegend();
   });
 }
