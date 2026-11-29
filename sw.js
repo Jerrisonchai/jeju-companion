@@ -1,9 +1,10 @@
-const CACHE = "jeju-v1.1.0";
+const CACHE = "jeju-v1.2.0";
 const ASSETS = [
   "/",
   "/index.html",
   "/css/main.css",
   "/js/main.js",
+  "/js/map.js",
   "/data/itinerary.json",
   "/data/destinations.json",
   "/data/checklist.json",

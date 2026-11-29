@@ -1,5 +1,5 @@
 // Jeju Companion — v1.0.0
-const APP_VERSION = "1.1.0";
+const APP_VERSION = "1.2.0";
 
 const state = {
   page: "itinerary",
@@ -106,37 +106,7 @@ function renderPlaceList() {
 function renderMap() {
   document.getElementById("dayTabs").style.display = "none";
   document.getElementById("subTabs").style.display = "none";
-  const c = document.getElementById("content");
-  const nodes = [
-    { id: "Jeju City", x: 200, y: 40, color: "#5b6ee1" },
-    { id: "Aewol / Hallim", x: 120, y: 70, color: "#a05a2c" },
-    { id: "Sanbangsan / Sagye", x: 110, y: 185, color: "#2e8b57" },
-    { id: "Jungmun / Seogwipo", x: 195, y: 200, color: "#c0392b" },
-    { id: "Seongsan / Udo", x: 335, y: 95, color: "#1e88a8" },
-    { id: "Hamdeok", x: 275, y: 55, color: "#b39ddb" },
-  ];
-  const routes = [
-    { day: 1, pts: [[200,40],[210,45]] },
-    { day: 2, pts: [[200,40],[120,70],[120,70],[200,40]] },
-    { day: 3, pts: [[200,40],[275,55],[335,95],[335,95],[200,40]] },
-    { day: 4, pts: [[200,40],[110,185],[110,185],[195,200]] },
-    { day: 5, pts: [[195,200],[195,200],[195,200]] },
-    { day: 6, pts: [[195,200],[200,40]] },
-  ];
-  const colors = ["#5b6ee1","#a05a2c","#1e88a8","#c0392b","#2e8b57","#7a8a8e"];
-  let polylines = routes.map((r, i) => `<polyline points="${r.pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${colors[i]}" stroke-width="2.5" stroke-opacity="0.7" stroke-dasharray="4 3"/>`).join("");
-  let markers = nodes.map(n => `<g><circle cx="${n.x}" cy="${n.y}" r="6" fill="${n.color}" stroke="#fff" stroke-width="2"/><text x="${n.x}" y="${n.y - 10}" font-size="11" fill="#1a2b2e" text-anchor="middle" font-weight="600">${n.id}</text></g>`).join("");
-  c.innerHTML = `
-    <div class="map-wrap">
-      <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="200" cy="120" rx="170" ry="90" fill="#eafaf0" stroke="#2e8b57" stroke-width="2"/>
-        <ellipse cx="200" cy="120" rx="45" ry="30" fill="#d8eadf" stroke="#2e8b57" stroke-width="1" stroke-dasharray="3 2"/>
-        <text x="200" y="123" font-size="9" fill="#2e8b57" text-anchor="middle">Hallasan</text>
-        ${polylines}${markers}
-      </svg>
-      <div class="map-legend">${routes.map((r, i) => `<span><span class="dot" style="background:${colors[i]}"></span>Day ${r.day}</span>`).join("")}</div>
-    </div>
-    <div class="empty" style="padding:16px">Illustrated route map (schematic). For turn-by-turn during the trip, open each place in Kakao Maps.</div>`;
+  renderJejuMap(document.getElementById("content"));
 }
 
 // ===================== CURRENCY =====================
