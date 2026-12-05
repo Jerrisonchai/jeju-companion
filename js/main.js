@@ -1,5 +1,5 @@
-// Jeju Companion — v1.4.0 (tri-lingual EN/中文/한국어)
-const APP_VERSION = "1.4.0";
+// Jeju Companion - v1.5.0 (tri-lingual EN/中文/한국어)
+const APP_VERSION = "1.5.0";
 
 let LANG = localStorage.getItem("jc_lang") || "en";
 function setLang(l) { LANG = l; localStorage.setItem("jc_lang", l); }
@@ -12,7 +12,7 @@ function L(field) {
 const I18N = {
   en: { itinerary: "Itinerary", places: "Places", map: "Map", currency: "Currency", more: "More",
         checklist: "Checklist", photos: "Photos", reminders: "Reminders", guide: "Guide",
-        search: "Search places…", all: "All", attractions: "Attractions", food: "Food", cafes: "Cafés", hotels: "Hotels",
+        search: "Search places...", all: "All", attractions: "Attractions", food: "Food", cafes: "Cafés", hotels: "Hotels",
         converter: "Converter", cheat: "Round-number cheat sheet", reverse: "Reverse (KRW → RM)", shortcut: "Mental shortcut: ~300 KRW per RM.",
         budget: "Budget tracker", amount: "Amount RM", note: "Note", add: "Add expense", total: "Total", none: "No expenses yet.",
         upload: "Upload photo", noPhotos: "No photos yet.",
@@ -20,15 +20,15 @@ const I18N = {
         stops: "stops", driving: "driving" },
   zh: { itinerary: "行程", places: "景点", map: "地图", currency: "汇率", more: "更多",
         checklist: "清单", photos: "照片", reminders: "提醒", guide: "指南",
-        search: "搜索地点…", all: "全部", attractions: "景点", food: "美食", cafes: "咖啡", hotels: "酒店",
-        converter: "换算器", cheat: "速算对照表", reverse: "反向（韩元 → 马币）", shortcut: "心算小窍门：约 300 韩元 ≈ 1 马币。",
-        budget: "预算追踪", amount: "金额（马币）", note: "备注", add: "添加支出", total: "总计", none: "暂无支出。",
+        search: "搜索地点...", all: "全部", attractions: "景点", food: "美食", cafes: "咖啡", hotels: "酒店",
+        converter: "换算器", cheat: "速算对照表", reverse: "反向(韩元 → 马币)", shortcut: "心算小窍门:约 300 韩元 ≈ 1 马币。",
+        budget: "预算追踪", amount: "金额(马币)", note: "备注", add: "添加支出", total: "总计", none: "暂无支出。",
         upload: "上传照片", noPhotos: "暂无照片。",
         reminders: "提醒", keepMind: "注意事项", addReminder: "+ 添加提醒",
         stops: "个地点", driving: "驾驶" },
   ko: { itinerary: "일정", places: "장소", map: "지도", currency: "환율", more: "더보기",
         checklist: "체크리스트", photos: "사진", reminders: "알림", guide: "가이드",
-        search: "장소 검색…", all: "전체", attractions: "명소", food: "맛집", cafes: "카페", hotels: "호텔",
+        search: "장소 검색...", all: "전체", attractions: "명소", food: "맛집", cafes: "카페", hotels: "호텔",
         converter: "환율 계산기", cheat: "간편 환산표", reverse: "반대로 (원 → 링깃)", shortcut: "암산 팁: 약 300원 ≈ 1링깃.",
         budget: "예산 관리", amount: "금액(링깃)", note: "메모", add: "지출 추가", total: "합계", none: "지출 내역이 없습니다.",
         upload: "사진 업로드", noPhotos: "사진이 없습니다.",
@@ -53,7 +53,7 @@ const CAT_LABEL = { coffee: { en: "coffee", zh: "咖啡", ko: "커피" }, food: 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 async function loadJSON(p) { const r = await fetch(p); return r.json(); }
 
-function setFooter() { document.getElementById("appFooter").textContent = "Jeju Companion · v" + APP_VERSION + " · 12–17 Apr 2027"; }
+function setFooter() { document.getElementById("appFooter").textContent = "Jeju Companion · v" + APP_VERSION + " · 12-17 Apr 2027"; }
 
 // ===================== ITINERARY =====================
 function renderItinerary() {
@@ -86,7 +86,7 @@ function renderItinerary() {
       <h3>${CAT_ICON[s.cat] || "📍"} ${esc(L(s.title))}</h3>
       <div class="place">${esc(L(s.place))}</div>
       ${s.note ? `<div class="note">${esc(L(s.note))}</div>` : ""}
-      ${s.drive && s.drive !== "—" ? `<span class="drive">🚗 ${esc(s.drive)}</span>` : ""}`;
+      ${s.drive && s.drive !== "-" ? `<span class="drive">🚗 ${esc(s.drive)}</span>` : ""}`;
     tl.appendChild(el);
   });
   if (d.stops.length > 5) { const w = document.createElement("div"); w.className = "empty"; w.style.color = "#c0392b"; w.textContent = "⚠️ " + t("stops"); tl.appendChild(w); }
@@ -132,7 +132,7 @@ function renderPlaceList() {
       </div>`;
     });
   });
-  list.innerHTML = html || `<div class="empty">—</div>`;
+  list.innerHTML = html || `<div class="empty">-</div>`;
 }
 
 // ===================== MAP =====================
@@ -220,19 +220,19 @@ async function loadPhotos() { const db = await openDB(); const tx = db.transacti
 
 // ===================== REMINDERS =====================
 const DEFAULT_REMINDERS = [
-  { text: { en: "Apply JPJ International Driving Permit (2 drivers)", zh: "办理 JPJ 国际驾照（2名司机）", ko: "JPJ 국제운전면허 신청(2명)" }, done: false, cat: "prep" },
-  { text: { en: "Book flights + luxury resort (free cancellation)", zh: "预订机票 + 豪华度假村（免费取消）", ko: "항공권 + 럭셔리 리조트 예약(무료 취소)" }, done: false, cat: "prep" },
-  { text: { en: "Book moderate hotel + rental car (Super Zero CDW)", zh: "预订经济酒店 + 租车（全险）", ko: "중급 호텔 + 렌터카 예약(슈퍼제로)" }, done: false, cat: "prep" },
-  { text: { en: "Verify K-ETA / e-Arrival (30 days before)", zh: "确认 K-ETA / 电子入境卡（提前30天）", ko: "K-ETA / e-Arrival 확인(30일 전)" }, done: false, cat: "prep" },
-  { text: { en: "Day 4: join Suksungdo CatchTable waitlist 1–2 hrs ahead", zh: "第4天：提前1–2小时 CatchTable 排队熟成道", ko: "4일차: 숙성도 캐치테이블 1–2시간 전" }, done: false, cat: "trip" },
-  { text: { en: "Day 4: check Yongmeori Coast tide before heading down", zh: "第4天：前往前查龙头海岸潮汐", ko: "4일차: 용머리해안 조수 확인" }, done: false, cat: "trip" },
+  { text: { en: "Apply JPJ International Driving Permit (2 drivers)", zh: "办理 JPJ 国际驾照(2名司机)", ko: "JPJ 국제운전면허 신청(2명)" }, done: false, cat: "prep" },
+  { text: { en: "Book flights + luxury resort (free cancellation)", zh: "预订机票 + 豪华度假村(免费取消)", ko: "항공권 + 럭셔리 리조트 예약(무료 취소)" }, done: false, cat: "prep" },
+  { text: { en: "Book moderate hotel + rental car (Super Zero CDW)", zh: "预订经济酒店 + 租车(全险)", ko: "중급 호텔 + 렌터카 예약(슈퍼제로)" }, done: false, cat: "prep" },
+  { text: { en: "Verify K-ETA / e-Arrival (30 days before)", zh: "确认 K-ETA / 电子入境卡(提前30天)", ko: "K-ETA / e-Arrival 확인(30일 전)" }, done: false, cat: "prep" },
+  { text: { en: "Day 4: join Suksungdo CatchTable waitlist 1-2 hrs ahead", zh: "第4天:提前1-2小时 CatchTable 排队熟成道", ko: "4일차: 숙성도 캐치테이블 1-2시간 전" }, done: false, cat: "trip" },
+  { text: { en: "Day 4: check Yongmeori Coast tide before heading down", zh: "第4天:前往前查龙头海岸潮汐", ko: "4일차: 용머리해안 조수 확인" }, done: false, cat: "trip" },
 ];
 function renderReminders() {
   document.getElementById("dayTabs").style.display = "none";
   const c = document.getElementById("content");
   if (!state.reminders.length) { state.reminders = DEFAULT_REMINDERS; localStorage.setItem("jc_remind", JSON.stringify(state.reminders)); }
-  c.innerHTML = `<div class="card"><h2>🔔 ${esc(t("reminders"))}</h2>${state.reminders.map((r, i) => `<label class="check-item ${r.done ? "done" : ""}"><input type="checkbox" data-i="${i}" ${r.done ? "checked" : ""}><span>${esc(L(r.text))}</span></label>`).join("") || "<div class='empty'>—</div>"}</div>
-    <div class="card"><h2>💡 ${esc(t("keepMind"))}</h2><ul class="guide-block"><li>${esc(L({en:"Cool weather — bring layers + windproof jacket",zh:"天气凉爽——带好衣物与防风外套",ko:"선선한 날씨 — 옷 겹쳐 입기 + 방풍 재킷"}))}</li><li>${esc(L({en:"No tipping culture in Korea",zh:"韩国没有小费文化",ko:"한국은 팁 문화 없음"}))}</li><li>${esc(L({en:"Use Naver Map / KakaoMap (not Google)",zh:"用 Naver Map / KakaoMap（不用谷歌）",ko:"네이버지도/카카오맵 사용(구글 아님)"}))}</li><li>${esc(L({en:"Bring cash for small market stalls",zh:"小摊位备现金",ko:"소규모 노점은 현금 준비"}))}</li></ul></div>`;
+  c.innerHTML = `<div class="card"><h2>🔔 ${esc(t("reminders"))}</h2>${state.reminders.map((r, i) => `<label class="check-item ${r.done ? "done" : ""}"><input type="checkbox" data-i="${i}" ${r.done ? "checked" : ""}><span>${esc(L(r.text))}</span></label>`).join("") || "<div class='empty'>-</div>"}</div>
+    <div class="card"><h2>💡 ${esc(t("keepMind"))}</h2><ul class="guide-block"><li>${esc(L({en:"Cool weather - bring layers + windproof jacket",zh:"天气凉爽--带好衣物与防风外套",ko:"선선한 날씨 - 옷 겹쳐 입기 + 방풍 재킷"}))}</li><li>${esc(L({en:"No tipping culture in Korea",zh:"韩国没有小费文化",ko:"한국은 팁 문화 없음"}))}</li><li>${esc(L({en:"Use Naver Map / KakaoMap (not Google)",zh:"用 Naver Map / KakaoMap(不用谷歌)",ko:"네이버지도/카카오맵 사용(구글 아님)"}))}</li><li>${esc(L({en:"Bring cash for small market stalls",zh:"小摊位备现金",ko:"소규모 노점은 현금 준비"}))}</li></ul></div>`;
   c.querySelectorAll("input[type=checkbox]").forEach(cb => cb.onchange = () => { state.reminders[cb.dataset.i].done = cb.checked; localStorage.setItem("jc_remind", JSON.stringify(state.reminders)); renderReminders(); });
 }
 

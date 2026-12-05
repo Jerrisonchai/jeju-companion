@@ -36,6 +36,7 @@
   "backup": { "title": { "en": "Weather / Closure Backup Plan", "zh": "天气/关闭应急方案", "ko": "날씨/휴관 대비 플랜" }, "items": [
     { "en": "Yongmeori Coast closed (tide/wind) → view Sanbangsan + canola from road, relax at ONE AND ONLY, or Osulloc Tea Museum + Innisfree (15 min inland).", "zh": "龙头海岸关闭（潮汐/风）→ 从路边看山房山与油菜花，在 ONE AND ONLY 休息，或去 Osulloc 茶博物馆 + Innisfree（内陆15分钟）。", "ko": "용머리해안 휴관(조수/바람) → 도로에서 산방산·유채꽃 감상, ONE AND ONLY 휴식, 또는 오설록 티뮤지엄 + 이니스프리(내륙 15분)." },
     { "en": "Udo ferry cancelled (wind) → Arte Museum Jeju (Aewol) or Snoopy Garden, then Myeongjin abalone lunch.", "zh": "牛岛渡轮取消（风）→ Arte Museum 济州（涯月）或 Snoopy 花园，然后明珍鲍鱼午餐。", "ko": "우도 페리 취소(바람) → 아르떼뮤지엄 제주(애월) 또는 스누피가든, 이후 명진전복 점심." },
-    { "en": "Rain → Dongmun / Maeil Olle covered markets; luxury resort pools + Terarosa coffee.", "zh": "下雨 → 东门/每日偶来室内市场；豪华度假村泳池 + Terarosa 咖啡。", "ko": "비 → 동문/매일올레 실내시장; 럭셔리 리조트 풀 + 테라로사 커피." }
+    { "en": "Rain → Dongmun / Maeil Olle covered markets; luxury resort pools + Terarosa coffee.", "zh": "下雨 → 东门/每日偶来室内市场；豪华度假村泳池 + Terarosa 咖啡。", "ko": "비 → 동문/매일올레 실내시장; 럭셔리 리조트 풀 + 테라로사 커피." },
+    { "en": "Rain during Day 2 Hanbok Photoshoot → use the studio's indoor hanbok photo zone (e.g., Hue Hanbok indoor set) so the shoot proceeds comfortably without getting wet or windswept.", "zh": "第2天韩服写真遇雨 → 使用写真馆室内韩服拍摄区（如 Hue 韩服室内布景），拍摄照常进行，不会淋湿或被风吹乱。", "ko": "2일차 한복 촬영 중 비 → 스튜디오 실내 한복 촬영존(예: 휴한복 실내 세트) 이용, 젖거나 바람에 흐트러지지 않고 촬영 진행." }
   ] }
 }
