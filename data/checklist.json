@@ -2,9 +2,9 @@
   "preTrip": {
     "label": { "en": "Pre-trip", "zh": "行前准备", "ko": "출발 전" },
     "items": [
-      { "en": "Book KUL–CJU return flights (1-stop via Seoul/Busan/Singapore)", "zh": "预订吉隆坡–济州往返机票（经首尔/釜山/新加坡转机）", "ko": "쿠알라룸푸르–제주 왕복 항공권 예약(서울/부산/싱가포르 경유)" },
-      { "en": "Reserve Luxury Resort (15–17 Apr) with free cancellation", "zh": "预订豪华度假村（4月15–17日），可免费取消", "ko": "럭셔리 리조트 예약(4/15–17), 무료 취소 가능" },
-      { "en": "Book Moderate Hotel (12–15 Apr, Jeju City, 2 rooms)", "zh": "预订经济型酒店（4月12–15日，济州市，2间房）", "ko": "중급 호텔 예약(4/12–15, 제주시, 2객실)" },
+      { "en": "Book SIN–CJU return flights (Trinity Airways) + KL↔SG ground transfer", "zh": "预订新加坡–济州往返机票（Trinity 航空）+ 吉隆坡↔新加坡陆路交通", "ko": "싱가포르–제주 왕복 항공권 예약(트리니티항공) + 쿠알라룸푸르↔싱가포르 육로 이동" },
+      { "en": "Reserve Luxury Resort (8–10 Apr) with free cancellation", "zh": "预订豪华度假村（4月8–10日），可免费取消", "ko": "럭셔리 리조트 예약(4/8–10), 무료 취소 가능" },
+      { "en": "Book Moderate Hotel (5–8 Apr, Jeju City, 2 rooms)", "zh": "预订经济型酒店（4月5–8日，济州市，2间房）", "ko": "중급 호텔 예약(4/5–8, 제주시, 2객실)" },
       { "en": "Reserve Rental Car (Santa Fe or Carnival) with Super Zero CDW", "zh": "预订租车（Santa Fe 或 Carnival），购买全险", "ko": "렌터카 예약(싼타페 또는 카니발), 슈퍼제로 보험" },
       { "en": "Apply JPJ International Driving Permit (RM 150, Geneva 1949) — for 2 drivers", "zh": "办理 JPJ 国际驾照（RM 150，1949 日内瓦公约）——两名司机", "ko": "JPJ 국제운전면허 신청(150링깃, 1949 제네바) — 운전자 2명" },
       { "en": "Verify K-ETA / e-Arrival Card for Malaysian passport holders (30 days prior)", "zh": "确认马来西亚护照持有者的 K-ETA / 电子入境卡（提前30天）", "ko": "말레이시아 여권 소지자 K-ETA / e-Arrival 확인(30일 전)" },

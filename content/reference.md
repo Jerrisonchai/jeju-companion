@@ -3,12 +3,12 @@
 > Source: Jerrison's 9-Part Master Travel Guide. Rate: 1 MYR ≈ 323.6 KRW.
 
 ## Hotels (Part 3)
-**Moderate (Nights 1–3, 12–15 Apr, Jeju City, 2 rooms):**
+**Moderate (Nights 1–3, 5–8 Apr, Jeju City, 2 rooms):**
 - LOTTE City Hotel Jeju (Nohyeong-dong) — top comfort/location. KRW 150–210k/night (RM 465–650). Free parking, rooftop pool.
 - Shilla Stay Jeju (Nohyeong-dong) — minimalist value. KRW 130–185k (RM 400–570).
 - Hotel RegentMarine The Blue (old-town waterfront) — budget-moderate, 10 min walk to Dongmun. KRW 100–150k (RM 310–465).
 
-**Luxury (Nights 4–5, 15–17 Apr, Jungmun/Seogwipo, 2 rooms):**
+**Luxury (Nights 4–5, 8–10 Apr, Jungmun/Seogwipo, 2 rooms):**
 - Parnas Hotel Jeju — modern romance + value, 110m oceanfront infinity pool, 2022. KRW 380–550k (RM 1,175–1,700). Breakfast KRW 70k/adult.
 - The Shilla Jeju — iconic classic luxury, heated pools till midnight. KRW 450–700k (RM 1,390–2,165). Breakfast KRW 80k/adult.
 - JW Marriott Jeju — ultra-luxury volcanic cliffside. KRW 850k–1.2M+ (RM 2,625–3,710+). Breakfast KRW 72k/adult, valet KRW 25k/day.
@@ -67,6 +67,8 @@
 - Rain → Dongmun/Maeil Olle covered markets; luxury resort pools + Terarosa coffee.
 
 ## Flight notes
-- KUL↔CJU usually 1-stop via Seoul/Busan/Singapore/Shanghai.
-- Day 1 assume mid-afternoon arrival (60–90 min immigration+car).
-- Day 6 assume afternoon departure (60 min drive + 30 min car return + 2 hr check-in).
+- Trinity Airways (Korea): Singapore Changi (SIN) ↔ Jeju City (CJU).
+- Front transit (4 Apr): KL → JB → Singapore Changi, check in for the 02:15 flight.
+- Outbound (5 Apr): SIN 02:15 (GMT+8) → CJU 09:25 (GMT+9).
+- Return (10 Apr): CJU 19:40 (GMT+9) → SIN 00:45 (GMT+8, arr. 11 Apr).
+- End transit (11 Apr): Singapore Changi → JB → KL.

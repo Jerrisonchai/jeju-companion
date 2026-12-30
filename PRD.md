@@ -1,7 +1,7 @@
 # 🗻 Jeju Companion — Product Requirements Document
 
 > **Version:** 1.0 | **Author:** Luffy + Jerrison | **Date:** 2026-11-28
-> **Trip:** Jeju Island, South Korea — 12–17 April 2027 (6 days)
+> **Trip:** Jeju Island, South Korea — 5–10 April 2027 (6 days), via Singapore Changi
 > **Travelers:** Jerrison + wife, Bruce + wife (4 pax — 2 couples)
 > **Platform:** Mobile Web (PWA) → Capacitor APK | **Target:** Android / iOS
 
@@ -18,7 +18,7 @@
 | Attribute | Detail |
 |-----------|--------|
 | **Audience** | 4 travelers — 2 couples (Jerrison + wife, Bruce + wife) |
-| **Trip window** | 12–17 April 2027 (6 days / 5 nights) |
+| **Trip window** | 5–10 April 2027 (Jeju 6 days / 5 nights) + KL↔SG transit (4 & 11 April) |
 | **Location** | Jeju Island, South Korea |
 | **Platform** | Mobile web (PWA) → Capacitor APK |
 | **Tech Stack** | Vanilla HTML/CSS/JS + illustrated CSS map + IndexedDB (offline-first) |
@@ -52,8 +52,14 @@
 **Pacing target:** ~3–5 meaningful stops per day (including meals & cafés).
 
 ### Accommodation
-- **Nights 1–3 (12–15 April):** moderate/affordable — clean, comfortable, good parking, convenient (Jeju City or strategic for east/west routes). No luxury needed.
-- **Nights 4–5 (15–17 April):** luxury — Jungmun or Seogwipo, ocean views, pool + resort facilities, good breakfast, romantic. Slow down & enjoy the hotel rather than spending all day outside.
+- **Nights 1–3 (5–8 April):** moderate/affordable — clean, comfortable, good parking, convenient (Jeju City or strategic for east/west routes). No luxury needed.
+- **Nights 4–5 (8–10 April):** luxury — Jungmun or Seogwipo, ocean views, pool + resort facilities, good breakfast, romantic. Slow down & enjoy the hotel rather than spending all day outside.
+
+### Flights & Transit (BOOKED — Trinity Airways, Korea)
+- ✈️ **Out:** Singapore Changi (SIN) → Jeju (CJU) · **5 April** · dep **02:15 GMT+8** → arr **09:25 GMT+9**
+- ✈️ **Return:** Jeju (CJU) → Singapore Changi (SIN) · **10 April** · dep **19:40 GMT+9** → arr **00:45 GMT+8 (11 April)**
+- 🚌 **Front transit (4 April):** KL → JB → Singapore Changi, check in for the 02:15 flight.
+- 🚌 **End transit (11 April):** land Singapore 00:45 → JB → KL.
 
 ---
 
@@ -201,6 +207,52 @@ jeju-trip/
 
 ---
 
+## 7.5 Day-by-Day Itinerary (DRAFT — pending Jerrison's review)
+
+> Base 1 (Nights 1–3) = Jeju City (north) · Base 2 (Nights 4–5) = Jungmun/Seogwipo (south). Clockwise loop, ~3–5 relaxed stops/day.
+
+### Day 1 — 5 April (Sat) · Arrive + Jeju City
+- 09:25 land CJU → clear immigration → pick up rental car (~11:00)
+- 🍖 Lunch: black pork BBQ (흑돼지) — the must-try
+- 🐉 Yongduam Rock (Dragon Head) — quick coastal photo stop
+- 🛍️ Dongmun Market — street food + souvenirs
+- 🏨 Check in (Jeju City) · relaxed evening + coffee
+
+### Day 2 — 6 April (Sun) · East Jeju
+- ☕ Morning coffee (scenic cafe)
+- 🌋 Seongsan Ilchulbong (Sunrise Peak) — gentle ~30-min walk up
+- 🌊 Seopjikoji — coastal boardwalk + lighthouse
+- 🦞 Seafood lunch (near Seongsan)
+- *(optional)* Udo Island ferry — if energy allows
+- 🏨 Return to Jeju City
+
+### Day 3 — 7 April (Mon) · East + Central
+- 🕳️ Manjanggul Cave (lava tube) — easy flat walk
+- ⛰️ Sangumburi Crater — scenic rim walk
+- 🏡 Seongeup Folk Village — traditional thatched village
+- ☕ Cafe stop · relaxed evening
+
+### Day 4 — 8 April (Tue) · Move South → Jungmun/Seogwipo
+- 🚗 Check out, drive south (~1h)
+- 🪨 Jusangjeolli Cliff (Jungmun Daepo) — columnar basalt coast
+- 💧 Cheonjeyeon Falls — 3-tier waterfall
+- 🏨 Check in luxury hotel (Nights 4–5) · pool, ocean view, unwind
+
+### Day 5 — 9 April (Wed) · South · Romantic & slow
+- ☕ Ocean-view morning coffee
+- 💧 Jeongbang Falls — waterfall straight into the sea
+- 🛍️ Seogwipo Olle Market — food + local
+- 🍃 O'Sulloc Tea Museum + Innisfree Jeju House (west)
+- 🌅 Romantic dinner · enjoy the hotel
+
+### Day 6 — 10 April (Thu) · West + Depart
+- 🏖️ Hyeopjae Beach + Hallim Park (or O'Sulloc if not done Day 5)
+- 🦞 Lunch (seafood / local)
+- 🚗 Drive back to Jeju City, return car (~16:00)
+- ✈️ Depart CJU 19:40
+
+---
+
 ## 8. Non-Functional Requirements
 
 - **Offline-first:** full itinerary/dictionary/checklist usable with no signal (Jeju coverage is spotty).
@@ -220,8 +272,8 @@ jeju-trip/
 - **Photos:** local-only (IndexedDB), no export for now.
 
 ### Remaining (blocking build)
-1. **Itinerary** — Jerrison to send the detailed day-by-day plan (places, times, addresses).
-2. **Flights & hotel** — use placeholders for now (not yet booked); fill in confirmation numbers later.
+1. **Itinerary** — ✅ DRAFTED (see §7.5) — Jerrison to review/adjust places & times.
+2. **Flights** — ✅ BOOKED (SIN ↔ CJU, 5–10 April; see §3). **Hotel** — still to book (placeholders for now).
 
 ---
 

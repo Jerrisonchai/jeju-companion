@@ -1,5 +1,5 @@
-// Jeju Companion - v1.5.0 (tri-lingual EN/中文/한국어)
-const APP_VERSION = "1.5.0";
+// Jeju Companion - v1.6.0 (tri-lingual EN/中文/한국어)
+const APP_VERSION = "1.6.0";
 
 let LANG = localStorage.getItem("jc_lang") || "en";
 function setLang(l) { LANG = l; localStorage.setItem("jc_lang", l); }
@@ -53,7 +53,22 @@ const CAT_LABEL = { coffee: { en: "coffee", zh: "咖啡", ko: "커피" }, food: 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 async function loadJSON(p) { const r = await fetch(p); return r.json(); }
 
-function setFooter() { document.getElementById("appFooter").textContent = "Jeju Companion · v" + APP_VERSION + " · 12-17 Apr 2027"; }
+function setFooter() { document.getElementById("appFooter").textContent = "Jeju Companion · v" + APP_VERSION + " · 5-10 Apr 2027"; }
+
+function renderFlights() {
+  const F = state.data.itinerary.flights;
+  if (!F) return "";
+  return `
+    <div class="card flight-card">
+      <h2>✈️ ${esc(L(F.airline))}</h2>
+      <div class="flight-leg"><strong>${esc(L(F.outbound.date))}</strong> · ${esc(L(F.outbound.route))}</div>
+      <div class="flight-times">${esc(L(F.outbound.times))}</div>
+      <div class="flight-leg" style="margin-top:8px"><strong>${esc(L(F.return.date))}</strong> · ${esc(L(F.return.route))}</div>
+      <div class="flight-times">${esc(L(F.return.times))}</div>
+      <div class="flight-transit" style="margin-top:8px">🚌 ${esc(L(F.frontTransit.date))}: ${esc(L(F.frontTransit.route))} — ${esc(L(F.frontTransit.note))}</div>
+      <div class="flight-transit">🚌 ${esc(L(F.endTransit.date))}: ${esc(L(F.endTransit.route))} — ${esc(L(F.endTransit.note))}</div>
+    </div>`;
+}
 
 // ===================== ITINERARY =====================
 function renderItinerary() {
@@ -70,7 +85,7 @@ function renderItinerary() {
     tabs.appendChild(b);
   });
   const c = document.getElementById("content");
-  c.innerHTML = `
+  c.innerHTML = (state.day === 0 ? renderFlights() : "") + `
     <div class="day-summary">
       <h2>${d.day}. ${esc(L(d.title))}</h2>
       <div class="meta">${esc(L(d.date))} · Base: ${esc(L(d.base))}</div>

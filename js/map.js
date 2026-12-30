@@ -96,7 +96,7 @@ function renderJejuMap(container) {
   container.innerHTML = `
     <div class="map-header">
       <div class="map-title">${L({en:"JEJU ISLAND 6D5N SELF-DRIVE ROUTE MAP", zh:"济州岛 6天5夜自驾路线图", ko:"제주도 6박5일 자차 여행 루트 지도"})}</div>
-      <div class="map-sub">${L({en:"12–17 April 2027 · 2 Couples · Zero-Backtracking Loop", zh:"2027年4月12–17日 · 两对情侣 · 零折返环线", ko:"2027년 4월 12–17일 · 두 커플 · 제로 백트래킹 루프"})}</div>
+      <div class="map-sub">${L({en:"5–10 April 2027 · 2 Couples · Zero-Backtracking Loop", zh:"2027年4月5–10日 · 两对情侣 · 零折返环线", ko:"2027년 4월 5–10일 · 두 커플 · 제로 백트래킹 루프"})}</div>
     </div>
     <div class="map-stage" id="mapStage">
       <div id="mapSvgWrap"></div>

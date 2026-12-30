@@ -1,25 +1,48 @@
 {
   "trip": {
     "title": { "en": "Jeju Island — Couples Trip", "zh": "济州岛——双人情侣之旅", "ko": "제주도 — 커플 여행" },
-    "dates": "12–17 April 2027",
-    "travelers": { "en": "Jerrison + wife, Bruce + wife (4 pax)", "zh": "Jerrison 夫妇、Bruce 夫妇（4 人）", "ko": "Jerrison 부부, Bruce 부부 (4인)" }
+    "dates": "5–10 April 2027",
+    "travelers": { "en": "Jerrison + wife, Bruce + wife (4 pax)", "zh": "Jerrison 夫妇、Bruce 夫妇（4 人）", "ko": "Jerrison 부부, Bruce 부부 (4인)" },
+    "flights": {
+      "airline": { "en": "Trinity Airways (Korea)", "zh": "Trinity 航空（韩国）", "ko": "트리니티항공 (한국)" },
+      "outbound": {
+        "route": { "en": "Singapore Changi (SIN) → Jeju City (CJU)", "zh": "新加坡樟宜 (SIN) → 济州市 (CJU)", "ko": "싱가포르 창이 (SIN) → 제주시 (CJU)" },
+        "date": { "en": "5 April 2027", "zh": "2027年4月5日", "ko": "2027년 4월 5일" },
+        "times": { "en": "Dep 02:15 (GMT+8) → Arr 09:25 (GMT+9)", "zh": "起飞 02:15 (GMT+8) → 抵达 09:25 (GMT+9)", "ko": "출발 02:15 (GMT+8) → 도착 09:25 (GMT+9)" }
+      },
+      "return": {
+        "route": { "en": "Jeju City (CJU) → Singapore Changi (SIN)", "zh": "济州市 (CJU) → 新加坡樟宜 (SIN)", "ko": "제주시 (CJU) → 싱가포르 창이 (SIN)" },
+        "date": { "en": "10 April 2027 (arr. 11 April)", "zh": "2027年4月10日 (4月11日抵达)", "ko": "2027년 4월 10일 (4월 11일 도착)" },
+        "times": { "en": "Dep 19:40 (GMT+9) → Arr 00:45 (GMT+8)", "zh": "起飞 19:40 (GMT+9) → 抵达 00:45 (GMT+8)", "ko": "출발 19:40 (GMT+9) → 도착 00:45 (GMT+8)" }
+      },
+      "frontTransit": {
+        "date": { "en": "4 April 2027", "zh": "2027年4月4日", "ko": "2027년 4월 4일" },
+        "route": { "en": "KL → JB → Singapore Changi", "zh": "吉隆坡 → 新山 → 新加坡樟宜", "ko": "쿠알라룸푸르 → 조호바루 → 싱가포르 창이" },
+        "note": { "en": "Ground transfer to Changi; check in for the 02:15 flight.", "zh": "陆路前往樟宜机场，办理 02:15 航班登机。", "ko": "창이공항까지 육로 이동, 02:15 항공편 체크인." }
+      },
+      "endTransit": {
+        "date": { "en": "11 April 2027", "zh": "2027年4月11日", "ko": "2027년 4월 11일" },
+        "route": { "en": "Singapore Changi → JB → KL", "zh": "新加坡樟宜 → 新山 → 吉隆坡", "ko": "싱가포르 창이 → 조호바루 → 쿠알라룸푸르" },
+        "note": { "en": "Land 00:45, then ground transfer back to KL.", "zh": "00:45 抵达，随后陆路返回吉隆坡。", "ko": "00:45 도착 후 육로로 쿠알라룸푸르 복귀." }
+      }
+    }
   },
   "days": [
     {
       "day": 1,
-      "title": { "en": "Arrival & Jeju City Welcome", "zh": "抵达与济州市欢迎", "ko": "도착 및 제주시 환영" }, "date": { "en": "Monday, 12 April 2027", "zh": "4月12日 星期一", "ko": "4월 12일 월요일" },
+      "title": { "en": "Arrival & Jeju City Welcome", "zh": "抵达与济州市欢迎", "ko": "도착 및 제주시 환영" }, "date": { "en": "Monday, 5 April 2027", "zh": "4月5日 星期一", "ko": "4월 5일 월요일" },
       "base": { "en": "Jeju City", "zh": "济州市", "ko": "제주시" },
       "totalKm": "~25 km", "totalDrive": "~40 min",
       "stops": [
-        { "time": "14:30–16:00", "title": { "en": "Arrival & Car Pickup", "zh": "抵达与取车", "ko": "도착 및 렌터카 픽업" }, "place": { "en": "Jeju International Airport", "zh": "济州国际机场", "ko": "제주국제공항" }, "cat": "transit", "drive": "—", "note": { "en": "Immigration + shuttle to rental hub + load Santa Fe/Carnival (~90 min).", "zh": "入境 + 穿梭巴士前往租车中心 + 装车 Santa Fe/Carnival（约 90 分钟）。", "ko": "입국심사 + 렌터카 셔틀 + 짐 싣기(~90분)." } },
-        { "time": "16:00–17:00", "title": { "en": "Hotel Check-In", "zh": "酒店入住", "ko": "호텔 체크인" }, "place": { "en": "Jeju City (LOTTE City / Shilla Stay / RegentMarine)", "zh": "济州市（乐天城市 / 新罗舒泰 / 丽晶海蓝）", "ko": "제주시 (롯데시티 / 신라스테이 / 레전마린)" }, "cat": "stay", "drive": "10–15 min", "note": { "en": "Freshen up (~60 min).", "zh": "稍作休整（约 60 分钟）。", "ko": "휴식(~60분)." } },
+        { "time": "09:25–11:00", "title": { "en": "Arrival & Car Pickup", "zh": "抵达与取车", "ko": "도착 및 렌터카 픽업" }, "place": { "en": "Jeju International Airport", "zh": "济州国际机场", "ko": "제주국제공항" }, "cat": "transit", "drive": "—", "note": { "en": "Trinity Airways SIN→CJU lands 09:25. Immigration + shuttle to rental hub + load Santa Fe/Carnival (~90 min).", "zh": "Trinity 航空 SIN→CJU 09:25 抵达。入境 + 穿梭巴士前往租车中心 + 装车 Santa Fe/Carnival（约 90 分钟）。", "ko": "트리니티항공 SIN→CJU 09:25 도착. 입국심사 + 렌터카 셔틀 + 짐 싣기(~90분)." } },
+        { "time": "11:15–12:15", "title": { "en": "Hotel Check-In", "zh": "酒店入住", "ko": "호텔 체크인" }, "place": { "en": "Jeju City (LOTTE City / Shilla Stay / RegentMarine)", "zh": "济州市（乐天城市 / 新罗舒泰 / 丽晶海蓝）", "ko": "제주시 (롯데시티 / 신라스테이 / 레전마린)" }, "cat": "stay", "drive": "10–15 min", "note": { "en": "Check in + rest after the early flight.", "zh": "入住并休息，缓解早班机的疲劳。", "ko": "체크인 후 새벽 비행 피로 풀기." } },
         { "time": "17:00–18:30", "title": { "en": "Evening Stroll & Pastries", "zh": "傍晚漫步与甜点", "ko": "저녁 산책과 디저트" }, "place": { "en": "Dongmun Traditional Market", "zh": "东门传统市场", "ko": "동문재래시장" }, "cat": "food", "drive": "15 min", "note": { "en": "Abebe Bakery cream donuts + Solbre sweets (~90 min).", "zh": "Abebe 奶油甜甜圈 + Solbre 甜点（约 90 分钟）。", "ko": "아베베 크림도넛 + 솔브레 디저트(~90분)." } },
         { "time": "19:00–20:45", "title": { "en": "Welcome Dinner — Black Pork BBQ", "zh": "欢迎晚餐——黑猪肉烧烤", "ko": "환영 저녁 — 흑돼지 바베큐" }, "place": { "en": "Donsadon (Main Branch)", "zh": "豚舍豚（总店）", "ko": "돈사돈 (본점)" }, "cat": "dinner", "drive": "15 min", "note": { "en": "Charcoal-grilled Jeju Black Pork (~105 min).", "zh": "炭烤济州黑猪肉（约 105 分钟）。", "ko": "숯불 제주 흑돼지(~105분)." } }
       ]
     },
     {
       "day": 2,
-      "title": { "en": "Northwest Coast & Hanbok Photoshoot", "zh": "西北海岸与韩服写真", "ko": "북서 해안 & 한복 사진촬영" }, "date": { "en": "Tuesday, 13 April 2027", "zh": "4月13日 星期二", "ko": "4월 13일 화요일" },
+      "title": { "en": "Northwest Coast & Hanbok Photoshoot", "zh": "西北海岸与韩服写真", "ko": "북서 해안 & 한복 사진촬영" }, "date": { "en": "Tuesday, 6 April 2027", "zh": "4月6日 星期二", "ko": "4월 6일 화요일" },
       "base": { "en": "Jeju City", "zh": "济州市", "ko": "제주시" },
       "totalKm": "~75 km", "totalDrive": "~1 hr 55 min",
       "stops": [
@@ -32,7 +55,7 @@
     },
     {
       "day": 3,
-      "title": { "en": "East Jeju & Udo Island", "zh": "济州东部与牛岛", "ko": "동부 제주 & 우도" }, "date": { "en": "Wednesday, 14 April 2027", "zh": "4月14日 星期三", "ko": "4월 14일 수요일" },
+      "title": { "en": "East Jeju & Udo Island", "zh": "济州东部与牛岛", "ko": "동부 제주 & 우도" }, "date": { "en": "Wednesday, 7 April 2027", "zh": "4月7日 星期三", "ko": "4월 7일 수요일" },
       "base": { "en": "Jeju City", "zh": "济州市", "ko": "제주시" },
       "totalKm": "~115 km", "totalDrive": "~2 hr 10 min",
       "stops": [
@@ -44,7 +67,7 @@
     },
     {
       "day": 4,
-      "title": { "en": "West-to-South Scenic Transfer → Luxury Resort", "zh": "西至南海景转移 → 豪华度假村", "ko": "서→남 경치 좋은 이동 → 럭셔리 리조트" }, "date": { "en": "Thursday, 15 April 2027", "zh": "4月15日 星期四", "ko": "4월 15일 목요일" },
+      "title": { "en": "West-to-South Scenic Transfer → Luxury Resort", "zh": "西至南海景转移 → 豪华度假村", "ko": "서→남 경치 좋은 이동 → 럭셔리 리조트" }, "date": { "en": "Thursday, 8 April 2027", "zh": "4月8日 星期四", "ko": "4월 8일 목요일" },
       "base": { "en": "Jeju City → Jungmun/Seogwipo", "zh": "济州市 → 中文/西归浦", "ko": "제주시 → 중문/서귀포" },
       "totalKm": "~95 km", "totalDrive": "~2 hr 10 min",
       "stops": [
@@ -59,7 +82,7 @@
     },
     {
       "day": 5,
-      "title": { "en": "Southern Jeju & Luxury Resort Slow Day", "zh": "济州南部与豪华度假村慢生活日", "ko": "남부 제주 & 럭셔리 리조트 여유로운 하루" }, "date": { "en": "Friday, 16 April 2027", "zh": "4月16日 星期五", "ko": "4월 16일 금요일" },
+      "title": { "en": "Southern Jeju & Luxury Resort Slow Day", "zh": "济州南部与豪华度假村慢生活日", "ko": "남부 제주 & 럭셔리 리조트 여유로운 하루" }, "date": { "en": "Friday, 9 April 2027", "zh": "4月9日 星期五", "ko": "4월 9일 금요일" },
       "base": { "en": "Jungmun / Seogwipo", "zh": "中文 / 西归浦", "ko": "중문 / 서귀포" },
       "totalKm": "~45 km", "totalDrive": "~1 hr 15 min",
       "stops": [
@@ -73,13 +96,14 @@
     },
     {
       "day": 6,
-      "title": { "en": "Farewell Coffee & Flight Home", "zh": "告别咖啡与返程", "ko": "작별 커피 & 귀국" }, "date": { "en": "Saturday, 17 April 2027", "zh": "4月17日 星期六", "ko": "4월 17일 토요일" },
+      "title": { "en": "Farewell Coffee & Flight Home", "zh": "告别咖啡与返程", "ko": "작별 커피 & 귀국" }, "date": { "en": "Saturday, 10 April 2027", "zh": "4月10日 星期六", "ko": "4월 10일 토요일" },
       "base": { "en": "Seogwipo → Airport", "zh": "西归浦 → 机场", "ko": "서귀포 → 공항" },
       "totalKm": "~45 km", "totalDrive": "~1 hr 10 min",
       "stops": [
         { "time": "08:00–09:30", "title": { "en": "Final Resort Breakfast & Check-Out", "zh": "最后的度假村早餐与退房", "ko": "마지막 리조트 조식 & 체크아웃" }, "place": { "en": "Luxury Resort", "zh": "豪华度假村", "ko": "럭셔리 리조트" }, "cat": "stay", "drive": "—", "note": { "en": "Unhurried breakfast + pack (~90 min).", "zh": "不慌不忙地早餐 + 收拾行李（约 90 分钟）。", "ko": "여유로운 조식 + 짐 정리(~90분)." } },
-        { "time": "09:45–10:45", "title": { "en": "Farewell Specialty Coffee", "zh": "告别精品咖啡", "ko": "작별 스페셜티 커피" }, "place": { "en": "Terarosa Coffee (Seogwipo)", "zh": "Terarosa 咖啡（西归浦）", "ko": "테라로사 커피 (서귀포)" }, "cat": "coffee", "drive": "15 min", "note": { "en": "Pour-over + sourdough in citrus grove (skip if morning flight).", "zh": "手冲咖啡 + 酸种面包（早班机则跳过）。", "ko": "핸드드립 + 사워도우(아침 비행이면 생략)." } },
-        { "time": "10:45–12:00", "title": { "en": "Drive North to Airport", "zh": "驱车北行至机场", "ko": "북쪽 공항으로 이동" }, "place": { "en": "Jeju International Airport", "zh": "济州国际机场", "ko": "제주국제공항" }, "cat": "transit", "drive": "55–60 min", "note": { "en": "Pyeonghwa-ro (Hwy 1135). Optional Dodu-dong Rainbow stop. Return car.", "zh": "平和路（1135 号公路）。可选 Dodu-dong 彩虹路。还车。", "ko": "평화로(1135번). 선택: 도두동 무지개해안. 차량 반납." } }
+        { "time": "09:45–10:45", "title": { "en": "Farewell Specialty Coffee", "zh": "告别精品咖啡", "ko": "작별 스페셜티 커피" }, "place": { "en": "Terarosa Coffee (Seogwipo)", "zh": "Terarosa 咖啡（西归浦）", "ko": "테라로사 커피 (서귀포)" }, "cat": "coffee", "drive": "15 min", "note": { "en": "Pour-over + sourdough in citrus grove (relaxed morning).", "zh": "手冲咖啡 + 酸种面包（悠闲的上午）。", "ko": "핸드드립 + 사워도우(여유로운 아침)." } },
+        { "time": "15:30–17:00", "title": { "en": "Drive North to Airport", "zh": "驱车北行至机场", "ko": "북쪽 공항으로 이동" }, "place": { "en": "Jeju International Airport", "zh": "济州国际机场", "ko": "제주국제공항" }, "cat": "transit", "drive": "55–60 min", "note": { "en": "Pyeonghwa-ro (Hwy 1135). Optional Dodu-dong Rainbow stop. Return car by 16:30.", "zh": "平和路（1135 号公路）。可选 Dodu-dong 彩虹路。16:30 前还车。", "ko": "평화로(1135번). 선택: 도두동 무지개해안. 16:30까지 차량 반납." } },
+        { "time": "19:40", "title": { "en": "Return Flight — Trinity Airways", "zh": "返程航班 — Trinity 航空", "ko": "귀국 항공편 — 트리니티항공" }, "place": { "en": "CJU → SIN (arr. 00:45, 11 April)", "zh": "济州 (CJU) → 新加坡 (SIN)（4月11日 00:45 抵达）", "ko": "제주 (CJU) → 싱가포르 (SIN) (4월 11일 00:45 도착)" }, "cat": "transit", "drive": "—", "note": { "en": "Dep 19:40 (GMT+9) → Arr 00:45 (GMT+8).", "zh": "起飞 19:40 (GMT+9) → 抵达 00:45 (GMT+8)。", "ko": "출발 19:40 (GMT+9) → 도착 00:45 (GMT+8)." } }
       ]
     }
   ]

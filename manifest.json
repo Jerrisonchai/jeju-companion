@@ -1,7 +1,7 @@
 {
   "name": "Jeju Companion",
   "short_name": "Jeju",
-  "description": "Couples trip guide — Jeju Island, 12–17 April 2027",
+  "description": "Couples trip guide — Jeju Island, 5–10 April 2027",
   "start_url": "/index.html",
   "scope": "/",
   "display": "standalone",
