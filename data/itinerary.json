@@ -1,7 +1,7 @@
 {
   "trip": {
     "title": { "en": "Jeju Island — Couples Trip", "zh": "济州岛——双人情侣之旅", "ko": "제주도 — 커플 여행" },
-    "dates": "5–10 April 2027",
+    "dates": "4–11 April 2027",
     "travelers": { "en": "Jerrison + wife, Bruce + wife (4 pax)", "zh": "Jerrison 夫妇、Bruce 夫妇（4 人）", "ko": "Jerrison 부부, Bruce 부부 (4인)" },
     "flights": {
       "airline": { "en": "Trinity Airways (Korea)", "zh": "Trinity 航空（韩国）", "ko": "트리니티항공 (한국)" },
@@ -28,6 +28,18 @@
     }
   },
   "days": [
+    {
+      "day": 0,
+      "title": { "en": "KL → JB → Singapore (Transit)", "zh": "吉隆坡 → 新山 → 新加坡（交通）", "ko": "쿠알라룸푸르 → 조호바루 → 싱가포르 (이동)" },
+      "date": { "en": "Sunday, 4 April 2027", "zh": "4月4日 星期日", "ko": "4월 4일 일요일" },
+      "base": { "en": "Transit — en route to Changi", "zh": "交通——前往樟宜", "ko": "이동 — 창이공항으로" },
+      "totalKm": "~350 km", "totalDrive": "~5–6 hrs",
+      "stops": [
+        { "time": "Morning", "title": { "en": "Depart KL", "zh": "吉隆坡出发", "ko": "쿠알라룸푸르 출발" }, "place": { "en": "Kuala Lumpur", "zh": "吉隆坡", "ko": "쿠알라룸푸르" }, "cat": "transit", "drive": "—", "note": { "en": "Drive / coach KL → JB (Johor Bahru).", "zh": "驱车 / 大巴 吉隆坡 → 新山。", "ko": "쿠알라룸푸르 → 조호바루 이동(자가용/버스)." } },
+        { "time": "Afternoon", "title": { "en": "Cross into Singapore", "zh": "入境新加坡", "ko": "싱가포르 입국" }, "place": { "en": "JB → Woodlands / Tuas Checkpoint", "zh": "新山 → 兀兰 / 大士关卡", "ko": "조호바루 → 우드랜즈 / 투아스 체크포인트" }, "cat": "transit", "drive": "—", "note": { "en": "Clear immigration at the Causeway / Second Link.", "zh": "在长堤 / 第二通道通关。", "ko": "코즈웨이 / 세컨드링크 통관." } },
+        { "time": "Evening", "title": { "en": "Arrive Singapore Changi", "zh": "抵达新加坡樟宜", "ko": "싱가포르 창이 도착" }, "place": { "en": "Singapore Changi Airport (SIN)", "zh": "新加坡樟宜机场 (SIN)", "ko": "싱가포르 창이공항 (SIN)" }, "cat": "transit", "drive": "—", "note": { "en": "Check in for the 02:15 Trinity Airways flight to Jeju.", "zh": "办理 02:15 Trinity 航空飞济州的登机手续。", "ko": "02:15 트리니티항공 제주행 체크인." } }
+      ]
+    },
     {
       "day": 1,
       "title": { "en": "Arrival & Jeju City Welcome", "zh": "抵达与济州市欢迎", "ko": "도착 및 제주시 환영" }, "date": { "en": "Monday, 5 April 2027", "zh": "4月5日 星期一", "ko": "4월 5일 월요일" },
@@ -104,6 +116,18 @@
         { "time": "09:45–10:45", "title": { "en": "Farewell Specialty Coffee", "zh": "告别精品咖啡", "ko": "작별 스페셜티 커피" }, "place": { "en": "Terarosa Coffee (Seogwipo)", "zh": "Terarosa 咖啡（西归浦）", "ko": "테라로사 커피 (서귀포)" }, "cat": "coffee", "drive": "15 min", "note": { "en": "Pour-over + sourdough in citrus grove (relaxed morning).", "zh": "手冲咖啡 + 酸种面包（悠闲的上午）。", "ko": "핸드드립 + 사워도우(여유로운 아침)." } },
         { "time": "15:30–17:00", "title": { "en": "Drive North to Airport", "zh": "驱车北行至机场", "ko": "북쪽 공항으로 이동" }, "place": { "en": "Jeju International Airport", "zh": "济州国际机场", "ko": "제주국제공항" }, "cat": "transit", "drive": "55–60 min", "note": { "en": "Pyeonghwa-ro (Hwy 1135). Optional Dodu-dong Rainbow stop. Return car by 16:30.", "zh": "平和路（1135 号公路）。可选 Dodu-dong 彩虹路。16:30 前还车。", "ko": "평화로(1135번). 선택: 도두동 무지개해안. 16:30까지 차량 반납." } },
         { "time": "19:40", "title": { "en": "Return Flight — Trinity Airways", "zh": "返程航班 — Trinity 航空", "ko": "귀국 항공편 — 트리니티항공" }, "place": { "en": "CJU → SIN (arr. 00:45, 11 April)", "zh": "济州 (CJU) → 新加坡 (SIN)（4月11日 00:45 抵达）", "ko": "제주 (CJU) → 싱가포르 (SIN) (4월 11일 00:45 도착)" }, "cat": "transit", "drive": "—", "note": { "en": "Dep 19:40 (GMT+9) → Arr 00:45 (GMT+8).", "zh": "起飞 19:40 (GMT+9) → 抵达 00:45 (GMT+8)。", "ko": "출발 19:40 (GMT+9) → 도착 00:45 (GMT+8)." } }
+      ]
+    },
+    {
+      "day": 7,
+      "title": { "en": "Singapore → JB → KL (Transit)", "zh": "新加坡 → 新山 → 吉隆坡（交通）", "ko": "싱가포르 → 조호바루 → 쿠알라룸푸르 (이동)" },
+      "date": { "en": "Sunday, 11 April 2027", "zh": "4月11日 星期日", "ko": "4월 11일 일요일" },
+      "base": { "en": "Transit — return to KL", "zh": "交通——返回吉隆坡", "ko": "이동 — 쿠알라룸푸르 복귀" },
+      "totalKm": "~350 km", "totalDrive": "~5–6 hrs",
+      "stops": [
+        { "time": "00:45", "title": { "en": "Land in Singapore", "zh": "抵达新加坡", "ko": "싱가포르 도착" }, "place": { "en": "Singapore Changi Airport (SIN)", "zh": "新加坡樟宜机场 (SIN)", "ko": "싱가포르 창이공항 (SIN)" }, "cat": "transit", "drive": "—", "note": { "en": "Trinity Airways CJU→SIN lands 00:45 (GMT+8).", "zh": "Trinity 航空 CJU→SIN 00:45 (GMT+8) 抵达。", "ko": "트리니티항공 CJU→SIN 00:45 (GMT+8) 도착." } },
+        { "time": "Morning", "title": { "en": "Cross into JB", "zh": "入境新山", "ko": "조호바루 입국" }, "place": { "en": "Singapore → Woodlands / Tuas Checkpoint", "zh": "新加坡 → 兀兰 / 大士关卡", "ko": "싱가포르 → 우드랜즈 / 투아스 체크포인트" }, "cat": "transit", "drive": "—", "note": { "en": "Clear immigration back into Malaysia.", "zh": "通关返回马来西亚。", "ko": "말레이시아 재입국 통관." } },
+        { "time": "Afternoon", "title": { "en": "Arrive KL", "zh": "抵达吉隆坡", "ko": "쿠알라룸푸르 도착" }, "place": { "en": "Kuala Lumpur", "zh": "吉隆坡", "ko": "쿠알라룸푸르" }, "cat": "transit", "drive": "—", "note": { "en": "Drive / coach JB → KL, home.", "zh": "驱车 / 大巴 新山 → 吉隆坡，到家。", "ko": "조호바루 → 쿠알라룸푸르 이동, 귀가." } }
       ]
     }
   ]

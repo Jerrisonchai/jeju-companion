@@ -1,5 +1,5 @@
-// Jeju Companion - v1.6.0 (tri-lingual EN/中文/한국어)
-const APP_VERSION = "1.6.0";
+// Jeju Companion - v1.7.0 (tri-lingual EN/中文/한국어)
+const APP_VERSION = "1.7.0";
 
 let LANG = localStorage.getItem("jc_lang") || "en";
 function setLang(l) { LANG = l; localStorage.setItem("jc_lang", l); }
@@ -46,14 +46,14 @@ const state = {
   placeFilter: "all", placeQuery: "",
 };
 
-const SHORT = { 1: { en: "Arrival", zh: "抵达", ko: "도착" }, 2: { en: "Aewol", zh: "涯月", ko: "애월" }, 3: { en: "Udo", zh: "牛岛", ko: "우도" }, 4: { en: "Transfer", zh: "转移", ko: "이동" }, 5: { en: "Resort", zh: "度假", ko: "리조트" }, 6: { en: "Farewell", zh: "告别", ko: "작별" } };
+const SHORT = { 0: { en: "Transit", zh: "交通", ko: "이동" }, 1: { en: "Arrival", zh: "抵达", ko: "도착" }, 2: { en: "Aewol", zh: "涯月", ko: "애월" }, 3: { en: "Udo", zh: "牛岛", ko: "우도" }, 4: { en: "Transfer", zh: "转移", ko: "이동" }, 5: { en: "Resort", zh: "度假", ko: "리조트" }, 6: { en: "Farewell", zh: "告别", ko: "작별" }, 7: { en: "Transit", zh: "交通", ko: "이동" } };
 const CAT_ICON = { coffee: "☕", food: "🍜", lunch: "🍜", dinner: "🍽️", breakfast: "🍳", scenic: "🏞️", beach: "🏖️", market: "🛍️", stay: "🏨", transit: "🚗", rest: "😴", island: "⛴️", bakery: "🥐", dessert: "🍮" };
 const CAT_LABEL = { coffee: { en: "coffee", zh: "咖啡", ko: "커피" }, food: { en: "food", zh: "美食", ko: "음식" }, lunch: { en: "lunch", zh: "午餐", ko: "점심" }, dinner: { en: "dinner", zh: "晚餐", ko: "저녁" }, breakfast: { en: "breakfast", zh: "早餐", ko: "아침" }, scenic: { en: "scenic", zh: "景点", ko: "명소" }, beach: { en: "beach", zh: "海滩", ko: "해변" }, market: { en: "market", zh: "市场", ko: "시장" }, stay: { en: "stay", zh: "住宿", ko: "숙소" }, transit: { en: "transit", zh: "交通", ko: "이동" }, rest: { en: "rest", zh: "休息", ko: "휴식" }, island: { en: "island", zh: "岛屿", ko: "섬" }, bakery: { en: "bakery", zh: "面包", ko: "베이커리" }, dessert: { en: "dessert", zh: "甜点", ko: "디저트" } };
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 async function loadJSON(p) { const r = await fetch(p); return r.json(); }
 
-function setFooter() { document.getElementById("appFooter").textContent = "Jeju Companion · v" + APP_VERSION + " · 5-10 Apr 2027"; }
+function setFooter() { document.getElementById("appFooter").textContent = "Jeju Companion · v" + APP_VERSION + " · 4-11 Apr 2027"; }
 
 function renderFlights() {
   const F = state.data.itinerary.flights;
