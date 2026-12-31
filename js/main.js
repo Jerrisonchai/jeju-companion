@@ -1,5 +1,5 @@
-// Jeju Companion - v1.7.0 (tri-lingual EN/中文/한국어)
-const APP_VERSION = "1.7.0";
+// Jeju Companion - v1.8.0 (tri-lingual EN/中文/한국어)
+const APP_VERSION = "1.8.0";
 
 let LANG = localStorage.getItem("jc_lang") || "en";
 function setLang(l) { LANG = l; localStorage.setItem("jc_lang", l); }
@@ -104,8 +104,47 @@ function renderItinerary() {
       ${s.drive && s.drive !== "-" ? `<span class="drive">🚗 ${esc(s.drive)}</span>` : ""}`;
     tl.appendChild(el);
   });
-  if (d.stops.length > 5) { const w = document.createElement("div"); w.className = "empty"; w.style.color = "#c0392b"; w.textContent = "⚠️ " + t("stops"); tl.appendChild(w); }
   c.appendChild(tl);
+  if (d.infographic) c.appendChild(renderInfographic(d));
+}
+
+// ===================== INFOGRAPHIC =====================
+let igZoom = 100;
+function renderInfographic(d) {
+  const el = document.createElement("div");
+  el.className = "infographic-card";
+  el.innerHTML = `
+    <div class="infographic-head">📊 Day ${d.day} Infographic</div>
+    <div class="infographic-thumb">
+      <img src="${d.infographic}" alt="Day ${d.day} infographic" loading="lazy">
+      <div class="infographic-missing">📷 Infographic coming soon</div>
+      <div class="infographic-hint">🔍 Tap to expand</div>
+    </div>`;
+  const img = el.querySelector("img");
+  img.onload = () => el.classList.add("has-image");
+  img.onerror = () => el.classList.add("missing");
+  el.onclick = () => { if (el.classList.contains("has-image")) openInfographic(d.infographic); };
+  return el;
+}
+function openInfographic(src) {
+  const img = document.getElementById("igImage");
+  img.src = src;
+  igZoom = 100;
+  img.style.width = "100%";
+  document.getElementById("igModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeInfographic() {
+  document.getElementById("igModal").classList.remove("open");
+  document.body.style.overflow = "";
+}
+function igZoomIn() { igSetZoom(igZoom + 50); }
+function igZoomOut() { igSetZoom(igZoom - 50); }
+function igReset() { igSetZoom(100); }
+function igSetZoom(z) {
+  igZoom = Math.max(100, Math.min(400, z));
+  const img = document.getElementById("igImage");
+  if (img) img.style.width = igZoom + "%";
 }
 
 // ===================== PLACES (Dictionary) =====================

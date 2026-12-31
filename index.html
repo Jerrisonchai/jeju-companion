@@ -45,6 +45,21 @@
     <button class="nav-item" data-page="more">⋯<span>More</span></button>
   </nav>
 </div>
+
+<!-- Infographic lightbox -->
+<div class="infographic-modal" id="igModal">
+  <div class="ig-backdrop" onclick="closeInfographic()"></div>
+  <div class="ig-scroll" id="igScroll">
+    <img id="igImage" src="" alt="Infographic" class="ig-img">
+  </div>
+  <div class="ig-controls">
+    <button class="ig-btn" onclick="igZoomOut()" title="Zoom out">−</button>
+    <button class="ig-btn" onclick="igReset()" title="Reset">100%</button>
+    <button class="ig-btn" onclick="igZoomIn()" title="Zoom in">＋</button>
+    <button class="ig-btn ig-close" onclick="closeInfographic()" title="Close">✕</button>
+  </div>
+</div>
+
 <script src="js/map.js"></script>
 <script src="js/main.js"></script>
 </body>

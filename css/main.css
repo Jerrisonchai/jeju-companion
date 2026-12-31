@@ -226,3 +226,42 @@ table.cheat th { color: var(--muted); font-weight: 600; }
 .legend-item .swatch { width: 14px; height: 14px; border-radius: 50%; flex: 0 0 auto; }
 .legend-item .lname { flex: 1; font-weight: 600; color: var(--ink); }
 .legend-item .ltime { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+/* Infographic card */
+.infographic-card {
+  margin-top: 14px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--card); padding: 12px; cursor: pointer;
+}
+.infographic-head { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.infographic-thumb { position: relative; overflow: hidden; border-radius: 10px; }
+.infographic-thumb img { width: 100%; display: block; }
+.infographic-missing {
+  display: none; align-items: center; justify-content: center; min-height: 120px;
+  color: var(--muted); font-size: 13px; background: #f0f4f5; border-radius: 10px;
+}
+.infographic-card.missing .infographic-missing { display: flex; }
+.infographic-card.missing .infographic-hint { display: none; }
+.infographic-card.has-image .infographic-hint {
+  position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.6);
+  color: #fff; font-size: 11px; padding: 4px 8px; border-radius: 999px;
+}
+.infographic-hint { color: var(--muted); font-size: 11px; margin-top: 6px; text-align: center; }
+
+/* Infographic lightbox */
+.infographic-modal { position: fixed; inset: 0; z-index: 1000; display: none; }
+.infographic-modal.open { display: block; }
+.ig-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.88); }
+.ig-scroll {
+  position: absolute; inset: 0; overflow: auto; padding: 20px;
+}
+.ig-img { display: block; margin: 0 auto; width: 100%; height: auto; border-radius: 8px; user-select: none; }
+.ig-controls {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px; z-index: 1001;
+}
+.ig-btn {
+  width: 48px; height: 48px; border: none; border-radius: 50%;
+  background: #fff; color: var(--ink); font-size: 20px; font-weight: 700;
+  cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.ig-btn.ig-close { background: var(--accent); color: #fff; }
