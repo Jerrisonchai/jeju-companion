@@ -45,7 +45,7 @@
       "title": { "en": "Arrival & Jeju City Welcome", "zh": "抵达与济州市欢迎", "ko": "도착 및 제주시 환영" }, "date": { "en": "Monday, 5 April 2027", "zh": "4月5日 星期一", "ko": "4월 5일 월요일" },
       "base": { "en": "Jeju City", "zh": "济州市", "ko": "제주시" },
       "totalKm": "~25 km", "totalDrive": "~40 min",
-      "infographic": "assets/infographics/day-1.png",
+      "infographic": "assets/infographics/day-1.jpg",
       "stops": [
         { "time": "09:25–11:00", "title": { "en": "Arrival & Car Pickup", "zh": "抵达与取车", "ko": "도착 및 렌터카 픽업" }, "place": { "en": "Jeju International Airport", "zh": "济州国际机场", "ko": "제주국제공항" }, "cat": "transit", "drive": "—", "note": { "en": "Trinity Airways SIN→CJU lands 09:25. Immigration + shuttle to rental hub + load Santa Fe/Carnival (~90 min).", "zh": "Trinity 航空 SIN→CJU 09:25 抵达。入境 + 穿梭巴士前往租车中心 + 装车 Santa Fe/Carnival（约 90 分钟）。", "ko": "트리니티항공 SIN→CJU 09:25 도착. 입국심사 + 렌터카 셔틀 + 짐 싣기(~90분)." } },
         { "time": "11:15–12:15", "title": { "en": "Hotel Check-In", "zh": "酒店入住", "ko": "호텔 체크인" }, "place": { "en": "Jeju City (LOTTE City / Shilla Stay / RegentMarine)", "zh": "济州市（乐天城市 / 新罗舒泰 / 丽晶海蓝）", "ko": "제주시 (롯데시티 / 신라스테이 / 레전마린)" }, "cat": "stay", "drive": "10–15 min", "note": { "en": "Check in + rest after the early flight.", "zh": "入住并休息，缓解早班机的疲劳。", "ko": "체크인 후 새벽 비행 피로 풀기." } },
