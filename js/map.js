@@ -63,6 +63,30 @@ function islandPath() {
   return "M 500 250 C 620 248 720 262 800 320 C 845 355 840 400 790 430 C 720 475 620 490 500 490 C 370 490 240 475 170 430 C 125 400 120 355 165 320 C 240 262 370 252 500 250 Z";
 }
 
+function dayPathD(day) {
+  const pts = day.route.map(s => [s.x, s.y]);
+  let d = `M ${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1], mx = (a[0] + b[0]) / 2;
+    d += ` C ${mx} ${a[1]}, ${mx} ${b[1]}, ${b[0]} ${b[1]}`;
+  }
+  return d;
+}
+
+function dayCumLens(day) {
+  const pts = day.route.map(s => [s.x, s.y]);
+  const cum = [0];
+  let total = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1], mx = (a[0] + b[0]) / 2;
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", `M ${a[0]} ${a[1]} C ${mx} ${a[1]}, ${mx} ${b[1]}, ${b[0]} ${b[1]}`);
+    total += p.getTotalLength();
+    cum.push(total);
+  }
+  return cum;
+}
+
 function buildWorldSVG(activeDays) {
   const visible = new Set(activeDays);
   const W = 1000, H = 720;
@@ -89,6 +113,22 @@ function buildWorldSVG(activeDays) {
   </svg>`;
 }
 
+function buildDaySVG(day) {
+  const W = 1000, H = 720;
+  const d = dayPathD(day);
+  const s0 = day.route[0];
+  return `<svg id="jejuMap" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <rect width="${W}" height="${H}" fill="#E6EEF4"/>
+    <ellipse cx="500" cy="370" rx="390" ry="160" fill="none" stroke="#D8E2EA" stroke-width="1"/>
+    <path d="${islandPath()}" fill="#FAF8F5" stroke="#D8D2C8" stroke-width="1.5"/>
+    <ellipse cx="500" cy="370" rx="250" ry="85" fill="none" stroke="#EFECE6" stroke-width="1.2"/>
+    <ellipse cx="500" cy="370" rx="160" ry="55" fill="none" stroke="#EFECE6" stroke-width="1.2"/>
+    <ellipse cx="788" cy="316" rx="22" ry="14" fill="#FAF8F5" stroke="#D8D2C8" stroke-width="1.2"/>
+    <path id="revealPath" d="${d}" fill="none" stroke="${day.color}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="0.95" style="stroke-dasharray:10000;stroke-dashoffset:10000"/>
+    <circle id="marker" cx="${s0.x}" cy="${s0.y}" r="9" fill="${day.color}" stroke="#fff" stroke-width="2.5"/>
+  </svg>`;
+}
+
 function renderJejuMap(container) {
   let activeDays = new Set([1, 2, 3, 4, 5, 6]);
   let vb = { x: 0, y: 0, w: 1000, h: 720 };
@@ -101,6 +141,7 @@ function renderJejuMap(container) {
     <div class="map-stage" id="mapStage">
       <div id="mapSvgWrap"></div>
       <div id="mapOverlay"></div>
+      <div class="map-hud" id="mapHud" hidden></div>
       <div class="compass">N<span class="compass-arrow">▲</span></div>
       <div class="scalebar"><span>0</span><span>10</span><span>20 km</span></div>
     </div>
@@ -109,15 +150,18 @@ function renderJejuMap(container) {
       <button id="zoomOut" class="zbtn">－</button>
       <button id="zoomReset" class="zbtn">⤢</button>
     </div>
-    <div class="map-legend" id="mapLegend">
-      <div class="legend-title">${L({en:"Routes", zh:"路线", ko:"루트"})}</div>
-      <button class="legend-all active" id="legendAll">${L({en:"All 6 days", zh:"全部6天", ko:"6일 전체"})}</button>
-      ${MAP_DAYS.map(d => `<button class="legend-item" data-day="${d.day}" style="--c:${d.color}"><span class="swatch" style="background:${d.color}"></span><span class="lname">Day ${d.day} · ${L(d.name)}</span><span class="ltime">${d.total}</span></button>`).join("")}
+    <div class="map-days">
+      <button class="day-all active" id="dayAll">${L({en:"All 6 days", zh:"全部6天", ko:"6일 전체"})}</button>
+      <div class="day-grid" id="dayGrid">
+        ${MAP_DAYS.map(d => `<button class="day-btn" data-day="${d.day}" style="--c:${d.color}"><span class="day-num">Day ${d.day}</span><span class="day-name">${L(d.name)}</span><span class="day-time">${d.total}</span></button>`).join("")}
+      </div>
     </div>`;
 
   const stage = container.querySelector("#mapStage");
   const overlay = container.querySelector("#mapOverlay");
   const svgWrap = container.querySelector("#mapSvgWrap");
+  const hud = container.querySelector("#mapHud");
+  let animRAF = null;
 
   function applyVB() {
     const svg = svgWrap.querySelector("#jejuMap");
@@ -193,10 +237,59 @@ function renderJejuMap(container) {
     });
   }
 
+  function updateHud(day, seg) {
+    const stops = day.route;
+    const cur = stops[seg], next = stops[seg + 1];
+    let leg = "";
+    if (next) {
+      if (next.drive === "ferry") leg = " · ⛴️ ferry";
+      else if (next.drive) leg = ` · 🚗 ${next.drive}`;
+      leg = `→ ${L(next.label)}${leg}`;
+    }
+    hud.innerHTML = `
+      <div class="hud-day">Day ${day.day} · <span style="color:${day.color}">${L(day.name)}</span></div>
+      <div class="hud-stop">📍 ${L(cur.label)}</div>
+      ${leg ? `<div class="hud-leg">${leg}</div>` : ""}`;
+  }
+  function animateDay(day) {
+    const path = svgWrap.querySelector("#revealPath");
+    const marker = svgWrap.querySelector("#marker");
+    if (!path) return;
+    const L = path.getTotalLength();
+    const cum = dayCumLens(day);
+    const DUR = 2800;
+    const t0 = performance.now();
+    function frame(now) {
+      const t = Math.min(1, (now - t0) / DUR);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const len = ease * L;
+      path.style.strokeDasharray = `${L}`;
+      path.style.strokeDashoffset = `${L - len}`;
+      const p = path.getPointAtLength(len);
+      marker.setAttribute("cx", p.x);
+      marker.setAttribute("cy", p.y);
+      let seg = 0;
+      for (let k = 0; k < cum.length - 1; k++) if (len >= cum[k]) seg = k;
+      updateHud(day, seg);
+      if (t < 1) animRAF = requestAnimationFrame(frame);
+    }
+    animRAF = requestAnimationFrame(frame);
+  }
   function rebuild() {
-    svgWrap.innerHTML = buildWorldSVG(activeDays);
-    renderAnnotations();
-    applyVB();
+    cancelAnimationFrame(animRAF);
+    if (activeDays.size === 1) {
+      const day = MAP_DAYS.find(d => activeDays.has(d.day));
+      svgWrap.innerHTML = buildDaySVG(day);
+      renderAnnotations();
+      applyVB();
+      hud.hidden = false;
+      animateDay(day);
+    } else {
+      svgWrap.innerHTML = buildWorldSVG(activeDays);
+      renderAnnotations();
+      applyVB();
+      hud.hidden = true;
+    }
   }
 
   // zoom buttons
@@ -250,16 +343,17 @@ function renderJejuMap(container) {
   stage.addEventListener("pointerup", endPointer);
   stage.addEventListener("pointercancel", endPointer);
 
-  // day toggle
-  function refreshLegend() {
-    container.querySelectorAll(".legend-item").forEach(b => b.classList.toggle("active", activeDays.has(Number(b.dataset.day))));
-    container.querySelector("#legendAll").classList.toggle("active", activeDays.size === 6);
+  // day selection + animation
+  function refreshDays() {
+    container.querySelectorAll(".day-btn").forEach(b => b.classList.toggle("active", activeDays.size === 1 && activeDays.has(Number(b.dataset.day))));
+    container.querySelector("#dayAll").classList.toggle("active", activeDays.size === 6);
   }
-  container.querySelector("#legendAll").onclick = () => { activeDays = new Set([1, 2, 3, 4, 5, 6]); rebuild(); refreshLegend(); };
-  container.querySelectorAll(".legend-item").forEach(b => b.onclick = () => {
+  container.querySelector("#dayAll").onclick = () => { activeDays = new Set([1, 2, 3, 4, 5, 6]); rebuild(); refreshDays(); };
+  container.querySelectorAll(".day-btn").forEach(b => b.onclick = () => {
     const d = Number(b.dataset.day);
-    if (activeDays.has(d) && activeDays.size > 1) activeDays.delete(d); else { if (activeDays.size === 1) activeDays.clear(); activeDays.add(d); }
-    rebuild(); refreshLegend();
+    activeDays = new Set([d]);
+    rebuild();
+    refreshDays();
   });
 
   rebuild();
