@@ -1,9 +1,19 @@
-// Jeju Companion — geographic route map (v3: exact Gemini coordinates)
-// Every stop carries real latitude/longitude. geoProject() maps lat/lon onto the
-// canvas with a cos(latitude) correction so directions + relative distances stay
-// true-to-perspective. Google-Maps-style: geography scales on zoom, annotations
-// stay fixed size. (LANG + L() are defined globally in main.js)
+// Jeju Companion — "Card Stage" route map (v2.0)
+// Faithful to the designed-to-scale.vercel.app editorial stage aesthetic:
+// a white card with telemetry, an interactive SVG canvas stage (with an HTML
+// overlay marker), a YouTube-style timeline scrubber, and a step strip footer.
+//
+// Technical fixes over v1:
+//  - No more vector-effect="non-scaling-stroke" + stroke-dasharray combo (the
+//    source of the zoom drift). The reveal is a SAMPLED polyline; ghost/active
+//    paths use non-scaling-stroke safely (no dash animation on them).
+//  - Catmull-Rom splines replace the old S-curve beziers (no sideways kinks).
+//  - The moving marker lives in the HTML overlay (crisp fixed size, car/ferry).
+//  - Single source-of-truth viewport math with clamped zoom/pan + fit-to-route.
+//  - Full playback engine + scrubber, kept alive across zoom/pan.
+// (LANG + L() are defined globally in main.js)
 
+const SVG_NS = "http://www.w3.org/2000/svg";
 const GEO = { lon0: 126.55, lat0: 33.375, k: 950, cx: 515, cy: 362, cos: Math.cos(33.375 * Math.PI / 180) };
 function geoProject(lat, lon) {
   return { x: GEO.cx + (lon - GEO.lon0) * GEO.cos * GEO.k, y: GEO.cy - (lat - GEO.lat0) * GEO.k };
@@ -68,145 +78,282 @@ const MAP_DAYS = [
     ] },
 ];
 
+// ===================== ISLAND SILHOUETTE =====================
 function islandPath() {
-  return "M 515 192 "
-    + "C 645 188 765 218 818 285 "
-    + "C 852 332 852 410 810 468 "
-    + "C 774 522 682 542 515 542 "
+  return "M 515 190 "
+    + "C 640 186 755 212 815 276 "
+    + "C 836 299 846 320 839 341 "
+    + "C 831 363 820 380 799 396 "
+    + "C 770 470 680 542 515 542 "
     + "C 348 542 256 522 220 468 "
     + "C 178 410 178 332 212 285 "
-    + "C 265 218 385 192 515 192 Z";
+    + "C 265 218 385 190 515 190 Z";
 }
 
-function dayPathD(day) {
-  const pts = day.route.map(P);
+// ===================== SPLINES =====================
+function catmullSegD(pts, i) {
+  const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+  const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+  const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+  return `M ${p1.x} ${p1.y} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${p2.x} ${p2.y}`;
+}
+function catmullFullD(pts) {
   let d = `M ${pts[0].x} ${pts[0].y}`;
   for (let i = 0; i < pts.length - 1; i++) {
-    const a = pts[i], b = pts[i + 1], mx = (a.x + b.x) / 2;
-    d += ` C ${mx} ${a.y}, ${mx} ${b.y}, ${b.x} ${b.y}`;
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+    const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+    d += ` C ${c1x} ${c1y}, ${c2x} ${c2y}, ${p2.x} ${p2.y}`;
   }
   return d;
 }
-
-function dayCumLens(day) {
+function tempLen(d) {
+  const p = document.createElementNS(SVG_NS, "path");
+  p.setAttribute("d", d);
+  return p.getTotalLength();
+}
+function buildSegments(day) {
   const pts = day.route.map(P);
-  const cum = [0];
-  let total = 0;
+  const segs = [];
+  let cum = 0;
   for (let i = 0; i < pts.length - 1; i++) {
-    const a = pts[i], b = pts[i + 1], mx = (a.x + b.x) / 2;
-    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    p.setAttribute("d", `M ${a.x} ${a.y} C ${mx} ${a.y}, ${mx} ${b.y}, ${b.x} ${b.y}`);
-    total += p.getTotalLength();
-    cum.push(total);
+    const d = catmullSegD(pts, i);
+    const len = tempLen(d);
+    const ferry = !!day.route[i + 1].ferry;
+    segs.push({ d, len, ferry, cumStart: cum });
+    cum += len;
   }
-  return cum;
+  return { segs, total: cum, pts };
 }
 
-function buildWorldSVG(activeDays) {
-  const visible = new Set(activeDays);
+// ===================== TIME HELPERS =====================
+function parseMinutes(str) {
+  if (!str) return 0;
+  const s = String(str).toLowerCase();
+  let m = 0;
+  const hr = s.match(/(\d+)\s*hr/); if (hr) m += parseInt(hr[1]) * 60;
+  const mn = s.match(/(\d+)\s*min/); if (mn) m += parseInt(mn[1]);
+  return m;
+}
+function fmtMinutes(m) {
+  if (m >= 60) { const h = Math.floor(m / 60), r = m % 60; return r ? `${h} hr ${r} min` : `${h} hr`; }
+  return `${m} min`;
+}
+
+// ===================== SVG BUILDERS =====================
+function islandSVG() {
+  return `
+    <ellipse cx="515" cy="365" rx="250" ry="125" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+    <path d="${islandPath()}" fill="#FAF8F5" stroke="#CBD5E1" stroke-width="1.5"/>
+    <ellipse cx="515" cy="365" rx="205" ry="100" fill="none" stroke="#EEF1F4" stroke-width="1.2"/>
+    <ellipse cx="515" cy="365" rx="128" ry="62" fill="none" stroke="#EEF1F4" stroke-width="1.2"/>
+    <ellipse cx="837" cy="238" rx="18" ry="12" fill="#FAF8F5" stroke="#CBD5E1" stroke-width="1.2"/>`;
+}
+
+function buildWorldSVG() {
   const W = 1000, H = 720;
   let routes = "";
   MAP_DAYS.forEach(d => {
-    if (!visible.has(d.day)) return;
     const pts = d.route.map(P);
-    const strokeW = d.thick ? 5 : (d.dashed ? 2.5 : 3.2);
-    for (let i = 0; i < pts.length - 1; i++) {
-      const a = pts[i], b = pts[i + 1];
-      const isFerry = d.route[i + 1].ferry;
-      const mx = (a.x + b.x) / 2;
-      const dPath = `M ${a.x} ${a.y} C ${mx} ${a.y}, ${mx} ${b.y}, ${b.x} ${b.y}`;
-      routes += `<path d="${dPath}" fill="none" stroke="${d.color}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" ${isFerry ? 'stroke-dasharray="5 5"' : d.dashed ? 'stroke-dasharray="10 8"' : ''} opacity="0.95"/>`;
+    const strokeW = d.thick ? 4 : 3;
+    routes += `<path d="${catmullFullD(pts)}" fill="none" stroke="${d.color}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="0.9"/>`;
+    // ferry dashed overlay for day 3
+    if (d.day === 3) {
+      const seg = d.route.reduce((acc, s, i) => { if (s.ferry) acc.push(i - 1); return acc; }, []);
+      seg.forEach(i => {
+        const a = P(d.route[i]), b = P(d.route[i + 1]);
+        routes += `<path d="M ${a.x} ${a.y} L ${b.x} ${b.y}" fill="none" stroke="#0E7490" stroke-width="2.5" stroke-dasharray="6 5" vector-effect="non-scaling-stroke" opacity="0.9"/>`;
+      });
     }
   });
-  return `<svg id="jejuMap" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-    <rect width="${W}" height="${H}" fill="#E6EEF4"/>
-    <ellipse cx="515" cy="365" rx="250" ry="125" fill="none" stroke="#D8E2EA" stroke-width="1"/>
-    <path d="${islandPath()}" fill="#FAF8F5" stroke="#D8D2C8" stroke-width="1.5"/>
-    <ellipse cx="515" cy="365" rx="205" ry="100" fill="none" stroke="#EFECE6" stroke-width="1.2"/>
-    <ellipse cx="515" cy="365" rx="128" ry="62" fill="none" stroke="#EFECE6" stroke-width="1.2"/>
-    <ellipse cx="837" cy="238" rx="18" ry="12" fill="#FAF8F5" stroke="#D8D2C8" stroke-width="1.2"/>
+  return `<svg id="jejuMap" viewBox="0 0 ${W} ${H}" xmlns="${SVG_NS}" preserveAspectRatio="xMidYMid meet">
+    <rect width="${W}" height="${H}" fill="#F8FAFC"/>
+    ${islandSVG()}
     ${routes}
   </svg>`;
 }
 
 function buildDaySVG(day) {
   const W = 1000, H = 720;
-  const d = dayPathD(day);
-  const s0 = P(day.route[0]);
-  return `<svg id="jejuMap" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-    <rect width="${W}" height="${H}" fill="#E6EEF4"/>
-    <ellipse cx="515" cy="365" rx="250" ry="125" fill="none" stroke="#D8E2EA" stroke-width="1"/>
-    <path d="${islandPath()}" fill="#FAF8F5" stroke="#D8D2C8" stroke-width="1.5"/>
-    <ellipse cx="515" cy="365" rx="205" ry="100" fill="none" stroke="#EFECE6" stroke-width="1.2"/>
-    <ellipse cx="515" cy="365" rx="128" ry="62" fill="none" stroke="#EFECE6" stroke-width="1.2"/>
-    <ellipse cx="837" cy="238" rx="18" ry="12" fill="#FAF8F5" stroke="#D8D2C8" stroke-width="1.2"/>
-    <path id="revealPath" d="${d}" fill="none" stroke="${day.color}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="0.95" style="stroke-dasharray:10000;stroke-dashoffset:10000"/>
-    <circle id="marker" cx="${s0.x}" cy="${s0.y}" r="9" fill="${day.color}" stroke="#fff" stroke-width="2.5"/>
+  const geom = buildSegments(day);
+  const ghost = catmullFullD(geom.pts);
+  let ferryLines = "";
+  geom.segs.forEach(s => {
+    if (s.ferry) ferryLines += `<path d="${s.d}" fill="none" stroke="#0E7490" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.8"/>`;
+  });
+  return `<svg id="jejuMap" viewBox="0 0 ${W} ${H}" xmlns="${SVG_NS}" preserveAspectRatio="xMidYMid meet">
+    <rect width="${W}" height="${H}" fill="#F8FAFC"/>
+    ${islandSVG()}
+    <path id="routeGhost" d="${ghost}" fill="none" stroke="${day.color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="0.22"/>
+    ${ferryLines}
+    <path id="routeActive" d="" fill="none" stroke="${day.color}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="0.95"/>
   </svg>`;
 }
 
+// ===================== RENDER =====================
 function renderJejuMap(container) {
-  let activeDays = new Set([1, 2, 3, 4, 5, 6]);
+  let activeDay = null;              // null = all 6 days, else 1..6
   let vb = { x: 0, y: 0, w: 1000, h: 720 };
+  let geom = null;                   // current day geometry (segs, total, pts)
+  let fullPath = null;               // current <path> for getPointAtLength
 
+  // playback state
+  const pb = { progress: 0, playing: false, speed: 1, duration: 9000, last: 0, raf: null, scrubbing: false };
+
+  // ---- build DOM ----
   container.innerHTML = `
-    <div class="map-header">
-      <div class="map-title">${L({en:"JEJU ISLAND 6D5N SELF-DRIVE ROUTE MAP", zh:"济州岛 6天5夜自驾路线图", ko:"제주도 6박5일 자차 여행 루트 지도"})}</div>
-      <div class="map-sub">${L({en:"5–10 April 2027 · 2 Couples · Zero-Backtracking Loop", zh:"2027年4月5–10日 · 两对情侣 · 零折返环线", ko:"2027년 4월 5–10일 · 두 커플 · 제로 백트래킹 루프"})}</div>
-    </div>
-    <div class="map-stage" id="mapStage">
-      <div id="mapSvgWrap"></div>
-      <div id="mapOverlay"></div>
-      <div class="map-hud" id="mapHud" hidden></div>
-      <div class="compass">N<span class="compass-arrow">▲</span></div>
-      <div class="scalebar"><span>0</span><span>10</span><span>20 km</span></div>
-    </div>
-    <div class="map-controls">
-      <button id="zoomIn" class="zbtn">＋</button>
-      <button id="zoomOut" class="zbtn">－</button>
-      <button id="zoomReset" class="zbtn">⤢</button>
-    </div>
-    <div class="map-days">
-      <button class="day-all active" id="dayAll">${L({en:"All 6 days", zh:"全部6天", ko:"6일 전체"})}</button>
-      <div class="day-grid" id="dayGrid">
-        ${MAP_DAYS.map(d => `<button class="day-btn" data-day="${d.day}" style="--c:${d.color}"><span class="day-num">Day ${d.day}</span><span class="day-name">${L(d.name)}</span><span class="day-time">${d.total}</span></button>`).join("")}
+    <div class="map-card">
+      <div class="day-strip" id="dayStrip">
+        <button class="day-pill active" data-day="all"><span class="pill-dot" style="background:#64748B"></span><span class="pill-num">All</span><span class="pill-name">${L({en:"All 6 Days", zh:"全部6天", ko:"6일 전체"})}</span></button>
+        ${MAP_DAYS.map(d => `<button class="day-pill" data-day="${d.day}" style="--c:${d.color}"><span class="pill-dot" style="background:${d.color}"></span><span class="pill-num">Day ${d.day}</span><span class="pill-name">${L(d.name)}</span><span class="pill-time">${d.total}</span></button>`).join("")}
+      </div>
+
+      <div class="telemetry" id="telemetry">
+        <div class="tele-item tele-day"><span class="tele-label">${L({en:"Route", zh:"路线", ko:"루트"})}</span><span class="tele-value" id="teleDay">${L({en:"All 6 Days", zh:"全部6天", ko:"6일 전체"})}</span></div>
+        <div class="tele-item tele-leg"><span class="tele-label">${L({en:"Leg", zh:"路段", ko:"구간"})}</span><span class="tele-value" id="teleLeg">—</span></div>
+        <div class="tele-item tele-drive"><span class="tele-label">${L({en:"Drive", zh:"车程", ko:"이동"})}</span><span class="tele-value" id="teleDrive">—</span></div>
+        <div class="tele-item tele-elapsed"><span class="tele-label">${L({en:"Elapsed", zh:"累计", ko:"경과"})}</span><span class="tele-value" id="teleElapsed">—</span></div>
+      </div>
+
+      <div class="map-stage" id="mapStage">
+        <div id="mapSvgWrap"></div>
+        <div id="mapOverlay"></div>
+        <div class="stage-toolbar">
+          <button class="tool-btn" id="btnFit" title="${L({en:"Fit", zh:"适应", ko:"맞춤"})}">⤢</button>
+          <button class="tool-btn" id="btnReplay" title="${L({en:"Replay (R)", zh:"重播 (R)", ko:"다시보기 (R)"})}">↺</button>
+          <button class="tool-btn" id="btnPlay" title="${L({en:"Play/Pause (Space)", zh:"播放/暂停 (空格)", ko:"재생/일시정지"})}">▶</button>
+          <button class="tool-btn" id="btnOut" title="${L({en:"Zoom out", zh:"缩小", ko:"축소"})}">−</button>
+          <button class="tool-btn" id="btnIn" title="${L({en:"Zoom in", zh:"放大", ko:"확대"})}">＋</button>
+        </div>
+        <div class="compass">N<span class="compass-arrow">▲</span></div>
+        <div class="scalebar"><span>0</span><span>10</span><span>20 km</span></div>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <div class="tl-controls">
+          <button class="tl-btn" id="tlPlay" title="${L({en:"Play/Pause", zh:"播放/暂停", ko:"재생/일시정지"})}">▶</button>
+          <button class="tl-btn" id="tlStop" title="${L({en:"Stop", zh:"停止", ko:"정지"})}">⏹</button>
+          <button class="tl-btn" id="tlReplay" title="${L({en:"Replay (R)", zh:"重播 (R)", ko:"다시보기 (R)"})}">↺</button>
+        </div>
+        <div class="tl-track" id="tlTrack">
+          <div class="tl-fill" id="tlFill"></div>
+          <div class="tl-ticks" id="tlTicks"></div>
+          <div class="tl-thumb" id="tlThumb"></div>
+          <div class="tl-tooltip" id="tlTooltip"></div>
+        </div>
+        <div class="tl-right">
+          <button class="speed-btn" id="speedBtn">1×</button>
+          <span class="tl-readout" id="tlReadout">Stop 1 / 1</span>
+        </div>
+      </div>
+
+      <div class="legend-bar" id="legendBar" hidden>
+        <div class="legend-title">${L({en:"All 6 Days", zh:"全部6天", ko:"6일 전체"})}</div>
+        <div class="legend-prompt">${L({en:"Select a Day (1–6) to play the interactive route simulation", zh:"选择某一天（1–6）播放交互式路线模拟", ko:"대화형 경로 시뮬레이션을 재생하려면 요일(1–6)을 선택하세요"})}</div>
+      </div>
+
+      <div class="step-strip" id="stepStrip">
+        <div class="step-chips" id="stepChips"></div>
+      </div>
+
+      <div class="map-footer">
+        <button class="footer-btn" id="btnBack">← ${L({en:"Back", zh:"返回", ko:"이전"})}</button>
+        <span class="footer-hint">← → ${L({en:"step", zh:"步进", ko:"스텝"})} · R ${L({en:"replay", zh:"重播", ko:"다시보기"})} · Space ${L({en:"play", zh:"播放", ko:"재생"})}</span>
+        <button class="footer-btn" id="btnNext">${L({en:"Next", zh:"下一步", ko:"다음"})} →</button>
       </div>
     </div>`;
 
   const stage = container.querySelector("#mapStage");
   const overlay = container.querySelector("#mapOverlay");
   const svgWrap = container.querySelector("#mapSvgWrap");
-  const hud = container.querySelector("#mapHud");
-  let animRAF = null;
+  const tlTrack = container.querySelector("#tlTrack");
+  const tlFill = container.querySelector("#tlFill");
+  const tlThumb = container.querySelector("#tlThumb");
+  const tlTooltip = container.querySelector("#tlTooltip");
+  const tlTicks = container.querySelector("#tlTicks");
+  const timeline = container.querySelector("#timeline");
+  const legendBar = container.querySelector("#legendBar");
+  const stepChips = container.querySelector("#stepChips");
 
+  // ===================== VIEWPORT (single source of truth) =====================
+  function metrics() {
+    const r = stage.getBoundingClientRect();
+    const s = Math.min(r.width / vb.w, r.height / vb.h);
+    return { r, s, offX: (r.width - vb.w * s) / 2, offY: (r.height - vb.h * s) / 2 };
+  }
+  function svgToScreen(gx, gy) {
+    const m = metrics();
+    return { x: (gx - vb.x) * m.s + m.offX, y: (gy - vb.y) * m.s + m.offY };
+  }
+  function screenToSvg(cx, cy) {
+    const m = metrics();
+    return { x: (cx - m.r.left - m.offX) / m.s + vb.x, y: (cy - m.r.top - m.offY) / m.s + vb.y };
+  }
   function applyVB() {
     const svg = svgWrap.querySelector("#jejuMap");
     if (svg) svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
     positionAnnotations();
+    placeMarker();
   }
-
-  function project(gx, gy) {
-    const r = stage.getBoundingClientRect();
-    const s = Math.min(r.width / vb.w, r.height / vb.h);
-    const offX = (r.width - vb.w * s) / 2;
-    const offY = (r.height - vb.h * s) / 2;
-    return { x: (gx - vb.x) * s + offX, y: (gy - vb.y) * s + offY };
+  function clampVB() {
+    vb.w = Math.min(1400, Math.max(140, vb.w));
+    vb.h = Math.min(1400, Math.max(140, vb.h));
+    vb.x = Math.min(1000 - 120, Math.max(-120, vb.x));
+    vb.y = Math.min(720 - 120, Math.max(-120, vb.y));
   }
+  function zoomAt(cx, cy, factor) {
+    const m = metrics();
+    const g = screenToSvg(cx, cy);
+    vb.w *= factor; vb.h *= factor;
+    clampVB();
+    const m2 = metrics();
+    vb.x = g.x - (cx - m2.r.left - m2.offX) / m2.s;
+    vb.y = g.y - (cy - m2.r.top - m2.offY) / m2.s;
+    clampVB();
+    applyVB();
+  }
+  function fitToRoute(day) {
+    const pts = day.route.map(P);
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    pts.forEach(p => { minX = Math.min(minX, p.x); minY = Math.min(minY, p.y); maxX = Math.max(maxX, p.x); maxY = Math.max(maxY, p.y); });
+    const padX = Math.max((maxX - minX) * 0.18, 40), padY = Math.max((maxY - minY) * 0.18, 40);
+    const target = { x: minX - padX, y: minY - padY, w: (maxX - minX) + padX * 2, h: (maxY - minY) + padY * 2 };
+    const start = { x: vb.x, y: vb.y, w: vb.w, h: vb.h };
+    const t0 = performance.now();
+    const D = 500;
+    function frame(now) {
+      const t = Math.min(1, (now - t0) / D);
+      const e = 1 - Math.pow(1 - t, 3);
+      vb.x = start.x + (target.x - start.x) * e;
+      vb.y = start.y + (target.y - start.y) * e;
+      vb.w = start.w + (target.w - start.w) * e;
+      vb.h = start.h + (target.h - start.h) * e;
+      if (t < 1) requestAnimationFrame(frame); else clampVB();
+      applyVB();
+    }
+    requestAnimationFrame(frame);
+  }
+  new ResizeObserver(() => applyVB()).observe(stage);
 
+  // ===================== ANNOTATIONS =====================
   function renderAnnotations() {
     overlay.innerHTML = "";
-    const visible = new Set(activeDays);
     const els = [];
+    const days = activeDay ? [activeDay] : [1, 2, 3, 4, 5, 6];
     MAP_DAYS.forEach(d => {
-      if (!visible.has(d.day)) return;
+      if (!days.includes(d.day)) return;
+      const single = !!activeDay;
       let num = 0;
       d.route.forEach(s => {
         if (s.type === "base") return;
         num++;
         const p = P(s);
-        els.push({ kind: "pin", gx: p.x, gy: p.y, color: d.color, n: num });
-        els.push({ kind: "label", gx: p.x, gy: p.y, text: L(s.label), dy: p.y > 430 ? 22 : -16 });
+        els.push({ kind: "pin", gx: p.x, gy: p.y, color: d.color, n: num, stopIdx: d.route.indexOf(s) });
+        if (single) {
+          els.push({ kind: "label", gx: p.x, gy: p.y, text: L(s.label), dy: p.y > 430 ? 22 : -16 });
+        }
       });
+      if (!single) return;
       for (let i = 0; i < d.route.length - 1; i++) {
         const a = P(d.route[i]), b = P(d.route[i + 1]);
         const seg = d.route[i + 1];
@@ -226,154 +373,298 @@ function renderJejuMap(container) {
       const el = document.createElement("div");
       el.dataset.gx = e.gx; el.dataset.gy = e.gy;
       el.className = "ann " + e.kind;
-      if (e.kind === "pin") { el.textContent = e.n; el.style.background = e.color; }
+      if (e.kind === "pin") { el.textContent = e.n; el.style.background = e.color; el.dataset.stop = e.stopIdx; }
       else if (e.kind === "label") { el.textContent = e.text; el.style.color = "#1f2937"; el.dataset.dy = e.dy; }
       else if (e.kind === "pill") { el.textContent = e.text; el.style.borderColor = e.color; el.style.color = e.color; }
       else if (e.kind === "base") { el.innerHTML = `<span class="house" style="background:${e.color}"></span><span class="bname">${e.text}</span>`; el.style.color = e.color; }
       else if (e.kind === "land") { el.textContent = e.text; el.classList.add("land"); }
       overlay.appendChild(el);
     });
+
+    // marker element (single-day mode only)
+    if (activeDay) {
+      const marker = document.createElement("div");
+      marker.id = "marker";
+      marker.className = "marker";
+      marker.innerHTML = `<span class="marker-halo"></span><span class="marker-icon" id="markerIcon">🚗</span>`;
+      overlay.appendChild(marker);
+    }
   }
 
   function positionAnnotations() {
     overlay.querySelectorAll(".ann").forEach(el => {
       const gx = parseFloat(el.dataset.gx), gy = parseFloat(el.dataset.gy);
-      const p = project(gx, gy);
-      if (el.classList.contains("pin")) {
-        el.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%)`;
-      } else if (el.classList.contains("label")) {
-        const dy = parseFloat(el.dataset.dy || 0);
-        el.style.transform = `translate(${p.x}px, ${p.y + dy}px) translateX(-50%)`;
-      } else if (el.classList.contains("pill")) {
-        el.style.transform = `translate(${p.x}px, ${p.y - 12}px) translate(-50%, -50%)`;
-      } else if (el.classList.contains("base")) {
-        el.style.transform = `translate(${p.x}px, ${p.y + 22}px) translateX(-50%)`;
-      } else {
-        el.style.transform = `translate(${p.x}px, ${p.y}px) translateX(-50%)`;
-      }
+      const p = svgToScreen(gx, gy);
+      if (el.classList.contains("pin")) el.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%)`;
+      else if (el.classList.contains("label")) { const dy = parseFloat(el.dataset.dy || 0); el.style.transform = `translate(${p.x}px, ${p.y + dy}px) translateX(-50%)`; }
+      else if (el.classList.contains("pill")) el.style.transform = `translate(${p.x}px, ${p.y - 12}px) translate(-50%, -50%)`;
+      else if (el.classList.contains("base")) el.style.transform = `translate(${p.x}px, ${p.y + 22}px) translateX(-50%)`;
+      else el.style.transform = `translate(${p.x}px, ${p.y}px) translateX(-50%)`;
     });
   }
 
-  function updateHud(day, seg) {
+  // ===================== MARKER (HTML overlay) =====================
+  function markerPos() {
+    if (!fullPath || !geom) return { x: 0, y: 0, len: 0 };
+    const len = pb.progress * geom.total;
+    const p = fullPath.getPointAtLength(len);
+    return { x: p.x, y: p.y, len };
+  }
+  function currentSegIdx() {
+    const len = pb.progress * geom.total;
+    for (let k = 0; k < geom.segs.length; k++) if (len < geom.segs[k].cumStart + geom.segs[k].len) return k;
+    return geom.segs.length - 1;
+  }
+  function placeMarker() {
+    const m = overlay.querySelector("#marker");
+    if (!m) return;
+    const p = markerPos();
+    const sp = svgToScreen(p.x, p.y);
+    m.style.transform = `translate(${sp.x}px, ${sp.y}px) translate(-50%, -50%)`;
+    const icon = overlay.querySelector("#markerIcon");
+    if (icon) {
+      const seg = currentSegIdx();
+      icon.textContent = geom && geom.segs[seg] && geom.segs[seg].ferry ? "⛴️" : "🚗";
+    }
+  }
+  function updateActivePath() {
+    const path = svgWrap.querySelector("#routeActive");
+    if (!path || !fullPath) return;
+    const len = pb.progress * geom.total;
+    const N = Math.max(2, Math.ceil(len / 4));
+    let d = "";
+    for (let i = 0; i <= N; i++) {
+      const p = fullPath.getPointAtLength((i / N) * len);
+      d += (i === 0 ? "M " : " L ") + p.x.toFixed(1) + " " + p.y.toFixed(1);
+    }
+    path.setAttribute("d", d);
+  }
+
+  // ===================== TELEMETRY / HUD =====================
+  function updateTelemetry() {
+    if (!activeDay || !geom) { return; }
+    const day = MAP_DAYS.find(d => d.day === activeDay);
+    const seg = currentSegIdx();
     const stops = day.route;
     const cur = stops[seg], next = stops[seg + 1];
-    let leg = "";
-    if (next) {
-      if (next.drive === "ferry") leg = " · ⛴️ ferry";
-      else if (next.drive) leg = ` · 🚗 ${next.drive}`;
-      leg = `→ ${L(next.label)}${leg}`;
-    }
-    hud.innerHTML = `
-      <div class="hud-day">Day ${day.day} · <span style="color:${day.color}">${L(day.name)}</span></div>
-      <div class="hud-stop">📍 ${L(cur.label)}</div>
-      ${leg ? `<div class="hud-leg">${leg}</div>` : ""}`;
+    container.querySelector("#teleDay").textContent = `Day ${day.day} · ${L(day.name)}`;
+    container.querySelector("#teleLeg").textContent = next ? `${L(cur.label)} → ${L(next.label)}` : L(cur.label);
+    const legDrive = next ? (next.drive === "ferry" ? "⛴️ 15 min" : `🚗 ${next.drive}`) : "—";
+    container.querySelector("#teleDrive").textContent = legDrive;
+    // elapsed minutes up to current leg
+    let elapsed = 0;
+    for (let i = 1; i <= seg; i++) elapsed += (stops[i].drive === "ferry" ? 15 : parseMinutes(stops[i].drive));
+    container.querySelector("#teleElapsed").textContent = `${fmtMinutes(elapsed)} / ${day.total}`;
+  }
+  function updateReadout() {
+    if (!activeDay || !geom) { container.querySelector("#tlReadout").textContent = ""; return; }
+    const day = MAP_DAYS.find(d => d.day === activeDay);
+    const seg = currentSegIdx() + 1;
+    const n = day.route.length;
+    container.querySelector("#tlReadout").textContent = `${L({en:"Stop", zh:"停靠点", ko:"정차"})} ${seg} / ${n}`;
   }
 
-  function animateDay(day) {
-    const path = svgWrap.querySelector("#revealPath");
-    const marker = svgWrap.querySelector("#marker");
-    if (!path) return;
-    const L = path.getTotalLength();
-    const cum = dayCumLens(day);
-    const DUR = 2800;
-    const t0 = performance.now();
-    function frame(now) {
-      const t = Math.min(1, (now - t0) / DUR);
-      const ease = 1 - Math.pow(1 - t, 3);
-      const len = ease * L;
-      path.style.strokeDasharray = `${L}`;
-      path.style.strokeDashoffset = `${L - len}`;
-      const p = path.getPointAtLength(len);
-      marker.setAttribute("cx", p.x);
-      marker.setAttribute("cy", p.y);
-      let seg = 0;
-      for (let k = 0; k < cum.length - 1; k++) if (len >= cum[k]) seg = k;
-      updateHud(day, seg);
-      if (t < 1) animRAF = requestAnimationFrame(frame);
-    }
-    animRAF = requestAnimationFrame(frame);
+  // ===================== SCRUBBER =====================
+  function buildTicks() {
+    tlTicks.innerHTML = "";
+    if (!geom) return;
+    const cumLens = [0, ...geom.segs.map(s => s.cumStart + s.len)];
+    const day = MAP_DAYS.find(d => d.day === activeDay);
+    cumLens.forEach((len, i) => {
+      const frac = len / geom.total;
+      const tick = document.createElement("button");
+      tick.className = "tl-tick";
+      tick.style.left = (frac * 100) + "%";
+      tick.style.background = day.color;
+      tick.title = L(day.route[i]?.label || "");
+      tick.onclick = () => { pb.progress = frac; pb.playing = false; sync(); };
+      tlTicks.appendChild(tick);
+    });
+  }
+  function renderScrubber() {
+    if (!geom) return;
+    const frac = pb.progress * 100;
+    tlFill.style.width = frac + "%";
+    tlThumb.style.left = frac + "%";
+    const seg = currentSegIdx();
+    const day = MAP_DAYS.find(d => d.day === activeDay);
+    tlTooltip.textContent = day ? `${seg + 1}. ${L(day.route[seg].label)}` : "";
   }
 
+  // ===================== PLAYBACK =====================
+  function sync() {
+    updateActivePath();
+    placeMarker();
+    updateTelemetry();
+    updateReadout();
+    renderScrubber();
+    highlightStep();
+    const playBtn = container.querySelector("#btnPlay");
+    if (playBtn) playBtn.textContent = pb.playing ? "⏸" : "▶";
+    const tlPlay = container.querySelector("#tlPlay");
+    if (tlPlay) tlPlay.textContent = pb.playing ? "⏸" : "▶";
+  }
+  function play() { if (activeDay && pb.progress >= 1) pb.progress = 0; pb.playing = true; sync(); }
+  function pause() { pb.playing = false; sync(); }
+  function stop() { pb.playing = false; pb.progress = 0; sync(); }
+  function replay() { pb.progress = 0; pb.playing = true; sync(); }
+  function loop(now) {
+    if (pb.playing && !pb.scrubbing) {
+      const dt = pb.last ? now - pb.last : 0;
+      pb.progress += (dt / pb.duration) * pb.speed;
+      if (pb.progress >= 1) { pb.progress = 1; pb.playing = false; }
+      sync();
+    }
+    pb.last = now;
+    pb.raf = requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  function highlightStep() {
+    if (!activeDay || !geom) return;
+    const seg = currentSegIdx();
+    stepChips.querySelectorAll(".step-chip").forEach((c, i) => c.classList.toggle("active", i === seg));
+  }
+
+  // ===================== STEP STRIP =====================
+  function renderStepStrip() {
+    stepChips.innerHTML = "";
+    if (!activeDay) return;
+    const day = MAP_DAYS.find(d => d.day === activeDay);
+    day.route.forEach((s, i) => {
+      const chip = document.createElement("button");
+      chip.className = "step-chip";
+      chip.style.setProperty("--c", day.color);
+      chip.innerHTML = `<span class="chip-num">${i + 1}</span><span class="chip-label">${L(s.label)}</span>`;
+      chip.onclick = () => { jumpToStop(i); };
+      stepChips.appendChild(chip);
+    });
+  }
+  function jumpToStop(idx) {
+    if (!geom) return;
+    const cumLens = [0, ...geom.segs.map(s => s.cumStart + s.len)];
+    pb.progress = (cumLens[idx] || 0) / geom.total;
+    pb.playing = false;
+    sync();
+  }
+
+  // ===================== MODE / REBUILD =====================
+  function selectDay(d) {
+    activeDay = d;
+    container.querySelectorAll(".day-pill").forEach(b => b.classList.toggle("active", Number(b.dataset.day) === d || (d === null && b.dataset.day === "all")));
+    rebuild();
+  }
   function rebuild() {
-    cancelAnimationFrame(animRAF);
-    if (activeDays.size === 1) {
-      const day = MAP_DAYS.find(d => activeDays.has(d.day));
+    cancelAnimationFrame(pb.raf);
+    pb.playing = false; pb.progress = 0; pb.scrubbing = false;
+    if (activeDay) {
+      const day = MAP_DAYS.find(d => d.day === activeDay);
       svgWrap.innerHTML = buildDaySVG(day);
-      renderAnnotations();
-      applyVB();
-      hud.hidden = false;
-      animateDay(day);
+      geom = buildSegments(day);
+      fullPath = svgWrap.querySelector("#routeGhost");
+      timeline.hidden = false;
+      legendBar.hidden = true;
+      stepStrip.hidden = false;
     } else {
-      svgWrap.innerHTML = buildWorldSVG(activeDays);
-      renderAnnotations();
-      applyVB();
-      hud.hidden = true;
+      svgWrap.innerHTML = buildWorldSVG();
+      geom = null; fullPath = null;
+      timeline.hidden = true;
+      legendBar.hidden = false;
+      stepStrip.hidden = true;
     }
-  }
-
-  // zoom buttons
-  container.querySelector("#zoomIn").onclick = () => { const f = 0.78; zoomAt(0.5, 0.5, f); };
-  container.querySelector("#zoomOut").onclick = () => { const f = 1.28; zoomAt(0.5, 0.5, f); };
-  container.querySelector("#zoomReset").onclick = () => { vb = { x: 0, y: 0, w: 1000, h: 720 }; applyVB(); };
-
-  function zoomAt(sx, sy, f) {
-    const cx = vb.x + vb.w * sx, cy = vb.y + vb.h * sy;
-    vb.w *= f; vb.h *= f;
-    vb.x = cx - vb.w * sx; vb.y = cy - vb.h * sy;
+    renderAnnotations();
+    buildTicks();
+    renderStepStrip();
     applyVB();
+    sync();
+    if (activeDay) fitToRoute(MAP_DAYS.find(d => d.day === activeDay));
+    pb.raf = requestAnimationFrame(loop);
   }
 
-  // wheel zoom (desktop)
-  stage.addEventListener("wheel", e => { e.preventDefault(); const r = stage.getBoundingClientRect(); const sx = (e.clientX - r.left) / r.width, sy = (e.clientY - r.top) / r.height; zoomAt(sx, sy, e.deltaY > 0 ? 1.15 : 0.85); }, { passive: false });
+  // ===================== EVENTS =====================
+  // day pills
+  container.querySelectorAll(".day-pill").forEach(b => b.onclick = () => {
+    const v = b.dataset.day === "all" ? null : Number(b.dataset.day);
+    selectDay(v);
+  });
+  // toolbar
+  container.querySelector("#btnFit").onclick = () => { if (activeDay) fitToRoute(MAP_DAYS.find(d => d.day === activeDay)); };
+  container.querySelector("#btnReplay").onclick = replay;
+  container.querySelector("#btnPlay").onclick = () => { pb.playing ? pause() : play(); };
+  container.querySelector("#btnIn").onclick = () => { const m = metrics(); zoomAt(m.r.left + m.r.width / 2, m.r.top + m.r.height / 2, 0.78); };
+  container.querySelector("#btnOut").onclick = () => { const m = metrics(); zoomAt(m.r.left + m.r.width / 2, m.r.top + m.r.height / 2, 1.28); };
+  // timeline controls
+  container.querySelector("#tlPlay").onclick = () => { pb.playing ? pause() : play(); };
+  container.querySelector("#tlStop").onclick = stop;
+  container.querySelector("#tlReplay").onclick = replay;
+  container.querySelector("#speedBtn").onclick = () => {
+    pb.speed = pb.speed === 0.5 ? 1 : pb.speed === 1 ? 2 : 0.5;
+    container.querySelector("#speedBtn").textContent = pb.speed + "×";
+  };
+  // footer nav
+  container.querySelector("#btnNext").onclick = () => { if (activeDay) jumpToStop(Math.min(currentSegIdx() + 1, geom.segs.length)); };
+  container.querySelector("#btnBack").onclick = () => { if (activeDay) jumpToStop(Math.max(currentSegIdx() - 1, 0)); };
+  // keyboard
+  window.addEventListener("keydown", e => {
+    if (!container.querySelector("#mapStage")) return;
+    if (e.code === "Space") { e.preventDefault(); pb.playing ? pause() : play(); }
+    else if (e.code === "KeyR") replay();
+    else if (e.code === "ArrowRight") { if (activeDay) jumpToStop(Math.min(currentSegIdx() + 1, geom.segs.length)); }
+    else if (e.code === "ArrowLeft") { if (activeDay) jumpToStop(Math.max(currentSegIdx() - 1, 0)); }
+  });
 
-  // multi-touch: 1-finger pan + 2-finger pinch
+  // ===================== ZOOM / PAN =====================
   const pointers = new Map();
   let pinch = null, pan = null;
+  stage.addEventListener("wheel", e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, e.deltaY > 0 ? 1.15 : 0.85); }, { passive: false });
   stage.addEventListener("pointerdown", e => {
     stage.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.size === 1) { pan = { x: e.clientX, y: e.clientY, ox: vb.x, oy: vb.y }; pinch = null; }
-    else if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = { dist: Math.hypot(b.x - a.x, b.y - a.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, vw: vb.w, vh: vb.h, vx: vb.x, vy: vb.y }; pan = null; }
+    if (pointers.size === 1) { pan = { x: e.clientX, y: e.clientY }; pinch = null; }
+    else if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = { dist: Math.hypot(b.x - a.x, b.y - a.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; pan = null; }
   });
   stage.addEventListener("pointermove", e => {
     if (!pointers.has(e.pointerId)) return;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const m = metrics();
     if (pointers.size === 1 && pan) {
-      const scale = vb.w / stage.clientWidth;
-      vb.x = pan.ox - (e.clientX - pan.x) * scale;
-      vb.y = pan.oy - (e.clientY - pan.y) * scale;
-      applyVB();
+      vb.x -= (e.clientX - pan.x) / m.s;
+      vb.y -= (e.clientY - pan.y) / m.s;
+      pan = { x: e.clientX, y: e.clientY };
+      clampVB(); applyVB();
     } else if (pointers.size === 2 && pinch) {
       const [a, b] = [...pointers.values()];
       const dist = Math.hypot(b.x - a.x, b.y - a.y);
-      const factor = pinch.dist / dist;
-      const newW = pinch.vw * factor, newH = pinch.vh * factor;
-      if (newW > 40 && newW < 4000) {
-        const r = stage.getBoundingClientRect();
-        const sx = (pinch.cx - r.left) / r.width, sy = (pinch.cy - r.top) / r.height;
-        vb.w = newW; vb.h = newH;
-        vb.x = (pinch.vx + sx * pinch.vw) - sx * newW;
-        vb.y = (pinch.vy + sy * pinch.vh) - sy * newH;
-        applyVB();
-      }
+      zoomAt(pinch.cx, pinch.cy, pinch.dist / dist);
+      pinch.dist = dist;
     }
   });
   const endPointer = e => { pointers.delete(e.pointerId); if (pointers.size < 2) pinch = null; if (pointers.size < 1) pan = null; };
   stage.addEventListener("pointerup", endPointer);
   stage.addEventListener("pointercancel", endPointer);
 
-  // day selection + animation
-  function refreshDays() {
-    container.querySelectorAll(".day-btn").forEach(b => b.classList.toggle("active", activeDays.size === 1 && activeDays.has(Number(b.dataset.day))));
-    container.querySelector("#dayAll").classList.toggle("active", activeDays.size === 6);
+  // ===================== SCRUBBER DRAG =====================
+  function scrubFromClientX(cx) {
+    const r = tlTrack.getBoundingClientRect();
+    const frac = Math.min(1, Math.max(0, (cx - r.left) / r.width));
+    pb.progress = frac;
+    sync();
   }
-  container.querySelector("#dayAll").onclick = () => { activeDays = new Set([1, 2, 3, 4, 5, 6]); rebuild(); refreshDays(); };
-  container.querySelectorAll(".day-btn").forEach(b => b.onclick = () => {
-    const d = Number(b.dataset.day);
-    activeDays = new Set([d]);
-    rebuild();
-    refreshDays();
+  tlTrack.addEventListener("pointerdown", e => {
+    pb.scrubbing = true; pb.playing = false;
+    tlTrack.setPointerCapture(e.pointerId);
+    scrubFromClientX(e.clientX);
   });
+  tlTrack.addEventListener("pointermove", e => { if (pb.scrubbing) scrubFromClientX(e.clientX); });
+  tlTrack.addEventListener("pointerup", e => { pb.scrubbing = false; });
+  tlTrack.addEventListener("pointercancel", e => { pb.scrubbing = false; });
+  tlTrack.addEventListener("pointermove", e => {
+    const r = tlTrack.getBoundingClientRect();
+    const frac = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    tlTooltip.style.left = (frac * 100) + "%";
+    tlTooltip.style.opacity = "1";
+  });
+  tlTrack.addEventListener("pointerleave", () => { tlTooltip.style.opacity = "0"; });
 
   rebuild();
 }
