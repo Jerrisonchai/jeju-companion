@@ -58,7 +58,7 @@
       "title": { "en": "Northwest Coast & Hanbok Photoshoot", "zh": "西北海岸与韩服写真", "ko": "북서 해안 & 한복 사진촬영" }, "date": { "en": "Tuesday, 6 April 2027", "zh": "4月6日 星期二", "ko": "4월 6일 화요일" },
       "base": { "en": "Jeju City", "zh": "济州市", "ko": "제주시" },
       "totalKm": "~75 km", "totalDrive": "~1 hr 55 min",
-      "infographic": "assets/infographics/day-2.png",
+      "infographic": "assets/infographics/day-2.jpg",
       "stops": [
         { "time": "09:30–10:45", "title": { "en": "Morning Oceanfront Coffee", "zh": "清晨海景咖啡", "ko": "아침 오션뷰 커피" }, "place": { "en": "Lazy Pump Café / Haejigae Cafe (Aewol)", "zh": "Lazy Pump 咖啡 / 海之影咖啡（涯月）", "ko": "레이지펌프 / 해지개 카페 (애월)" }, "cat": "coffee", "drive": "30 min", "note": { "en": "Slow coffee + pastries over the water (~75 min).", "zh": "面朝大海慢慢享用咖啡与糕点（约 75 分钟）。", "ko": "바다를 보며 여유로운 커피(~75분)." } },
         { "time": "11:00–12:00", "title": { "en": "Seafood Ramen Lunch", "zh": "海鲜拉面午餐", "ko": "해물 라면 점심" }, "place": { "en": "Noraba Seafood Noodles (Aewol)", "zh": "Noraba 海鲜面（涯月）", "ko": "노라바 해물면 (애월)" }, "cat": "lunch", "drive": "5–10 min", "note": { "en": "Oceanfront Jeju seafood ramen (~75 min).", "zh": "海边济州海鲜拉面（约 75 分钟）。", "ko": "오션뷰 제주 해물 라면(~75분)." } },
@@ -72,7 +72,7 @@
       "title": { "en": "East Jeju & Udo Island", "zh": "济州东部与牛岛", "ko": "동부 제주 & 우도" }, "date": { "en": "Wednesday, 7 April 2027", "zh": "4月7日 星期三", "ko": "4월 7일 수요일" },
       "base": { "en": "Jeju City", "zh": "济州市", "ko": "제주시" },
       "totalKm": "~115 km", "totalDrive": "~2 hr 10 min",
-      "infographic": "assets/infographics/day-3.png",
+      "infographic": "assets/infographics/day-3.jpg",
       "stops": [
         { "time": "08:30–09:45", "title": { "en": "Morning Beach Coffee + Haenyeo Gimbap", "zh": "清晨海边咖啡 + 海女紫菜包饭", "ko": "아침 해변 커피 + 해녀 김밥" }, "place": { "en": "Café Delmoondo (Hamdeok)", "zh": "Delmoondo 咖啡（咸德）", "ko": "카페 델문도 (함덕)" }, "cat": "coffee", "drive": "25 min", "note": { "en": "Coffee over emerald water + abalone gimbap next door (~75 min).", "zh": "翡翠海景咖啡 + 隔壁鲍鱼紫菜包饭（约 75 分钟）。", "ko": "에메랄드빛 바다 커피 + 옆집 전복 김밥(~75분)." } },
         { "time": "10:20–15:00", "title": { "en": "Udo Island Excursion", "zh": "牛岛一日游", "ko": "우도 여행" }, "place": { "en": "Seongsan Pohang Terminal → Udo", "zh": "城山浦港码头 → 牛岛", "ko": "성산포항 터미널 → 우도" }, "cat": "island", "drive": "35 min", "note": { "en": "Ferry (KRW 10,500/p, 15 min) + Coastal Tour Bus. Lunch at Poong Won + Blanc Rocher peanut ice cream (~4.5 hrs).", "zh": "渡轮（10,500 韩元/人，15 分钟）+ 环岛巴士。午餐 Poong Won + Blanc Rocher 花生冰淇淋（约 4.5 小时）。", "ko": "페리(10,500원/인, 15분) + 해안투어버스. 풍원 점심 + 블랑로쉐 땅콩아이스크림(~4.5시간)." } },
@@ -85,7 +85,7 @@
       "title": { "en": "West-to-South Scenic Transfer → Luxury Resort", "zh": "西至南海景转移 → 豪华度假村", "ko": "서→남 경치 좋은 이동 → 럭셔리 리조트" }, "date": { "en": "Thursday, 8 April 2027", "zh": "4月8日 星期四", "ko": "4월 8일 목요일" },
       "base": { "en": "Jeju City → Jungmun/Seogwipo", "zh": "济州市 → 中文/西归浦", "ko": "제주시 → 중문/서귀포" },
       "totalKm": "~95 km", "totalDrive": "~2 hr 10 min",
-      "infographic": "assets/infographics/day-4.png",
+      "infographic": "assets/infographics/day-4.jpg",
       "stops": [
         { "time": "08:30–09:15", "title": { "en": "Check-Out & Luggage Load", "zh": "退房与装运行李", "ko": "체크아웃 & 짐 싣기" }, "place": { "en": "Jeju City Hotel", "zh": "济州市酒店", "ko": "제주시 호텔" }, "cat": "transit", "drive": "—", "note": { "en": "Optional Ujin Haejangguk breakfast (~45 min).", "zh": "可选 Ujin 解酒汤早餐（约 45 分钟）。", "ko": "선택: 우진 해장국 아침(~45분)." } },
         { "time": "10:15–11:15", "title": { "en": "Sinchang Windmill + Singgyemul Park", "zh": "新昌风车 + 新溪水公园", "ko": "신창 풍차 + 신계물 공원" }, "place": { "en": "Sinchang-ri", "zh": "新昌里", "ko": "신창리" }, "cat": "scenic", "drive": "55 min", "note": { "en": "Seaside boardwalk + tidal spring pool + lighthouse (~60 min, free).", "zh": "海边栈道 + 潮汐泉池 + 灯塔（约 60 分钟，免费）。", "ko": "해변 산책로 + 조수 연못 + 등대(~60분, 무료)." } },
@@ -101,7 +101,7 @@
       "title": { "en": "Southern Jeju & Luxury Resort Slow Day", "zh": "济州南部与豪华度假村慢生活日", "ko": "남부 제주 & 럭셔리 리조트 여유로운 하루" }, "date": { "en": "Friday, 9 April 2027", "zh": "4月9日 星期五", "ko": "4월 9일 금요일" },
       "base": { "en": "Jungmun / Seogwipo", "zh": "中文 / 西归浦", "ko": "중문 / 서귀포" },
       "totalKm": "~45 km", "totalDrive": "~1 hr 15 min",
-      "infographic": "assets/infographics/day-5.png",
+      "infographic": "assets/infographics/day-5.jpg",
       "stops": [
         { "time": "08:30–10:30", "title": { "en": "Leisurely Resort Morning", "zh": "悠闲度假村早晨", "ko": "여유로운 리조트 아침" }, "place": { "en": "Luxury Resort", "zh": "豪华度假村", "ko": "럭셔리 리조트" }, "cat": "stay", "drive": "—", "note": { "en": "Buffet breakfast + heated infinity pool / spa (~2 hrs).", "zh": "自助早餐 + 恒温无边际泳池 / 水疗（约 2 小时）。", "ko": "뷔페 조식 + 온수 인피니티 풀 / 스파(~2시간)." } },
         { "time": "10:45–11:45", "title": { "en": "Cliffside Coffee", "zh": "崖边咖啡", "ko": "절벽 카페" }, "place": { "en": "Cafe Lucia's (Andeok/Jungmun)", "zh": "Lucia's 咖啡（安德/中文）", "ko": "카페 루시아스 (안덕/중문)" }, "cat": "coffee", "drive": "15 min", "note": { "en": "Southern coastline views (~60 min).", "zh": "南海岸景观（约 60 分钟）。", "ko": "남쪽 해안 전망(~60분)." } },
@@ -116,7 +116,7 @@
       "title": { "en": "Farewell Coffee & Flight Home", "zh": "告别咖啡与返程", "ko": "작별 커피 & 귀국" }, "date": { "en": "Saturday, 10 April 2027", "zh": "4月10日 星期六", "ko": "4월 10일 토요일" },
       "base": { "en": "Seogwipo → Airport", "zh": "西归浦 → 机场", "ko": "서귀포 → 공항" },
       "totalKm": "~45 km", "totalDrive": "~1 hr 10 min",
-      "infographic": "assets/infographics/day-6.png",
+      "infographic": "assets/infographics/day-6.jpg",
       "stops": [
         { "time": "08:00–09:30", "title": { "en": "Final Resort Breakfast & Check-Out", "zh": "最后的度假村早餐与退房", "ko": "마지막 리조트 조식 & 체크아웃" }, "place": { "en": "Luxury Resort", "zh": "豪华度假村", "ko": "럭셔리 리조트" }, "cat": "stay", "drive": "—", "note": { "en": "Unhurried breakfast + pack (~90 min).", "zh": "不慌不忙地早餐 + 收拾行李（约 90 分钟）。", "ko": "여유로운 조식 + 짐 정리(~90분)." } },
         { "time": "09:45–10:45", "title": { "en": "Farewell Specialty Coffee", "zh": "告别精品咖啡", "ko": "작별 스페셜티 커피" }, "place": { "en": "Terarosa Coffee (Seogwipo)", "zh": "Terarosa 咖啡（西归浦）", "ko": "테라로사 커피 (서귀포)" }, "cat": "coffee", "drive": "15 min", "note": { "en": "Pour-over + sourdough in citrus grove (relaxed morning).", "zh": "手冲咖啡 + 酸种面包（悠闲的上午）。", "ko": "핸드드립 + 사워도우(여유로운 아침)." } },
