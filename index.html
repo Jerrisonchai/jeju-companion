@@ -48,15 +48,15 @@
 
 <!-- Infographic lightbox -->
 <div class="infographic-modal" id="igModal">
-  <div class="ig-backdrop" onclick="closeInfographic()"></div>
-  <div class="ig-scroll" id="igScroll">
+  <div class="ig-backdrop" id="igBackdrop"></div>
+  <div class="ig-viewport" id="igViewport">
     <img id="igImage" src="" alt="Infographic" class="ig-img">
   </div>
   <div class="ig-controls">
-    <button class="ig-btn" onclick="igZoomOut()" title="Zoom out">−</button>
-    <button class="ig-btn" onclick="igReset()" title="Reset">100%</button>
-    <button class="ig-btn" onclick="igZoomIn()" title="Zoom in">＋</button>
-    <button class="ig-btn ig-close" onclick="closeInfographic()" title="Close">✕</button>
+    <button class="ig-btn" id="igOut" title="Zoom out">−</button>
+    <button class="ig-btn" id="igResetBtn" title="Reset / fit">1:1</button>
+    <button class="ig-btn" id="igIn" title="Zoom in">＋</button>
+    <button class="ig-btn ig-close" id="igClose" title="Close">✕</button>
   </div>
 </div>
 

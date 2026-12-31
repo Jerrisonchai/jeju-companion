@@ -251,10 +251,15 @@ table.cheat th { color: var(--muted); font-weight: 600; }
 .infographic-modal { position: fixed; inset: 0; z-index: 1000; display: none; }
 .infographic-modal.open { display: block; }
 .ig-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.88); }
-.ig-scroll {
-  position: absolute; inset: 0; overflow: auto; padding: 20px;
+.ig-viewport {
+  position: absolute; inset: 0; overflow: hidden;
+  touch-action: none; overscroll-behavior: contain;
 }
-.ig-img { display: block; margin: 0 auto; width: 100%; height: auto; border-radius: 8px; user-select: none; }
+.ig-img {
+  position: absolute; top: 0; left: 0;
+  transform-origin: 0 0; will-change: transform;
+  user-select: none; -webkit-user-drag: none;
+}
 .ig-controls {
   position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
   display: flex; gap: 8px; z-index: 1001;
@@ -263,5 +268,6 @@ table.cheat th { color: var(--muted); font-weight: 600; }
   width: 48px; height: 48px; border: none; border-radius: 50%;
   background: #fff; color: var(--ink); font-size: 20px; font-weight: 700;
   cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  -webkit-tap-highlight-color: transparent;
 }
 .ig-btn.ig-close { background: var(--accent); color: #fff; }

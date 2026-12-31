@@ -1,5 +1,5 @@
-// Jeju Companion - v1.8.0 (tri-lingual EN/中文/한국어)
-const APP_VERSION = "1.8.0";
+// Jeju Companion - v1.9.0 (tri-lingual EN/中文/한국어)
+const APP_VERSION = "1.9.0";
 
 let LANG = localStorage.getItem("jc_lang") || "en";
 function setLang(l) { LANG = l; localStorage.setItem("jc_lang", l); }
@@ -109,7 +109,6 @@ function renderItinerary() {
 }
 
 // ===================== INFOGRAPHIC =====================
-let igZoom = 100;
 function renderInfographic(d) {
   const el = document.createElement("div");
   el.className = "infographic-card";
@@ -126,26 +125,120 @@ function renderInfographic(d) {
   el.onclick = () => { if (el.classList.contains("has-image")) openInfographic(d.infographic); };
   return el;
 }
+
+// --- Pinch-zoom lightbox ---
+const ig = { scale: 1, tx: 0, ty: 0, fit: 1, pointers: new Map(), gesture: null };
+const igViewport = () => document.getElementById("igViewport");
+const igImg = () => document.getElementById("igImage");
+function igApply() {
+  const img = igImg();
+  if (img) img.style.transform = `translate(${ig.tx}px, ${ig.ty}px) scale(${ig.scale})`;
+}
+function igClamp(s) {
+  const max = Math.max(2, ig.fit * 6);
+  return Math.min(max, Math.max(ig.fit, s));
+}
+function igFit() {
+  const vp = igViewport(), img = igImg();
+  const vw = vp.clientWidth, vh = vp.clientHeight;
+  const w = img.naturalWidth || 1, h = img.naturalHeight || 1;
+  ig.fit = Math.min((vw * 0.94) / w, (vh * 0.94) / h, 1);
+  ig.scale = ig.fit;
+  ig.tx = (vw - w * ig.scale) / 2;
+  ig.ty = (vh - h * ig.scale) / 2;
+  img.style.opacity = "1";
+  igApply();
+}
+function igZoomAt(f, cx, cy) {
+  const newScale = igClamp(ig.scale * f);
+  const r = newScale / ig.scale;
+  ig.tx = cx - (cx - ig.tx) * r;
+  ig.ty = cy - (cy - ig.ty) * r;
+  ig.scale = newScale;
+  igApply();
+}
 function openInfographic(src) {
-  const img = document.getElementById("igImage");
+  const img = igImg();
+  img.style.opacity = "0";
+  ig.scale = 1; ig.tx = 0; ig.ty = 0; ig.pointers.clear(); ig.gesture = null;
+  img.onload = igFit;
   img.src = src;
-  igZoom = 100;
-  img.style.width = "100%";
   document.getElementById("igModal").classList.add("open");
   document.body.style.overflow = "hidden";
+  history.pushState({ igOpen: true }, "");
 }
-function closeInfographic() {
+function igCloseModal() {
   document.getElementById("igModal").classList.remove("open");
   document.body.style.overflow = "";
 }
-function igZoomIn() { igSetZoom(igZoom + 50); }
-function igZoomOut() { igSetZoom(igZoom - 50); }
-function igReset() { igSetZoom(100); }
-function igSetZoom(z) {
-  igZoom = Math.max(100, Math.min(400, z));
-  const img = document.getElementById("igImage");
-  if (img) img.style.width = igZoom + "%";
+function closeInfographic() {
+  igCloseModal();
+  if (history.state && history.state.igOpen) history.back();
 }
+
+// pointer gestures
+function igDown(e) {
+  e.preventDefault();
+  const vp = igViewport();
+  if (vp.setPointerCapture) { try { vp.setPointerCapture(e.pointerId); } catch (_) {} }
+  ig.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ig.pointers.size === 1) {
+    ig.gesture = { mode: "pan", startX: e.clientX, startY: e.clientY, startTx: ig.tx, startTy: ig.ty };
+  } else if (ig.pointers.size === 2) {
+    const p = [...ig.pointers.values()];
+    ig.gesture = {
+      mode: "pinch",
+      startDist: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y),
+      startScale: ig.scale,
+      midX: (p[0].x + p[1].x) / 2, midY: (p[0].y + p[1].y) / 2,
+      startTx: ig.tx, startTy: ig.ty,
+    };
+  }
+}
+function igMove(e) {
+  if (!ig.pointers.has(e.pointerId)) return;
+  ig.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (!ig.gesture) return;
+  if (ig.gesture.mode === "pan" && ig.pointers.size === 1) {
+    ig.tx = ig.gesture.startTx + (e.clientX - ig.gesture.startX);
+    ig.ty = ig.gesture.startTy + (e.clientY - ig.gesture.startY);
+    igApply();
+  } else if (ig.gesture.mode === "pinch" && ig.pointers.size === 2) {
+    const p = [...ig.pointers.values()];
+    const dist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+    const newScale = igClamp(ig.gesture.startScale * (dist / ig.gesture.startDist));
+    const r = newScale / ig.gesture.startScale;
+    ig.tx = ig.gesture.midX - (ig.gesture.midX - ig.gesture.startTx) * r;
+    ig.ty = ig.gesture.midY - (ig.gesture.midY - ig.gesture.startTy) * r;
+    ig.scale = newScale;
+    igApply();
+  }
+}
+function igUp(e) {
+  ig.pointers.delete(e.pointerId);
+  if (ig.pointers.size === 1) {
+    const p = [...ig.pointers.values()][0];
+    ig.gesture = { mode: "pan", startX: p.x, startY: p.y, startTx: ig.tx, startTy: ig.ty };
+  } else if (ig.pointers.size === 0) {
+    ig.gesture = null;
+  }
+}
+
+(function igSetup() {
+  const vp = igViewport();
+  if (!vp) return;
+  vp.addEventListener("pointerdown", igDown);
+  vp.addEventListener("pointermove", igMove);
+  vp.addEventListener("pointerup", igUp);
+  vp.addEventListener("pointercancel", igUp);
+  vp.addEventListener("touchmove", e => e.preventDefault(), { passive: false });
+  document.getElementById("igIn").addEventListener("click", () => { const v = igViewport(); igZoomAt(1.4, v.clientWidth / 2, v.clientHeight / 2); });
+  document.getElementById("igOut").addEventListener("click", () => { const v = igViewport(); igZoomAt(1 / 1.4, v.clientWidth / 2, v.clientHeight / 2); });
+  document.getElementById("igResetBtn").addEventListener("click", igFit);
+  document.getElementById("igClose").addEventListener("click", closeInfographic);
+  document.getElementById("igBackdrop").addEventListener("click", closeInfographic);
+})();
+window.addEventListener("popstate", igCloseModal);
 
 // ===================== PLACES (Dictionary) =====================
 function renderPlaces() {
