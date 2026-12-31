@@ -1,86 +1,100 @@
-// Jeju Companion — publication-grade route map
-// Google-Maps-style: geography scales on zoom, annotations stay fixed size.
-// (LANG + L() are defined globally in main.js)
+// Jeju Companion — geographic route map (v2)
+// Every stop carries real latitude/longitude. geoProject() maps lat/lon onto the
+// canvas with a cos(latitude) correction so directions + relative distances stay
+// true-to-perspective. Google-Maps-style: geography scales on zoom, annotations
+// stay fixed size. (LANG + L() are defined globally in main.js)
+
+const GEO = { lon0: 126.55, lat0: 33.375, k: 950, cx: 515, cy: 362, cos: Math.cos(33.375 * Math.PI / 180) };
+function geoProject(lat, lon) {
+  return { x: GEO.cx + (lon - GEO.lon0) * GEO.cos * GEO.k, y: GEO.cy - (lat - GEO.lat0) * GEO.k };
+}
+const P = s => geoProject(s.lat, s.lon);
 
 const MAP_DAYS = [
   { day: 1, color: "#1E3A8A", name: { en: "North Arrival", zh: "北部抵达", ko: "북부 도착" }, total: "~40 min", dashed: false, thick: false,
     route: [
-      { label: { en: "Jeju Int'l Airport", zh: "济州国际机场", ko: "제주국제공항" }, x: 435, y: 255, type: "airport" },
-      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, x: 455, y: 263, drive: "15 min", type: "base" },
-      { label: { en: "Dongmun Market", zh: "东门市场", ko: "동문시장" }, x: 466, y: 271, drive: "15 min" },
-      { label: { en: "Donsadon BBQ", zh: "豚舍豚烧烤", ko: "돈사돈 BBQ" }, x: 452, y: 277, drive: "15 min" },
-      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, x: 455, y: 263, drive: "10 min", type: "base" },
+      { label: { en: "Jeju Int'l Airport", zh: "济州国际机场", ko: "제주국제공항" }, lat: 33.5113, lon: 126.4930, type: "airport" },
+      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, lat: 33.4996, lon: 126.5312, drive: "15 min", type: "base" },
+      { label: { en: "Dongmun Market", zh: "东门市场", ko: "동문시장" }, lat: 33.5144, lon: 126.5268, drive: "15 min" },
+      { label: { en: "Donsadon BBQ", zh: "豚舍豚烧烤", ko: "돈사돈 BBQ" }, lat: 33.4880, lon: 126.4890, drive: "15 min" },
+      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, lat: 33.4996, lon: 126.5312, drive: "10 min", type: "base" },
     ] },
   { day: 2, color: "#0D9488", name: { en: "Northwest Coast & Hanbok", zh: "西北海岸与韩服", ko: "북서 해안 & 한복" }, total: "~1 hr 55 min", dashed: false, thick: false,
     route: [
-      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, x: 455, y: 263, type: "base" },
-      { label: { en: "Aewol Coast", zh: "涯月海岸", ko: "애월 해안" }, x: 325, y: 255, drive: "30 min" },
-      { label: { en: "Noraba Seafood", zh: "Noraba 海鲜", ko: "노라바 해물" }, x: 314, y: 262, drive: "10 min" },
-      { label: { en: "Hyeopjae & Umu", zh: "挟才与 Umu", ko: "협재 & 우무" }, x: 220, y: 290, drive: "20 min" },
-      { label: { en: "Jejumok-Gwana (Hanbok)", zh: "济州牧官衙（韩服）", ko: "제주목관아 (한복)" }, x: 459, y: 268, drive: "40 min" },
-      { label: { en: "Samseonghyeol Hotpot", zh: "三姓穴火锅", ko: "삼성혈 전골" }, x: 460, y: 278, drive: "15 min" },
-      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, x: 455, y: 263, drive: "10 min", type: "base" },
+      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, lat: 33.4996, lon: 126.5312, type: "base" },
+      { label: { en: "Aewol Coast", zh: "涯月海岸", ko: "애월 해안" }, lat: 33.4770, lon: 126.3760, drive: "30 min" },
+      { label: { en: "Noraba Seafood", zh: "Noraba 海鲜", ko: "노라바 해물" }, lat: 33.4780, lon: 126.3740, drive: "10 min" },
+      { label: { en: "Hyeopjae & Umu", zh: "挟才与 Umu", ko: "협재 & 우무" }, lat: 33.3925, lon: 126.2410, drive: "20 min" },
+      { label: { en: "Jejumok-Gwana (Hanbok)", zh: "济州牧官衙（韩服）", ko: "제주목관아 (한복)" }, lat: 33.5142, lon: 126.5260, drive: "40 min" },
+      { label: { en: "Samseonghyeol Hotpot", zh: "三姓穴火锅", ko: "삼성혈 전골" }, lat: 33.5020, lon: 126.5280, drive: "15 min" },
+      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, lat: 33.4996, lon: 126.5312, drive: "10 min", type: "base" },
     ] },
   { day: 3, color: "#E11D48", name: { en: "East Loop & Udo", zh: "东部环线与牛岛", ko: "동부 루프 & 우도" }, total: "~2 hr 10 min", dashed: false, thick: false,
     route: [
-      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, x: 455, y: 263, type: "base" },
-      { label: { en: "Hamdeok Beach", zh: "咸德海滩", ko: "함덕 해변" }, x: 575, y: 258, drive: "25 min" },
-      { label: { en: "Seongsan Ferry", zh: "城山渡轮", ko: "성산 페리" }, x: 735, y: 340, drive: "35 min" },
-      { label: { en: "Udo Island", zh: "牛岛", ko: "우도" }, x: 788, y: 316, drive: "ferry", ferry: true },
-      { label: { en: "Seopjikoji", zh: "涉地可支", ko: "섭지코지" }, x: 728, y: 366, drive: "15 min" },
-      { label: { en: "Myeongjin Abalone", zh: "明珍鲍鱼", ko: "명진전복" }, x: 648, y: 306, drive: "20 min" },
-      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, x: 455, y: 263, drive: "50 min", type: "base" },
+      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, lat: 33.4996, lon: 126.5312, type: "base" },
+      { label: { en: "Hamdeok Beach", zh: "咸德海滩", ko: "함덕 해변" }, lat: 33.5430, lon: 126.6700, drive: "25 min" },
+      { label: { en: "Seongsan Ferry", zh: "城山渡轮", ko: "성산 페리" }, lat: 33.4700, lon: 126.9250, drive: "35 min" },
+      { label: { en: "Udo Island", zh: "牛岛", ko: "우도" }, lat: 33.5080, lon: 126.9550, drive: "ferry", ferry: true },
+      { label: { en: "Seopjikoji", zh: "涉地可支", ko: "섭지코지" }, lat: 33.4250, lon: 126.9300, drive: "15 min" },
+      { label: { en: "Myeongjin Abalone", zh: "明珍鲍鱼", ko: "명진전복" }, lat: 33.5080, lon: 126.8630, drive: "20 min" },
+      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, lat: 33.4996, lon: 126.5312, drive: "50 min", type: "base" },
     ] },
   { day: 4, color: "#D97706", name: { en: "West→South Transfer", zh: "西至南转移", ko: "서→남 이동" }, total: "~2 hr 10 min", dashed: false, thick: true,
     route: [
-      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, x: 455, y: 263, type: "base" },
-      { label: { en: "Sinchang Windmill", zh: "新昌风车", ko: "신창 풍차" }, x: 200, y: 402, drive: "55 min" },
-      { label: { en: "Yongmeori & Sanbangsan", zh: "龙头海岸与山房山", ko: "용머리 & 산방산" }, x: 256, y: 438, drive: "25 min" },
-      { label: { en: "Cafe Gyulkkot Darak", zh: "橘花多乐咖啡", ko: "귤꽃다락 카페" }, x: 380, y: 470, drive: "30 min" },
-      { label: { en: "Jungmun Resort", zh: "中文度假村", ko: "중문 리조트" }, x: 446, y: 486, drive: "20 min", type: "base" },
-      { label: { en: "Suksungdo BBQ", zh: "熟成道烧烤", ko: "숙성도 BBQ" }, x: 452, y: 480, drive: "10 min" },
-      { label: { en: "Jungmun Resort", zh: "中文度假村", ko: "중문 리조트" }, x: 446, y: 486, drive: "10 min", type: "base" },
+      { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, lat: 33.4996, lon: 126.5312, type: "base" },
+      { label: { en: "Sinchang Windmill", zh: "新昌风车", ko: "신창 풍차" }, lat: 33.3470, lon: 126.1770, drive: "55 min" },
+      { label: { en: "Yongmeori & Sanbangsan", zh: "龙头海岸与山房山", ko: "용머리 & 산방산" }, lat: 33.2290, lon: 126.3120, drive: "25 min" },
+      { label: { en: "Cafe Gyulkkot Darak", zh: "橘花多乐咖啡", ko: "귤꽃다락 카페" }, lat: 33.2500, lon: 126.5400, drive: "30 min" },
+      { label: { en: "Jungmun Resort", zh: "中文度假村", ko: "중문 리조트" }, lat: 33.2500, lon: 126.4100, drive: "20 min", type: "base" },
+      { label: { en: "Suksungdo BBQ", zh: "熟成道烧烤", ko: "숙성도 BBQ" }, lat: 33.2510, lon: 126.4110, drive: "10 min" },
+      { label: { en: "Jungmun Resort", zh: "中文度假村", ko: "중문 리조트" }, lat: 33.2500, lon: 126.4100, drive: "10 min", type: "base" },
     ] },
   { day: 5, color: "#7C3AED", name: { en: "South Luxury Cluster", zh: "南部豪华集群", ko: "남부 럭셔리 클러스터" }, total: "~1 hr 15 min", dashed: false, thick: false,
     route: [
-      { label: { en: "Jungmun Resort", zh: "中文度假村", ko: "중문 리조트" }, x: 446, y: 486, type: "base" },
-      { label: { en: "Cafe Lucia's", zh: "Lucia's 咖啡", ko: "카페 루시아스" }, x: 415, y: 478, drive: "15 min" },
-      { label: { en: "CHUNSHIM Hairtail", zh: "春心带鱼", ko: "춘심 갈치" }, x: 435, y: 482, drive: "10 min" },
-      { label: { en: "Jusangjeolli Cliff", zh: "柱状节理带", ko: "주상절리대" }, x: 440, y: 476, drive: "15 min" },
-      { label: { en: "Cheonjiyeon Waterfall", zh: "天地渊瀑布", ko: "천지연폭포" }, x: 476, y: 488, drive: "20 min" },
-      { label: { en: "Negeori Restaurant", zh: "四街餐厅", ko: "네거리 식당" }, x: 470, y: 485, drive: "20 min" },
+      { label: { en: "Jungmun Resort", zh: "中文度假村", ko: "중문 리조트" }, lat: 33.2500, lon: 126.4100, type: "base" },
+      { label: { en: "Cafe Lucia's", zh: "Lucia's 咖啡", ko: "카페 루시아스" }, lat: 33.2600, lon: 126.3700, drive: "15 min" },
+      { label: { en: "CHUNSHIM Hairtail", zh: "春心带鱼", ko: "춘심 갈치" }, lat: 33.2500, lon: 126.3600, drive: "10 min" },
+      { label: { en: "Jusangjeolli Cliff", zh: "柱状节理带", ko: "주상절리대" }, lat: 33.2270, lon: 126.4250, drive: "15 min" },
+      { label: { en: "Cheonjiyeon Waterfall", zh: "天地渊瀑布", ko: "천지연폭포" }, lat: 33.2470, lon: 126.5540, drive: "20 min" },
+      { label: { en: "Negeori Restaurant", zh: "四街餐厅", ko: "네거리 식당" }, lat: 33.2500, lon: 126.5600, drive: "20 min" },
     ] },
   { day: 6, color: "#475569", name: { en: "South→North Departure", zh: "南至北返程", ko: "남→북 출발" }, total: "~1 hr 10 min", dashed: true, thick: false,
     route: [
-      { label: { en: "Jungmun Resort", zh: "中文度假村", ko: "중문 리조트" }, x: 446, y: 486, type: "base" },
-      { label: { en: "Terarosa Coffee", zh: "Terarosa 咖啡", ko: "테라로사 커피" }, x: 462, y: 476, drive: "15 min" },
-      { label: { en: "Dodu-dong Rainbow", zh: "道头洞彩虹", ko: "도두동 무지개" }, x: 440, y: 252, drive: "55 min" },
-      { label: { en: "Jeju Int'l Airport", zh: "济州国际机场", ko: "제주국제공항" }, x: 435, y: 255, drive: "10 min", type: "airport" },
+      { label: { en: "Jungmun Resort", zh: "中文度假村", ko: "중문 리조트" }, lat: 33.2500, lon: 126.4100, type: "base" },
+      { label: { en: "Terarosa Coffee", zh: "Terarosa 咖啡", ko: "테라로사 커피" }, lat: 33.2500, lon: 126.5600, drive: "15 min" },
+      { label: { en: "Dodu-dong Rainbow", zh: "道头洞彩虹", ko: "도두동 무지개" }, lat: 33.5130, lon: 126.4700, drive: "55 min" },
+      { label: { en: "Jeju Int'l Airport", zh: "济州国际机场", ko: "제주국제공항" }, lat: 33.5113, lon: 126.4930, drive: "10 min", type: "airport" },
     ] },
 ];
 
 function islandPath() {
-  return "M 500 250 C 620 248 720 262 800 320 C 845 355 840 400 790 430 C 720 475 620 490 500 490 C 370 490 240 475 170 430 C 125 400 120 355 165 320 C 240 262 370 252 500 250 Z";
+  return "M 515 192 "
+    + "C 645 188 765 218 818 285 "
+    + "C 852 332 852 410 810 468 "
+    + "C 774 522 682 542 515 542 "
+    + "C 348 542 256 522 220 468 "
+    + "C 178 410 178 332 212 285 "
+    + "C 265 218 385 192 515 192 Z";
 }
 
 function dayPathD(day) {
-  const pts = day.route.map(s => [s.x, s.y]);
-  let d = `M ${pts[0][0]} ${pts[0][1]}`;
+  const pts = day.route.map(P);
+  let d = `M ${pts[0].x} ${pts[0].y}`;
   for (let i = 0; i < pts.length - 1; i++) {
-    const a = pts[i], b = pts[i + 1], mx = (a[0] + b[0]) / 2;
-    d += ` C ${mx} ${a[1]}, ${mx} ${b[1]}, ${b[0]} ${b[1]}`;
+    const a = pts[i], b = pts[i + 1], mx = (a.x + b.x) / 2;
+    d += ` C ${mx} ${a.y}, ${mx} ${b.y}, ${b.x} ${b.y}`;
   }
   return d;
 }
 
 function dayCumLens(day) {
-  const pts = day.route.map(s => [s.x, s.y]);
+  const pts = day.route.map(P);
   const cum = [0];
   let total = 0;
   for (let i = 0; i < pts.length - 1; i++) {
-    const a = pts[i], b = pts[i + 1], mx = (a[0] + b[0]) / 2;
+    const a = pts[i], b = pts[i + 1], mx = (a.x + b.x) / 2;
     const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    p.setAttribute("d", `M ${a[0]} ${a[1]} C ${mx} ${a[1]}, ${mx} ${b[1]}, ${b[0]} ${b[1]}`);
+    p.setAttribute("d", `M ${a.x} ${a.y} C ${mx} ${a.y}, ${mx} ${b.y}, ${b.x} ${b.y}`);
     total += p.getTotalLength();
     cum.push(total);
   }
@@ -93,22 +107,23 @@ function buildWorldSVG(activeDays) {
   let routes = "";
   MAP_DAYS.forEach(d => {
     if (!visible.has(d.day)) return;
-    const pts = d.route.map(s => [s.x, s.y]);
+    const pts = d.route.map(P);
     const strokeW = d.thick ? 5 : (d.dashed ? 2.5 : 3.2);
     for (let i = 0; i < pts.length - 1; i++) {
-      const [a, b] = [pts[i], pts[i + 1]];
+      const a = pts[i], b = pts[i + 1];
       const isFerry = d.route[i + 1].ferry;
-      const dPath = `M ${a[0]} ${a[1]} C ${(a[0]+b[0])/2} ${a[1]}, ${(a[0]+b[0])/2} ${b[1]}, ${b[0]} ${b[1]}`;
+      const mx = (a.x + b.x) / 2;
+      const dPath = `M ${a.x} ${a.y} C ${mx} ${a.y}, ${mx} ${b.y}, ${b.x} ${b.y}`;
       routes += `<path d="${dPath}" fill="none" stroke="${d.color}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" ${isFerry ? 'stroke-dasharray="5 5"' : d.dashed ? 'stroke-dasharray="10 8"' : ''} opacity="0.95"/>`;
     }
   });
   return `<svg id="jejuMap" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
     <rect width="${W}" height="${H}" fill="#E6EEF4"/>
-    <ellipse cx="500" cy="370" rx="390" ry="160" fill="none" stroke="#D8E2EA" stroke-width="1"/>
+    <ellipse cx="515" cy="365" rx="250" ry="125" fill="none" stroke="#D8E2EA" stroke-width="1"/>
     <path d="${islandPath()}" fill="#FAF8F5" stroke="#D8D2C8" stroke-width="1.5"/>
-    <ellipse cx="500" cy="370" rx="250" ry="85" fill="none" stroke="#EFECE6" stroke-width="1.2"/>
-    <ellipse cx="500" cy="370" rx="160" ry="55" fill="none" stroke="#EFECE6" stroke-width="1.2"/>
-    <ellipse cx="788" cy="316" rx="22" ry="14" fill="#FAF8F5" stroke="#D8D2C8" stroke-width="1.2"/>
+    <ellipse cx="515" cy="365" rx="205" ry="100" fill="none" stroke="#EFECE6" stroke-width="1.2"/>
+    <ellipse cx="515" cy="365" rx="128" ry="62" fill="none" stroke="#EFECE6" stroke-width="1.2"/>
+    <ellipse cx="822" cy="234" rx="18" ry="12" fill="#FAF8F5" stroke="#D8D2C8" stroke-width="1.2"/>
     ${routes}
   </svg>`;
 }
@@ -116,14 +131,14 @@ function buildWorldSVG(activeDays) {
 function buildDaySVG(day) {
   const W = 1000, H = 720;
   const d = dayPathD(day);
-  const s0 = day.route[0];
+  const s0 = P(day.route[0]);
   return `<svg id="jejuMap" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
     <rect width="${W}" height="${H}" fill="#E6EEF4"/>
-    <ellipse cx="500" cy="370" rx="390" ry="160" fill="none" stroke="#D8E2EA" stroke-width="1"/>
+    <ellipse cx="515" cy="365" rx="250" ry="125" fill="none" stroke="#D8E2EA" stroke-width="1"/>
     <path d="${islandPath()}" fill="#FAF8F5" stroke="#D8D2C8" stroke-width="1.5"/>
-    <ellipse cx="500" cy="370" rx="250" ry="85" fill="none" stroke="#EFECE6" stroke-width="1.2"/>
-    <ellipse cx="500" cy="370" rx="160" ry="55" fill="none" stroke="#EFECE6" stroke-width="1.2"/>
-    <ellipse cx="788" cy="316" rx="22" ry="14" fill="#FAF8F5" stroke="#D8D2C8" stroke-width="1.2"/>
+    <ellipse cx="515" cy="365" rx="205" ry="100" fill="none" stroke="#EFECE6" stroke-width="1.2"/>
+    <ellipse cx="515" cy="365" rx="128" ry="62" fill="none" stroke="#EFECE6" stroke-width="1.2"/>
+    <ellipse cx="822" cy="234" rx="18" ry="12" fill="#FAF8F5" stroke="#D8D2C8" stroke-width="1.2"/>
     <path id="revealPath" d="${d}" fill="none" stroke="${day.color}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity="0.95" style="stroke-dasharray:10000;stroke-dashoffset:10000"/>
     <circle id="marker" cx="${s0.x}" cy="${s0.y}" r="9" fill="${day.color}" stroke="#fff" stroke-width="2.5"/>
   </svg>`;
@@ -181,29 +196,30 @@ function renderJejuMap(container) {
     overlay.innerHTML = "";
     const visible = new Set(activeDays);
     const els = [];
-    // collect pins + labels + pills
     MAP_DAYS.forEach(d => {
       if (!visible.has(d.day)) return;
       let num = 0;
-      d.route.forEach((s, i) => {
+      d.route.forEach(s => {
         if (s.type === "base") return;
         num++;
-        els.push({ kind: "pin", gx: s.x, gy: s.y, color: d.color, n: num });
-        els.push({ kind: "label", gx: s.x, gy: s.y, text: L(s.label), dy: s.y > 380 ? 22 : -16 });
+        const p = P(s);
+        els.push({ kind: "pin", gx: p.x, gy: p.y, color: d.color, n: num });
+        els.push({ kind: "label", gx: p.x, gy: p.y, text: L(s.label), dy: p.y > 430 ? 22 : -16 });
       });
       for (let i = 0; i < d.route.length - 1; i++) {
-        const a = d.route[i], b = d.route[i + 1];
-        if (b.drive && b.drive !== "ferry") {
-          els.push({ kind: "pill", gx: (a.x + b.x) / 2, gy: (a.y + b.y) / 2, color: d.color, text: b.drive });
+        const a = P(d.route[i]), b = P(d.route[i + 1]);
+        const seg = d.route[i + 1];
+        if (seg.drive && seg.drive !== "ferry") {
+          els.push({ kind: "pill", gx: (a.x + b.x) / 2, gy: (a.y + b.y) / 2, color: d.color, text: seg.drive });
         }
       }
     });
-    // bases
-    els.push({ kind: "base", gx: 455, gy: 263, color: "#1E3A8A", text: L({en:"Base 1 · Jeju City", zh:"基地1 · 济州市", ko:"베이스1 · 제주시"}) });
-    els.push({ kind: "base", gx: 446, gy: 486, color: "#7C3AED", text: L({en:"Base 2 · Jungmun/Seogwipo", zh:"基地2 · 中文/西归浦", ko:"베이스2 · 중문/서귀포"}) });
-    // Hallasan + Udo labels (fixed geographic)
-    els.push({ kind: "land", gx: 500, gy: 392, text: L({en:"Hallasan", zh:"汉拿山", ko:"한라산"}) });
-    els.push({ kind: "land", gx: 788, gy: 300, text: L({en:"Udo", zh:"牛岛", ko:"우도"}) });
+    const b1 = geoProject(33.4996, 126.5312), b2 = geoProject(33.2500, 126.4100);
+    const hal = geoProject(33.3610, 126.5330), udo = geoProject(33.5080, 126.9550);
+    els.push({ kind: "base", gx: b1.x, gy: b1.y, color: "#1E3A8A", text: L({en:"Base 1 · Jeju City", zh:"基地1 · 济州市", ko:"베이스1 · 제주시"}) });
+    els.push({ kind: "base", gx: b2.x, gy: b2.y, color: "#7C3AED", text: L({en:"Base 2 · Jungmun/Seogwipo", zh:"基地2 · 中文/西归浦", ko:"베이스2 · 중문/서귀포"}) });
+    els.push({ kind: "land", gx: hal.x, gy: hal.y, text: L({en:"Hallasan", zh:"汉拿山", ko:"한라산"}) });
+    els.push({ kind: "land", gx: udo.x, gy: udo.y, text: L({en:"Udo", zh:"牛岛", ko:"우도"}) });
 
     els.forEach(e => {
       const el = document.createElement("div");
@@ -251,6 +267,7 @@ function renderJejuMap(container) {
       <div class="hud-stop">📍 ${L(cur.label)}</div>
       ${leg ? `<div class="hud-leg">${leg}</div>` : ""}`;
   }
+
   function animateDay(day) {
     const path = svgWrap.querySelector("#revealPath");
     const marker = svgWrap.querySelector("#marker");
@@ -275,6 +292,7 @@ function renderJejuMap(container) {
     }
     animRAF = requestAnimationFrame(frame);
   }
+
   function rebuild() {
     cancelAnimationFrame(animRAF);
     if (activeDays.size === 1) {
