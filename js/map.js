@@ -45,6 +45,7 @@ const MAP_DAYS = [
       { label: { en: "Hamdeok Beach", zh: "咸德海滩", ko: "함덕 해변" }, lat: 33.5413, lon: 126.6684, drive: "25 min" },
       { label: { en: "Seongsan Ferry", zh: "城山渡轮", ko: "성산 페리" }, lat: 33.4754, lon: 126.9317, drive: "35 min" },
       { label: { en: "Udo Island", zh: "牛岛", ko: "우도" }, lat: 33.5060, lon: 126.9556, drive: "ferry", ferry: true },
+      { label: { en: "Seongsan Ferry", zh: "城山渡轮", ko: "성산 페리" }, lat: 33.4754, lon: 126.9317, drive: "ferry", ferry: true, type: "return", ret: 2 },
       { label: { en: "Seopjikoji", zh: "涉地可支", ko: "섭지코지" }, lat: 33.4240, lon: 126.9307, drive: "15 min" },
       { label: { en: "Myeongjin Abalone", zh: "明珍鲍鱼", ko: "명진전복" }, lat: 33.5325, lon: 126.8502, drive: "20 min" },
       { label: { en: "Jeju City Hotel", zh: "济州市酒店", ko: "제주시 호텔" }, lat: 33.4996, lon: 126.5312, drive: "50 min", type: "base" },
@@ -204,8 +205,8 @@ function renderJejuMap(container) {
   container.innerHTML = `
     <div class="map-card">
       <div class="day-strip" id="dayStrip">
-        <button class="day-pill active" data-day="all"><span class="pill-dot" style="background:#64748B"></span><span class="pill-num">All</span><span class="pill-name">${L({en:"All 6 Days", zh:"全部6天", ko:"6일 전체"})}</span></button>
-        ${MAP_DAYS.map(d => `<button class="day-pill" data-day="${d.day}" style="--c:${d.color}"><span class="pill-dot" style="background:${d.color}"></span><span class="pill-num">Day ${d.day}</span><span class="pill-name">${L(d.name)}</span><span class="pill-time">${d.total}</span></button>`).join("")}
+        <button class="day-pill active" data-day="all"><span class="pill-dot" style="background:#64748B"></span>All</button>
+        ${MAP_DAYS.map(d => `<button class="day-pill" data-day="${d.day}" style="--c:${d.color}"><span class="pill-dot" style="background:${d.color}"></span>D${d.day}</button>`).join("")}
       </div>
 
       <div class="telemetry" id="telemetry">
@@ -345,7 +346,7 @@ function renderJejuMap(container) {
       const single = !!activeDay;
       let num = 0;
       d.route.forEach(s => {
-        if (s.type === "base") return;
+        if (s.type === "base" || s.type === "return") return;
         num++;
         const p = P(s);
         els.push({ kind: "pin", gx: p.x, gy: p.y, color: d.color, n: num, stopIdx: d.route.indexOf(s) });
@@ -471,6 +472,7 @@ function renderJejuMap(container) {
     const cumLens = [0, ...geom.segs.map(s => s.cumStart + s.len)];
     const day = MAP_DAYS.find(d => d.day === activeDay);
     cumLens.forEach((len, i) => {
+      if (day.route[i]?.type === "return") return;
       const frac = len / geom.total;
       const tick = document.createElement("button");
       tick.className = "tl-tick";
@@ -522,8 +524,10 @@ function renderJejuMap(container) {
 
   function highlightStep() {
     if (!activeDay || !geom) return;
-    const seg = currentSegIdx();
-    stepChips.querySelectorAll(".step-chip").forEach((c, i) => c.classList.toggle("active", i === seg));
+    const day = MAP_DAYS.find(d => d.day === activeDay);
+    let stopIdx = currentSegIdx();
+    if (day.route[stopIdx]?.type === "return") stopIdx = day.route[stopIdx].ret ?? (stopIdx - 1);
+    stepChips.querySelectorAll(".step-chip").forEach(c => c.classList.toggle("active", Number(c.dataset.stop) === stopIdx));
   }
 
   // ===================== STEP STRIP =====================
@@ -531,11 +535,15 @@ function renderJejuMap(container) {
     stepChips.innerHTML = "";
     if (!activeDay) return;
     const day = MAP_DAYS.find(d => d.day === activeDay);
+    let n = 0;
     day.route.forEach((s, i) => {
+      if (s.type === "return") return;
+      n++;
       const chip = document.createElement("button");
       chip.className = "step-chip";
       chip.style.setProperty("--c", day.color);
-      chip.innerHTML = `<span class="chip-num">${i + 1}</span><span class="chip-label">${L(s.label)}</span>`;
+      chip.dataset.stop = i;
+      chip.innerHTML = `<span class="chip-num">${n}</span><span class="chip-label">${L(s.label)}</span>`;
       chip.onclick = () => { jumpToStop(i); };
       stepChips.appendChild(chip);
     });

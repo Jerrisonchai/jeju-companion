@@ -1,5 +1,5 @@
-// Jeju Companion - v2.0.0 (tri-lingual EN/中文/한국어)
-const APP_VERSION = "2.0.0";
+// Jeju Companion - v2.0.1 (tri-lingual EN/中文/한국어)
+const APP_VERSION = "2.0.1";
 
 let LANG = localStorage.getItem("jc_lang") || "en";
 function setLang(l) { LANG = l; localStorage.setItem("jc_lang", l); }
